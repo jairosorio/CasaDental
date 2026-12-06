@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="es" class="noscroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Dental · Alejandra</title>
+<meta name="description" content="Alejandra, la asistente virtual de Casa Dental, odontología integral. Servicios, precios, citas, urgencias y mensajes con la clínica.">
+<meta name="theme-color" content="#0F2A3D">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-title" content="Casa Dental">
+<link rel="preload" as="image" href="avatar/saludo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y tranquila; una sola conversación, sin ruido.
+   IDEA: la recepción de Casa Dental en el celular, como una app de banca.
+   PICTURE: Alejandra, un diente amable en el consultorio, en arco, que cambia de gesto.
+   COLOUR and TYPE: los de la marca Casa Dental: azul marino profundo, blanco clínico, gris azulado y acento dorado champán (del logo); Cinzel + Montserrat + Lora.
+   LAYOUT: igual que LINA: cabecera, escenario, subtítulos, botón central para hablar, accesos y barra inferior. */
+:root{--ink:#0F2A3D;--ink2:#17384F;--gold:#B8955A;--gold2:#D4B67A;--goldL:#EADCB8;--bone:#F8FAFB;--bone2:#EEF3F6;--sepia:#8FA3B1;--wine:#1E5A7A;--wineD:#123A52;
+--fell:'Cinzel',Georgia,serif;--sc:'Montserrat',system-ui,sans-serif;--corm:'Lora',Georgia,serif;--body:'Lora',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--bone);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:radial-gradient(90% 55% at 50% 32%,rgba(30,90,122,.35),transparent 70%),var(--ink);min-height:100svh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sc{font-family:var(--sc);letter-spacing:.08em}
+
+.app{max-width:520px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:rgba(15,42,61,.92);border-bottom:1px solid #22465C;backdrop-filter:blur(6px)}
+.seal{text-decoration:none;flex:none;width:44px;height:44px;box-sizing:border-box;border:0;background:radial-gradient(closest-side,transparent 15px,transparent 0);position:relative;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;font:19px var(--fell);color:var(--gold2)}
+.who{flex:1}
+.who b{display:block;font:400 17px var(--sc);letter-spacing:.12em}
+.who span{font-size:clamp(15px,4.4vw,17px);color:#fff;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fae6b;margin-right:6px;vertical-align:1px}
+.ib{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid #22465C}
+.ib svg{width:22px;height:22px}
+.ib[aria-pressed=false] .on,.ib[aria-pressed=true] .off{display:none}
+
+/* Escenario */
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 12px 0}
+.arch{position:relative;width:min(calc(100vw - 24px),calc((100svh - 288px) * .72),460px);aspect-ratio:4/5.3;border:1px solid var(--gold2);padding:6px;border-radius:999px 999px 4px 4px;background:var(--ink2);transition:box-shadow .4s}
+.app.typing .arch{width:min(76vw,calc((100svh - 330px) * .8),300px)}
+.app.typing .say{font-size:17px;max-height:6.9em}
+.say.more{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);padding-bottom:.6em}
+.app.typing .stage{padding-top:10px}
+.arch img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:999px 999px 2px 2px;transition:opacity .45s ease}
+#imgB{opacity:0}
+.arch.talk{box-shadow:0 0 0 3px rgba(212,182,122,.3),0 0 40px rgba(212,182,122,.18)}
+.arch.listen{box-shadow:0 0 0 3px rgba(127,174,107,.35)}
+.badge{position:absolute;z-index:2;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);border:1px solid var(--gold);color:var(--gold2);font:13px var(--sc);letter-spacing:.08em;padding:4px 10px;white-space:nowrap}
+.bars{display:flex;justify-content:center;gap:4px;height:14px;align-items:flex-end;margin:0 0 6px;opacity:0;transition:opacity .3s}
+.arch.talk .bars{opacity:1}
+.caps{position:absolute;z-index:2;left:6px;right:6px;bottom:6px;padding:46px 14px 22px;background:linear-gradient(rgba(15,42,61,0),rgba(15,42,61,.82) 34%,rgba(15,42,61,.94));border-radius:0 0 2px 2px}
+.bars i{width:4px;background:var(--gold2);border-radius:2px;animation:bar .9s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}.bars i:nth-child(4){animation-delay:.45s}.bars i:nth-child(5){animation-delay:.6s}
+@keyframes bar{0%,100%{height:4px}50%{height:16px}}
+
+/* Subtítulos */
+.subs{width:100%;text-align:center;margin:0}
+.you{min-height:0;font:italic 15px var(--body);color:#C9D8E1;margin:0 0 4px}
+.you:empty{display:none}
+.you b{font:13px var(--sc);font-style:normal;letter-spacing:.08em;margin-right:6px}
+.say{margin:0;font:italic 500 19px/1.36 var(--corm);color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.6);max-height:6.9em;overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);padding-bottom:.6em;white-space:pre-line;text-wrap:pretty}
+.say.fade{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.first{display:flex;flex-direction:column;min-height:calc(100svh - 62px - 87px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.first .stage{flex:1}
+.first .ctrl{margin-top:auto;padding-bottom:14px}
+/* Controles */
+.ctrl{padding:16px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px}
+.row{display:flex;align-items:center;justify-content:center;gap:22px}
+.side{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:none;border:1px solid #4F6575;color:var(--gold2)}
+.side svg{width:24px;height:24px}
+.side[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#mic{position:relative;width:92px;height:92px;border:0;background:none;padding:0}
+#mic svg.wax{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+#mic .glyph{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);color:var(--goldL)}
+#mic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold2);opacity:0}
+#mic[aria-pressed=true]::after{animation:ring 1.2s ease-out infinite;border-color:#9fd08a}
+@keyframes ring{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.25)}}
+.hint{margin:0;font:13px var(--sc);letter-spacing:.08em;color:var(--sepia);text-align:center;min-height:20px}
+
+/* Teclado */
+form.kb{width:100%;max-width:460px;display:flex;gap:8px;border:0}
+form.kb[hidden]{display:none}
+form.kb input{flex:1;min-height:52px;background:var(--ink2);border:1px solid var(--gold);border-radius:26px;color:var(--bone);font:16px var(--body);padding:0 20px}
+form.kb input::placeholder{color:var(--sepia)}
+form.kb input:focus-visible{outline:none;border-color:var(--goldL);box-shadow:0 0 0 3px rgba(234,220,184,.35)}
+form.kb button{min-width:96px;min-height:52px;border-radius:26px;background:var(--gold);border:0;color:var(--ink);font:15px var(--sc);letter-spacing:.06em}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(92vw,440px);background:var(--bone);color:var(--ink);border-left:3px solid var(--wine);padding:12px 14px;font-size:15px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font:italic 13px/1.4 var(--body);color:var(--sepia);text-align:center;margin:0 18px 14px}
+
+
+/* Accesos rápidos */
+.quick{padding:4px 14px 14px}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qc{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;background:var(--ink2);border:1px solid #2A5068;color:var(--bone);font:15px/1.2 var(--body);text-align:center}
+.qc svg{width:26px;height:26px;color:var(--gold2)}
+.qc:active{background:#1A3A4E}
+/* Barra inferior */
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#0F2A3D;border-top:1px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
+.tabs ul{list-style:none;margin:0 auto;padding:0;max-width:520px;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs button{white-space:nowrap;width:100%;min-height:62px;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:13px var(--body);color:var(--sepia)}
+.tabs svg{width:22px;height:22px}
+.tabs button[aria-current=true]{color:var(--gold2)}
+.tabs .mid span.l{display:grid;place-items:center;width:38px;height:38px;margin-top:-16px;border-radius:50%;background:var(--wine);border:1.5px solid var(--gold);font:20px var(--fell);color:var(--goldL)}
+.tabs .mid{color:var(--gold2)}
+/* Hoja */
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s}
+.scrim.on{opacity:1}
+.scrim[hidden],#sheet[hidden]{display:none}
+#sheet{color-scheme:light;position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:560px;margin:0 auto;height:min(88svh,760px);display:flex;flex-direction:column;background:var(--bone);color:var(--ink);border-top:3px solid var(--gold);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+#sheet.on{transform:none}
+.grab{flex:none;height:26px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.grab i{width:44px;height:4px;border-radius:2px;background:#B7C6D0}
+.shHead{flex:none;display:flex;align-items:center;gap:10px;padding:0 14px 10px;border-bottom:1px solid #DBE4EA}
+.shHead h2{flex:1;margin:0;font:400 24px/1.1 var(--fell)}
+.shHead button{width:44px;height:44px;background:none;border:1px solid #CDD9E1;font:26px/1 var(--fell);color:var(--ink)}
+.shBody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.msg{max-width:88%;margin:0 0 10px;padding:10px 13px;font-size:16px;line-height:1.5;white-space:pre-line}
+.msg.l{background:#FFFFFF;border-left:3px solid var(--gold);color:var(--ink)}
+.msg.u{margin-left:auto;background:var(--ink);color:var(--bone)}
+.msg .who{display:block;font:13px var(--sc);letter-spacing:.08em;color:#1E5A7A;margin-bottom:2px}
+.msg.u .who{color:var(--gold2)}
+.cards{display:grid;gap:8px;margin:-2px 0 14px;max-width:92%}
+.ficha{background:#F3F7F9;border:1px solid #CDD9E1;padding:12px 14px;background-image:repeating-linear-gradient(transparent 0 25px,#E3EAEF 25px 26px);background-position:0 44px}
+.ficha .ref{display:flex;justify-content:space-between;font:13px var(--sc);letter-spacing:.08em;color:#4F6575;border-bottom:2px solid #2B6F93;padding-bottom:5px;margin-bottom:8px}
+.ficha h3{margin:0 0 6px;font:400 20px/1.2 var(--fell)}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 10px;font-size:15px}
+.ficha dt{font:13px var(--sc);letter-spacing:.06em;color:#4F6575;padding-top:3px}.ficha dd{margin:0}
+.ficha button,.pill{min-height:44px;padding:0 14px;background:var(--ink);color:var(--goldL);border:0;font:14px var(--sc);letter-spacing:.06em}
+.steps{background:#F3F7F9;border:1px solid #CDD9E1;padding:4px 14px}
+.steps ol{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:6px;padding:10px 0;border-bottom:1px solid #E3EAEF;font-size:15px}
+.steps li:last-child{border:0}
+.steps b{font:400 24px/1 var(--fell);color:#1E5A7A}
+.steps strong{display:block;font:400 18px var(--fell)}
+.req{background:#F3F7F9;border:1px solid #CDD9E1;padding:10px 14px 10px 30px;margin:0;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 14px;background:none;border:1px solid #B7C6D0;font:14px var(--sc);letter-spacing:.05em;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--goldL);border-color:var(--ink)}
+.count{font:italic 14px var(--body);color:#4F6575;margin:0 0 10px}
+.shForm{flex:none;display:flex;gap:8px;padding:10px 12px;border-top:1px solid #CDD9E1}
+.shForm[hidden]{display:none}
+.shForm input{flex:1;min-height:50px;border:1px solid #B7C6D0;border-radius:25px;padding:0 18px!important;background:#FFFFFF;font:16px var(--body);padding:0 14px;color:var(--ink)}
+.shForm input:focus-visible{outline-offset:-3px;outline-color:#1E5A7A}
+.shForm button{min-width:92px;min-height:50px;border-radius:25px;background:var(--gold);border:0;font:15px var(--sc);letter-spacing:.06em;color:var(--ink)}
+.empty{font:italic 16px var(--body);color:#4F6575;text-align:center;margin:30px 10px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-bottom:1px solid #DBE4EA;font-size:17px}
+.set small{display:block;font-size:14px;color:#4F6575}
+.set input{width:24px;height:24px;accent-color:#1E5A7A}
+.set a{min-height:44px;display:inline-flex;align-items:center;color:#164A66}
+
+.big .say{font-size:22px}.big .msg,.big .ficha dl,.big .steps li,.big .req{font-size:18px}.big body,.big .qc{font-size:17px}.big .you{font-size:17px}
+.seg{display:flex;border:1px solid #B7C6D0;margin:8px 0 2px}
+.seg button{flex:1;min-height:44px;background:none;border:0;border-left:1px solid #B7C6D0;font:15px var(--body);color:var(--ink)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--goldL)}
+.blk{padding:12px 0;border-bottom:1px solid #DBE4EA;font-size:17px}
+.blk small{display:block;font-size:14px;color:#4F6575}
+.btnL{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--goldL);border:0;font:15px var(--sc);letter-spacing:.06em;text-decoration:none}
+.btnG{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:none;color:var(--ink);border:1px solid #B7C6D0;font:15px var(--sc);letter-spacing:.06em;text-decoration:none}
+.trial{background:#E8F1F6;border-left:3px solid #2B6F93;padding:10px 12px;font-size:15px;line-height:1.45;margin:0 0 14px}
+.fld{display:block;margin:0 0 14px;font-size:16px}
+.fld span{display:block;font:13px var(--sc);letter-spacing:.06em;color:#4F6575;margin-bottom:4px}
+.fld input,.fld select{width:100%;min-height:48px;border:1px solid #B7C6D0;background:#FFFFFF;color:var(--ink);font:16px var(--body);padding:0 12px;border-radius:0}
+.fld input[aria-invalid=true],.fld select[aria-invalid=true]{border-color:#2B6F93;border-width:2px}
+.err{display:block;color:#8a1f16;font-size:14px;margin-top:4px;min-height:0}
+.consent{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;font-size:14px;line-height:1.45;margin:4px 0 6px;padding:10px;border:1px solid #CDD9E1;background:#F3F7F9}
+.consent input{width:24px;height:24px;margin:2px 0 0;accent-color:#1E5A7A}
+.summary{background:#F3F7F9;border:1px solid #CDD9E1;padding:12px 14px;margin:0 0 14px}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:15px}
+.summary dt{font:13px var(--sc);letter-spacing:.06em;color:#4F6575;padding-top:3px}.summary dd{margin:0}
+.tl2{list-style:none;margin:0 0 14px;padding:0 0 0 26px;position:relative}
+.tl2::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;border-left:1px solid #B7C6D0}
+.tl2 li{position:relative;padding:8px 0 14px}
+.tl2 li::before{content:"";position:absolute;left:-23px;top:13px;width:12px;height:12px;transform:rotate(45deg);border:1px solid #1E5A7A;background:var(--bone)}
+.tl2 li.done::before{background:#1E5A7A}
+.tl2 li.now::before{background:var(--wine);border-color:var(--wine)}
+.tl2 strong{display:block;font:400 19px var(--fell)}
+.tl2 em{font:13px var(--sc);font-style:normal;letter-spacing:.06em;color:#1E5A7A}
+.tl2 li.now em{color:#8a1f16}
+.tl2 p{margin:2px 0 8px;font-size:15px}
+.rowB{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+
+.top .seal{border:0}
+.seal{display:grid;place-items:center}.seal img{width:40px;height:40px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(212,182,122,.5)}
+@media(orientation:portrait) and (max-height:700px){
+ .stage{padding-top:10px}
+ .say{font-size:17px;max-height:4.2em}
+ .ctrl{padding-top:8px;gap:6px}
+ #mic{width:80px;height:80px}
+}
+
+@media(orientation:landscape) and (max-height:520px){
+ .first{display:contents}
+ .first .ctrl{margin-top:0;padding-bottom:10px}
+ .app{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto auto auto;max-width:none;column-gap:28px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ .top{grid-column:1/-1;margin:0 calc(-1 * max(16px,env(safe-area-inset-left)))}
+ .stage{display:contents}
+ .arch{grid-column:1;grid-row:2/4;width:calc((100svh - 90px) * .8);align-self:start;margin-top:10px!important}
+ .say{font-size:16px;max-height:3.6em}
+ .ctrl{align-self:center}
+ .ctrl{grid-column:2;grid-row:2/4;align-items:flex-start;padding:6px 0 10px;gap:4px}
+ .row{gap:16px}
+ #mic{width:72px;height:72px}.side{width:48px;height:48px}
+ .quick,.app>footer{grid-column:1/-1}
+ .qgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #sheet{height:calc(100svh - 12px)}
+}
+
+html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:none;width:0}
+/* Todo redondeado (sin filos) */
+.shLogo{flex:none;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px #B7C6D0}
+@media(max-width:359px){.who span{white-space:normal;font-size:15px;line-height:1.25;display:block}}
+.top{gap:14px;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
+.top .seal{width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 2px 0;border-radius:14px;text-decoration:none}
+.top .seal img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(212,182,122,.7)}
+.top .seal .out{font:13px/1 var(--sc);letter-spacing:.08em;color:var(--goldL)}
+.who{padding-left:2px}
+.ib{border-radius:50%}
+.arch{border-radius:999px 999px 24px 24px}
+.arch img{border-radius:999px 999px 18px 18px}
+.caps{border-radius:0 0 18px 18px}
+.qc{border-radius:18px}
+#sheet{border-radius:24px 24px 0 0}
+.shHead button{border-radius:50%}
+.msg{border-radius:16px}
+.msg.l{border-left:0;box-shadow:inset 3px 0 0 var(--gold)}
+.msg.u{border-radius:16px 16px 4px 16px}
+.cards .ficha,.ficha,.steps,.req,.summary,.consent{border-radius:16px;overflow:hidden}
+.ficha button,.pill,.btnL,.btnG{border-radius:24px}
+.chip{border-radius:22px}
+.seg{border-radius:24px;overflow:hidden}
+.fld input,.fld select{border-radius:14px}
+.trial{border-left:0;border-radius:14px;box-shadow:inset 3px 0 0 #2B6F93}
+.toast{border-left:0;border-radius:14px;box-shadow:inset 3px 0 0 var(--wine),0 8px 24px rgba(0,0,0,.35)}
+.tl2 li::before{transform:none;border-radius:50%}
+@media(min-height:820px){.stage{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Alejandra sin fondo: la doctora recortada sobre el azul de la app */
+.arch{border:0!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;aspect-ratio:3/4!important}
+.arch::before{content:"";position:absolute;left:-12%;right:-12%;top:4%;bottom:10%;background:radial-gradient(closest-side,rgba(48,118,156,.55),rgba(30,90,122,.22) 60%,transparent);pointer-events:none;transition:opacity .4s}
+.arch img{inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 100%!important;border-radius:0!important;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.arch.talk::before{background:radial-gradient(closest-side,rgba(212,182,122,.38),rgba(48,118,156,.25) 60%,transparent)}
+.arch.listen::before{background:radial-gradient(closest-side,rgba(127,174,107,.35),rgba(48,118,156,.25) 60%,transparent)}
+.caps{left:0!important;right:0!important;bottom:0!important;background:linear-gradient(rgba(15,42,61,0),rgba(15,42,61,.8) 38%,rgba(15,42,61,.95))!important;border-radius:0!important}
+
+/* Barra inferior: Inicio · Teclado · Micrófono · Repetir · Mensajes */
+.tabs ul{overflow:visible}
+.tabs .tb{width:100%;min-height:62px;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:13px var(--body);color:var(--sepia);cursor:pointer}
+.tabs .tb[aria-pressed=true]{color:var(--gold2)}
+.tabs .micli{display:flex;justify-content:center;align-items:flex-start}
+.tabs #mic{width:78px!important;height:78px!important;margin-top:-30px;display:block}
+.tabs #mic .glyph{top:50%}
+.tabs #mic .ml{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);font:13px var(--body);color:var(--gold2);white-space:nowrap}
+.ctrl .row{display:none}
+.first .ctrl{padding-top:4px;padding-bottom:8px}
+.hint{margin:0}
+.top .ib + .ib{margin-left:-2px}
+#ajBtn{margin-left:auto}
+/* Escenario más grande y diálogo abajo */
+.arch{width:min(calc(100vw - 24px),calc((100svh - 230px) * .75),480px)!important}
+.caps{padding:30px 14px 6px!important;transform:translateY(70px)}
+.app.typing .caps{transform:translateY(20px)}
+.hint{display:none!important}
+.top .who span{font-size:14px!important;white-space:nowrap}.top .who b{font-size:17px}
+.top .ib{width:40px;height:40px}
+.say{max-height:5.6em!important}
+</style>
+<style>
+/* Odontología: piezas nuevas sobre el diseño de LINA (fichas de servicios, urgencias, mensajes entre personas). */
+.who b{font-weight:600}
+.ficha h3,.shHead h2,.tl2 strong,.steps strong{font-weight:600}
+.ficha .desc{margin:0 0 8px;font-size:15px;line-height:1.45}
+.ficha .rowB{margin:0}
+.urg{background:#fdecea;border-radius:16px;box-shadow:inset 3px 0 0 #b3261e;padding:12px 14px;font-size:15px;margin:0 0 14px;max-width:92%;color:#2b0b09}
+.urg strong{display:block;font:600 17px var(--fell);color:#8c1d18}
+.urg p{margin:4px 0 8px}
+.tabs button{position:relative}
+.bdg{position:absolute;top:6px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e5484d;color:#fff;font:700 12px/20px var(--body);text-align:center}
+.bdg[hidden]{display:none}
+.qc{position:relative}
+.qc .bdg{top:8px;left:auto;right:10px}
+.hilos{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.hilo{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;min-height:64px;padding:8px 12px;background:#fff;border:1px solid #DDE6EC;border-radius:16px;color:var(--ink)}
+.hilo .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--goldL);font:600 18px var(--fell)}
+.hilo .hx b{display:block;font:600 16px var(--fell);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hilo .hx small{display:block;font-size:14px;color:#4F6575;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hilo time{font-size:13px;color:#4F6575;white-space:nowrap}
+.hilo.nuevo{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.hilo.nuevo .hx b::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5484d;margin-left:8px;vertical-align:2px}
+.hcab{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.hcab b{font:600 17px var(--fell);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg .mt{display:block;margin-top:4px;font-size:12px;opacity:.7;text-align:right;white-space:nowrap}
+.msg .adjI{display:block;max-width:100%;max-height:260px;border-radius:12px;margin-top:6px;background:#000}
+.msg .adjF{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 12px;border-radius:12px;background:rgba(184,149,90,.14);color:inherit;text-decoration:none;font-size:15px;overflow-wrap:anywhere}
+.msg.u .adjF{background:rgba(255,255,255,.14)}
+.msg .adjF svg{width:20px;height:20px;flex:none}
+.dia{text-align:center;font-size:13px;color:#4F6575;margin:6px 0 10px}
+.att{flex:none;width:50px;height:50px;border-radius:50%;background:none;border:1px solid #B7C6D0;display:grid;place-items:center;color:var(--ink)}
+.att svg{width:22px;height:22px}
+#msgForm button[type=submit]:disabled,.att:disabled{opacity:.55}
+.seg button .n{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:12px}
+.logoBtn{padding:10px!important;border-radius:22px!important}.logoBtn img{width:min(76vw,320px)!important;border-radius:14px;background:#fff;animation:none!important;filter:drop-shadow(0 0 24px rgba(212,182,122,.35))!important}.logoBtn .el{margin-top:10px!important;font:600 13px var(--sc)!important;letter-spacing:.18em;color:var(--goldL)!important}.who b,.tabs .mid span.l{font-weight:700}
+#bVid{background:radial-gradient(110% 70% at 50% 38%,#1D4A63 0%,#0F2A3D 62%,#07151F 100%)}
+#bVid .intro{display:flex;flex-direction:column;align-items:center;gap:20px}
+#bVid .iLogo{width:min(90vw,370px);height:auto;animation:pop 1.3s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(240,205,130,.45))}
+#bVid .iT{margin:0;font:400 20px var(--body);color:#EEF4F7;opacity:0;animation:up .8s .8s ease forwards}
+#bVid .iT b{display:block;font:700 30px var(--fell);letter-spacing:.06em;color:#EADCB8}
+#bVid .iS{margin:0;font:italic 600 17px var(--corm);color:#D9E6EC;opacity:0;animation:up .8s 1.4s ease forwards}
+@keyframes pop{0%{transform:scale(.3) rotate(-25deg);opacity:0}60%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:none;opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#bVid .iLogo,#bVid .iT,#bVid .iS{animation:none;opacity:1}}
+
+#imgL{opacity:0;transition:none!important;filter:none!important;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <header class="top">
+  <a class="seal" id="siteLink" aria-label="Volver a la portada"><img src="marca/emblema.svg" width="56" height="56" alt=""><span class="out">Salida</span></a>
+  <div class="who"><b>Alejandra</b><span><span class="dot" aria-hidden="true"></span>Asistente virtual · en línea</span></div>
+  <button class="ib" id="ajBtn" type="button" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="#D4B67A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+  <button class="ib" id="sound" type="button" aria-pressed="true" aria-label="Voz de Alejandra">
+   <svg class="on" viewBox="0 0 24 24" fill="none" stroke="#D4B67A" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="#8FA3B1" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 10l4 4M21 10l-4 4"/></svg>
+  </button>
+ </header>
+
+ <div class="first">
+ <main class="stage" id="main">
+  <h1 class="sr">Alejandra, asistente virtual de Casa Dental</h1>
+  <figure class="arch" id="arch" style="margin:0">
+   <img id="imgA" src="avatar/saludo.webp" width="660" height="880" alt="Alejandra, asistente virtual, saludando" decoding="async" fetchpriority="high">
+   <img id="imgB" src="" width="660" height="880" alt="" aria-hidden="true" decoding="async">
+   <img id="imgL" src="avatar/lids-saludo.png" width="660" height="880" alt="" aria-hidden="true" decoding="async">
+   <div class="caps">
+    <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="subs">
+     <p class="you" id="you" aria-live="polite"></p>
+     <p class="say" id="say" aria-live="polite" tabindex="0"></p>
+    </div>
+   </div>
+  </figure>
+ </main>
+
+ <section class="ctrl" aria-label="Hablar con Alejandra">
+  <form class="kb" id="kb" hidden><input id="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="Escribe tu pregunta para Alejandra" aria-label="Escribe tu pregunta"><button type="submit">Enviar</button></form>
+  <p class="hint" id="hint">Toca el botón y háblale a Alejandra</p>
+ </section>
+ </div>
+
+ <section class="quick" aria-labelledby="qTitle">
+  <h2 class="sr" id="qTitle">Accesos rápidos</h2>
+  <div class="qgrid">
+   <button class="qc" type="button" data-act="servicios"><img class="qEmb" src="marca/emblema.svg" width="34" height="34" alt=""><span>Servicios</span></button>
+   <button class="qc" type="button" data-act="cita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg><span>Pedir cita</span></button>
+   <button class="qc" type="button" data-act="urgencias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><span>Urgencias</span></button>
+   <button class="qc" type="button" data-act="cotizacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span>Presupuesto</span></button>
+   <button class="qc" type="button" data-act="proceso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg><span>Mi tratamiento</span></button>
+   <button class="qc" type="button" data-act="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Ajustes</span></button>
+  </div>
+ </section>
+ <footer><p class="note">Versión de prueba. Alejandra es una asistente virtual: no diagnostica ni reemplaza la consulta. Los precios son de referencia y de ejemplo.</p></footer>
+</div>
+
+<nav class="tabs" aria-label="Navegación">
+ <ul>
+  <li><button type="button" data-tab="inicio" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Inicio</span></button></li>
+  <li><button class="tb" id="kbBtn" type="button" aria-pressed="false" aria-controls="kb" aria-label="Escribir">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1"/><path d="M6 10h1M9 10h1M12 10h1M15 10h1M18 10h0M7 14h10"/></svg><span>Teclado</span>
+   </button></li>
+  <li class="micli"><button id="mic" class="tbmic" type="button" aria-pressed="false" aria-label="Hablar con Alejandra">
+    <svg class="wax" viewBox="0 0 64 64" aria-hidden="true">
+     <path d="M32 3c5 0 7 4 11 5s9 0 11 4-1 8 1 12 6 6 5 11-6 6-7 10 1 9-3 11-8 1-12 3-5 6-10 6-7-4-11-5-9 0-11-4 1-8-1-12-6-6-5-11 6-6 7-10-1-9 3-11 8-1 12-3 5-6 10-6z" fill="#1E5A7A"/>
+     <circle cx="32" cy="32" r="19" fill="#0e5a77" stroke="#D4B67A" stroke-width="1.2"/>
+     <circle cx="32" cy="32" r="15.5" fill="none" stroke="#EADCB8" stroke-width=".8"/>
+    </svg>
+    <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="ml">Hablar</span>
+   </button></li>
+  <li><button class="tb" id="again" type="button" aria-label="Repetir la última respuesta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg><span>Repetir</span>
+   </button></li>
+  <li><button type="button" data-tab="mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Mensajes</span><span class="bdg" data-bdg hidden></span></button></li>
+ </ul>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
+ <div class="grab" id="grab" aria-hidden="true"><i></i></div>
+ <div class="shHead"><img class="shLogo" src="marca/emblema.svg" width="44" height="44" alt=""><h2 id="shTitle">Conversación</h2><button type="button" id="shClose" aria-label="Cerrar">×</button></div>
+ <div class="shBody" id="shBody"></div>
+ <form class="shForm" id="shForm" hidden><input id="shQ" type="text" autocomplete="off" enterkeyhint="send" placeholder="Escribe tu pregunta para Alejandra" aria-label="Escribe tu pregunta"><button type="submit">Enviar</button></form>
+ <form class="shForm" id="msgForm" hidden>
+  <button type="button" class="att" id="msgAtt" aria-label="Adjuntar foto, video o PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5 12.4 19a5 5 0 0 1-7.1-7.1l8-8a3.4 3.4 0 0 1 4.8 4.8l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></svg></button>
+  <input type="file" id="msgFile" accept="image/*,video/*,application/pdf" hidden>
+  <input id="msgQ" type="text" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" aria-label="Escribe un mensaje" maxlength="4000">
+  <button type="submit" id="msgBtn">Enviar</button>
+ </form>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ASISTENTE:inicio Â· Generado con scripts/build.ps1 desde data/ y src/asistente.js. No editar a mano: edite esos archivos y vuelva a compilar. */
+const ODI = (() => {
+// Cerebro de la asistente virtual (Alejandra). Equivale a src/lina.js de LINA.
+// Responde a partir de data/clinica.json, data/servicios.json, data/admision.json y data/intenciones.json.
+// No lleva datos escritos aquí dentro: scripts/build.ps1 lo mete en app.html junto con los datos.
+function crearAsistente(DATA) {
+  const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const C = DATA.clinica;
+  const CATS = DATA.servicios.categorias;
+  const admision = DATA.admision;
+  const I = DATA.intenciones;
+
+  const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const precio = s => (s.precio_desde == null ? 'a confirmar en la valoración' : 'desde $' + miles(s.precio_desde) + (s.unidad ? ' ' + s.unidad : ''));
+  const S = DATA.servicios.servicios.map(s => ({ ...s, _claves: [norm(s.nombre), ...(s.claves || []).map(norm)].filter(k => k.length > 3) }));
+  const linea = s => '· ' + s.nombre + ': ' + precio(s);
+  const list = arr => arr.map(linea).join('\n');
+
+  // Gana la clave más larga que aparezca: "brackets metálicos" elige uno; "brackets" muestra los dos.
+  const findServ = q => {
+    const hits = S.map(s => ({ s, n: Math.max(0, ...s._claves.filter(k => q.includes(k)).map(k => k.length)) })).filter(h => h.n > 0);
+    if (!hits.length) return [];
+    const top = Math.max(...hits.map(h => h.n));
+    return hits.filter(h => h.n === top).map(h => h.s);
+  };
+  const STEPS = admision.pasos.map(p => p.nombre + ': ' + p.asistente);
+  const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  const urg = S.find(s => s.categoria === 'Urgencias');
+
+  const base = {
+    asistente: C.asistente,
+    clinica: C.nombre,
+    equipo: (C.equipo || []).map(e => 'la ' + e.nombre).join(' y ') || 'nuestro equipo',
+    horario: C.horario_texto,
+    emergencias: C.emergencias,
+    pasos: STEPS.map((x, i) => (i + 1) + '. ' + x).join('\n'),
+    n_servicios: S.length,
+    categorias: CATS.join(', '),
+    financiacion: admision.financiacion.texto,
+    precio_urgencia: urg ? precio(urg) : 'a confirmar'
+  };
+
+  const temas = I.temas.map(t => ({ ...t, claves: (t.claves || []).map(norm), excepto: (t.excepto || []).map(norm) }));
+
+  // Devuelve { texto, gesto, tema, servicios, tarjeta }
+  const responder = raw => {
+    const q = norm(raw);
+    for (const t of temas) {
+      if (t.tipo === 'servicio') {
+        const f = findServ(q);
+        if (f.length === 1) {
+          const s = f[0];
+          return { texto: fill(t.respuesta, { ...base, nombre: s.nombre, descripcion: s.descripcion, precio: precio(s), duracion: s.duracion, categoria: s.categoria }), gesto: t.gesto, tema: t.id, servicios: f };
+        }
+        if (f.length > 1) return { texto: fill(t.respuesta_varios, { ...base, lista: list(f) }), gesto: t.gesto, tema: t.id, servicios: f };
+        continue;
+      }
+      if (t.tipo === 'categoria') {
+        const area = CATS.find(a => q.includes(norm(a)));
+        if (!area) continue;
+        const l = S.filter(s => s.categoria === area);
+        return { texto: fill(t.respuesta, { ...base, area, lista: list(l) }), gesto: t.gesto, tema: t.id, servicios: l };
+      }
+      const qt = t.excepto.reduce((s, e) => s.split(e).join(' '), q);
+      if (t.claves.some(w => qt.includes(w))) return { texto: fill(t.respuesta, base), gesto: t.gesto, tema: t.id, servicios: [], tarjeta: t.tarjeta };
+    }
+    return { texto: fill(I.por_defecto.respuesta, base), gesto: I.por_defecto.gesto, tema: I.por_defecto.id, servicios: [] };
+  };
+
+  // Voz de mujer en español: conocida y de mejor calidad primero, por país; nunca de hombre si hay otra.
+  const V = I.voz || { paises: [], mujer: [], hombre: [], mejor_calidad: [] };
+  const elegirVoz = voces => {
+    const es = (voces || []).filter(x => /^es([-_]|$)/i.test(x.lang));
+    if (!es.length) return null;
+    const n = x => norm(x.name);
+    const esta = (x, lista) => lista.some(w => n(x).includes(norm(w)));
+    const pais = x => { const i = V.paises.findIndex(p => x.lang.replace('_', '-').toLowerCase() === p.toLowerCase()); return i < 0 ? V.paises.length : i; };
+    const puntos = x => (esta(x, V.mujer) ? 0 : 100) + (esta(x, V.mejor_calidad) ? 0 : 10) + pais(x);
+    const ok = es.filter(x => !esta(x, V.hombre));
+    if (!ok.length) return null;
+    return ok.slice().sort((a, b) => puntos(a) - puntos(b))[0];
+  };
+
+  return { DATA, C, S, CATS, STEPS, norm, miles, precio, list, findServ, responder, SALUDO: fill(I.saludo_inicial, base), admision, elegirVoz };
+}
+
+return crearAsistente({"clinica":{
+  "_meta": {
+    "que_es": "Datos generales de la clínica. Cambie aquí el nombre, la asistente, el horario y los contactos: la app y la asistente los leen de este archivo.",
+    "estado": "De ejemplo. Dirección, teléfonos y horario reales por confirmar con la clínica.",
+    "actualizado": "2026-12-04"
+  },
+  "nombre": "Casa Dental",
+  "nombre_largo": "Casa Dental · Odontología integral",
+  "lema": "Odontología integral",
+  "asistente": "Alejandra",
+  "asistente_descripcion": "Asistente virtual (no es la Dra. Alejandra Mendoza)",
+  "equipo": [
+    { "nombre": "Dra. Alejandra Mendoza", "rol": "Odontóloga" },
+    { "nombre": "Dra. Carolina Rojas", "rol": "Odontóloga" }
+  ],
+  "logo": "marca/casa-dental.jpg",
+  "sistema_clinico": "Dentalink (agenda, pacientes y caja de la clínica). La app todavía no está conectada a Dentalink.",
+  "horario_texto": "de lunes a viernes de 8:00 a. m. a 6:00 p. m. y los sábados de 8:00 a. m. a 1:00 p. m.",
+  "horario": [
+    { "dias": "Lunes a viernes", "horas": "8:00 a. m. – 6:00 p. m." },
+    { "dias": "Sábados", "horas": "8:00 a. m. – 1:00 p. m." },
+    { "dias": "Domingos y festivos", "horas": "Cerrado. Urgencias graves: 123" }
+  ],
+  "direccion": null,
+  "telefono": null,
+  "correo": null,
+  "emergencias": "123",
+  "moneda": "COP"
+},"servicios":{
+  "_meta": {
+    "fuente": "Catálogo de servicios de la clínica (reemplaza a programas.json de LINA).",
+    "estado": "Precios de referencia DE EJEMPLO en pesos colombianos (COP), 'desde'. Por validar con la clínica. El valor final lo da el odontólogo en la valoración; la asistente no inventa precios distintos a estos.",
+    "claves": "Palabras con las que la asistente reconoce cada servicio (sin tildes ni mayúsculas, basta con que aparezcan dentro de la pregunta).",
+    "actualizado": "2026-12-04"
+  },
+  "categorias": ["Prevención", "Estética", "Ortodoncia", "Implantes", "Urgencias", "Tratamientos", "Encías", "Niños"],
+  "servicios": [
+    { "ref": "S-01", "nombre": "Valoración con radiografía", "categoria": "Prevención", "descripcion": "Revisión completa de dientes y encías, radiografía panorámica digital y plan de tratamiento por escrito.", "precio_desde": 50000, "unidad": "por consulta", "duracion": "40 minutos", "sesiones": "1", "claves": ["valoracion", "consulta", "revision", "chequeo", "primera cita", "radiografia"] },
+    { "ref": "S-02", "nombre": "Limpieza dental (profilaxis)", "categoria": "Prevención", "descripcion": "Retiro de placa y sarro, pulido y flúor. Recomendada cada 6 meses.", "precio_desde": 120000, "unidad": "por sesión", "duracion": "45 minutos", "sesiones": "1", "claves": ["limpieza", "profilaxis", "sarro", "detartraje", "placa"] },
+    { "ref": "S-03", "nombre": "Blanqueamiento en consultorio", "categoria": "Estética", "descripcion": "Aclara varios tonos el color de los dientes en una sola cita, con gel profesional y luz.", "precio_desde": 650000, "unidad": "tratamiento completo", "duracion": "90 minutos", "sesiones": "1 a 2", "claves": ["blanqueamiento", "blanquear", "dientes blancos", "aclarar los dientes", "dientes amarillos"] },
+    { "ref": "S-04", "nombre": "Blanqueamiento en casa con férulas", "categoria": "Estética", "descripcion": "Férulas a la medida y gel para usar en casa durante 2 a 3 semanas, con controles.", "precio_desde": 450000, "unidad": "tratamiento completo", "duracion": "2 a 3 semanas", "sesiones": "2 controles", "claves": ["blanqueamiento casero", "blanqueamiento en casa", "ferulas"] },
+    { "ref": "S-05", "nombre": "Diseño de sonrisa con carillas en resina", "categoria": "Estética", "descripcion": "Corrige forma, tamaño y color de los dientes visibles con resina de alta estética.", "precio_desde": 280000, "unidad": "por diente", "duracion": "1 a 2 horas por cita", "sesiones": "1 a 3", "claves": ["diseno de sonrisa", "carillas en resina", "carillas de resina", "carilla"] },
+    { "ref": "S-06", "nombre": "Carillas en porcelana", "categoria": "Estética", "descripcion": "Láminas de porcelana muy delgadas, resistentes y de color estable.", "precio_desde": 1200000, "unidad": "por diente", "duracion": "2 a 3 citas", "sesiones": "2 a 3", "claves": ["carillas en porcelana", "carillas de porcelana", "carilla"] },
+    { "ref": "S-07", "nombre": "Ortodoncia con brackets metálicos", "categoria": "Ortodoncia", "descripcion": "Alinea los dientes y corrige la mordida. El precio es de la instalación; los controles mensuales se pagan aparte.", "precio_desde": 2500000, "unidad": "tratamiento (controles aparte)", "duracion": "12 a 24 meses", "sesiones": "Controles mensuales", "claves": ["brackets metalicos", "frenillos", "frenos", "brackets"] },
+    { "ref": "S-08", "nombre": "Ortodoncia con brackets estéticos", "categoria": "Ortodoncia", "descripcion": "Brackets de zafiro o cerámica, del color del diente, casi no se notan.", "precio_desde": 3800000, "unidad": "tratamiento (controles aparte)", "duracion": "12 a 24 meses", "sesiones": "Controles mensuales", "claves": ["brackets esteticos", "brackets de zafiro", "brackets ceramicos", "brackets"] },
+    { "ref": "S-09", "nombre": "Ortodoncia invisible con alineadores", "categoria": "Ortodoncia", "descripcion": "Alineadores transparentes y removibles hechos a la medida, sin brackets.", "precio_desde": 7500000, "unidad": "tratamiento completo", "duracion": "6 a 18 meses", "sesiones": "Controles cada 6 a 8 semanas", "claves": ["alineadores", "invisible", "invisalign", "transparentes"] },
+    { "ref": "S-10", "nombre": "Implante dental unitario", "categoria": "Implantes", "descripcion": "Reemplaza un diente perdido con un implante de titanio y su corona. Incluye la cirugía y la corona.", "precio_desde": 3500000, "unidad": "por diente", "duracion": "3 a 6 meses en total", "sesiones": "3 a 5", "claves": ["implante", "perdi un diente", "me falta un diente", "diente faltante"] },
+    { "ref": "S-11", "nombre": "Prótesis fija sobre implantes (all-on-4)", "categoria": "Implantes", "descripcion": "Dentadura fija completa apoyada en 4 a 6 implantes, para quien perdió todos los dientes de una arcada.", "precio_desde": 18000000, "unidad": "por arcada", "duracion": "4 a 6 meses", "sesiones": "4 a 6", "claves": ["all on 4", "all-on-4", "protesis sobre implantes", "dentadura fija", "caja de dientes"] },
+    { "ref": "S-12", "nombre": "Consulta de urgencia", "categoria": "Urgencias", "descripcion": "Atención el mismo día para dolor, diente partido, inflamación o golpe. Se alivia el dolor y se define el tratamiento.", "precio_desde": 90000, "unidad": "por consulta", "duracion": "30 a 60 minutos", "sesiones": "1", "claves": ["consulta de urgencia", "cita de urgencia"] },
+    { "ref": "S-13", "nombre": "Resina (calza)", "categoria": "Tratamientos", "descripcion": "Retira la caries y restaura el diente con resina del mismo color.", "precio_desde": 130000, "unidad": "por diente", "duracion": "40 minutos", "sesiones": "1", "claves": ["resina", "calza", "caries", "obturacion", "amalgama"] },
+    { "ref": "S-14", "nombre": "Endodoncia (tratamiento de conducto)", "categoria": "Tratamientos", "descripcion": "Trata el nervio del diente infectado o inflamado para conservar el diente.", "precio_desde": 450000, "unidad": "por diente", "duracion": "60 a 90 minutos", "sesiones": "1 a 2", "claves": ["endodoncia", "conducto", "nervio", "matar el nervio"] },
+    { "ref": "S-15", "nombre": "Extracción simple", "categoria": "Tratamientos", "descripcion": "Retiro de un diente que no se puede conservar, con anestesia local.", "precio_desde": 120000, "unidad": "por diente", "duracion": "30 minutos", "sesiones": "1", "claves": ["extraccion", "sacar un diente", "sacar una muela", "exodoncia"] },
+    { "ref": "S-16", "nombre": "Cirugía de cordal (muela del juicio)", "categoria": "Tratamientos", "descripcion": "Retiro quirúrgico de la muela del juicio, con control a los 8 días.", "precio_desde": 350000, "unidad": "por cordal", "duracion": "45 a 60 minutos", "sesiones": "1 + control", "claves": ["cordal", "muela del juicio", "cordales"] },
+    { "ref": "S-17", "nombre": "Corona en porcelana o zirconio", "categoria": "Tratamientos", "descripcion": "Funda a la medida que cubre y protege un diente muy dañado o con endodoncia.", "precio_desde": 1300000, "unidad": "por diente", "duracion": "2 citas", "sesiones": "2", "claves": ["corona", "funda", "zirconio"] },
+    { "ref": "S-18", "nombre": "Raspaje y alisado radicular", "categoria": "Encías", "descripcion": "Limpieza profunda bajo la encía para tratar la enfermedad periodontal.", "precio_desde": 200000, "unidad": "por cuadrante", "duracion": "60 minutos", "sesiones": "2 a 4", "claves": ["raspaje", "periodoncia", "sangrado de encias", "me sangran las encias", "encias", "piorrea"] },
+    { "ref": "S-19", "nombre": "Consulta odontopediátrica", "categoria": "Niños", "descripcion": "Revisión para niños, con enseñanza de cepillado y flúor, en un ambiente tranquilo.", "precio_desde": 70000, "unidad": "por consulta", "duracion": "30 minutos", "sesiones": "1", "claves": ["odontopediatria", "mi hijo", "mi hija", "nino", "nina", "bebe", "infantil"] },
+    { "ref": "S-20", "nombre": "Sellantes de fosas y fisuras", "categoria": "Niños", "descripcion": "Protegen las muelas de los niños contra la caries sellando sus surcos.", "precio_desde": 45000, "unidad": "por diente", "duracion": "15 minutos por diente", "sesiones": "1", "claves": ["sellante", "sellantes"] }
+  ]
+},"admision":{
+  "_meta": {
+    "fuente": "Proceso de admisión de pacientes de la clínica (misma forma que admision.json de LINA).",
+    "estado": "De ejemplo. Por validar con la clínica.",
+    "asistente": "El campo 'asistente' es la frase corta con la que ODI explica cada paso.",
+    "actualizado": "2026-12-04"
+  },
+  "pasos": [
+    { "n": 1, "nombre": "Agenda tu valoración", "resumen": "Escoge día y hora", "detalle": "Pides tu cita por la app, con ODI o con recepción. La valoración incluye radiografía panorámica.", "asistente": "pides tu cita conmigo o con recepción; la valoración incluye radiografía." },
+    { "n": 2, "nombre": "Valoración y diagnóstico", "resumen": "Revisión con el odontólogo", "detalle": "El odontólogo revisa dientes y encías, mira la radiografía y te explica qué encontró.", "asistente": "el odontólogo te revisa y te explica qué encontró." },
+    { "n": 3, "nombre": "Plan y presupuesto", "resumen": "Sabes cuánto y cuándo", "detalle": "Recibes por escrito tu plan de tratamiento, el presupuesto y las formas de pago, y firmas el consentimiento informado.", "asistente": "recibes por escrito el plan, el presupuesto y las formas de pago." },
+    { "n": 4, "nombre": "Tratamiento y controles", "resumen": "Tu sonrisa en marcha", "detalle": "Empiezas tus citas. Te recordamos cada control y puedes escribirle a la clínica por Mensajes.", "asistente": "empiezas tus citas y te recordamos cada control." }
+  ],
+  "requisitos": {
+    "lista": [
+      "Documento de identidad",
+      "Carné de EPS, medicina prepagada o seguro, si aplica",
+      "Radiografías o exámenes recientes, si los tienes",
+      "Lista de medicamentos que tomas y alergias",
+      "Menores de edad: venir con un adulto responsable"
+    ]
+  },
+  "financiacion": {
+    "texto": "Puedes pagar por cita o por fases. Ortodoncia, implantes y diseño de sonrisa se pueden pagar en cuotas con tarjeta de crédito o con financiación de entidades aliadas, sujeta a estudio. Recibimos efectivo, tarjetas, transferencia y PSE.",
+    "estado": "por_validar"
+  },
+  "presupuesto": {
+    "campos": ["nombre", "servicio", "horario_preferido", "contacto_opcional", "autorizacion_datos"],
+    "franjas": ["Mañana (8 a 12)", "Tarde (2 a 6)", "Sábado (8 a 1)", "Cualquier horario"],
+    "autorizacion": "Autorizo el tratamiento de mis datos personales, incluidos los datos de salud que comparta, conforme a la Ley 1581 de 2012 (Habeas Data), para recibir mi presupuesto y mi cita. Sé que los datos de salud son sensibles y que no estoy obligado a darlos. Puedo conocer, actualizar, rectificar o suprimir mis datos y revocar esta autorización en cualquier momento.",
+    "entrega": "La clínica responde por Mensajes, dentro de esta app."
+  }
+},"intenciones":{
+  "_meta": {
+    "que_es": "Respuestas de Alejandra (asistente virtual) por tema (misma forma que intenciones.json de LINA).",
+    "como_funciona": "Alejandra revisa los temas en este orden y responde con el primero que encaja. Las claves se comparan sin tildes ni mayúsculas, y basta con que aparezcan dentro de la pregunta.",
+    "excepto": "Frases que no cuentan para ese tema aunque contengan una clave.",
+    "marcadores": "{asistente} {clinica} {equipo} {horario} {emergencias} {pasos} {n_servicios} {categorias} {financiacion} {precio_urgencia} y, en servicios, {nombre} {descripcion} {precio} {duracion} {categoria} {lista} {area}. Salen de data/clinica.json, data/servicios.json y data/admision.json.",
+    "tarjeta": "Qué se muestra debajo de la respuesta en el chat: pasos, requisitos, mensajes, urgencia o servicios.",
+    "gestos": "saludo, hablando, escucha, pensando, gracias, aclara, despedida, reposo (imágenes avatar/*.webp). 'servicio' se muestra como hablando, con fichas.",
+    "seguridad": "Alejandra no diagnostica, no receta medicamentos y ante señales de alarma remite a urgencias (123).",
+    "actualizado": "2026-12-04"
+  },
+  "saludo_inicial": "¡Hola! Soy {asistente}, la asistente virtual de {clinica}, odontología integral. Puedo contarte de nuestros servicios, precios y cómo pedir tu cita. ¿En qué te ayudo?",
+  "voz": {
+    "que_es": "Cómo elige Alejandra su voz en el navegador: voz de mujer en español, primero de estos países; nunca de hombre si hay otra.",
+    "paises": ["es-CO", "es-MX", "es-US", "es-419", "es-ES"],
+    "mujer": ["female", "mujer", "salomé", "salome", "dalia", "paulina", "mónica", "monica", "marisol", "soledad", "angélica", "angelica", "isabela", "francisca", "esperanza", "elvira", "helena", "laura", "sabina", "lucía", "lucia", "paloma", "ximena", "andrea", "valentina", "catalina", "camila", "elena", "lupe", "penélope", "penelope", "conchita", "paola", "larissa", "google español", "google español de estados unidos"],
+    "hombre": ["hombre", "jorge", "diego", "juan", "carlos", "pablo", "raúl", "raul", "álvaro", "alvaro", "enrique", "miguel", "tomás", "tomas", "gonzalo", "gerardo", "alonso", "josé", "jose", "andrés", "andres", "eddy", "reed", "rocko", "grandpa"],
+    "mejor_calidad": ["natural", "neural", "online", "enhanced", "premium", "mejorada"]
+  },
+  "temas": [
+    { "id": "urgencia_grave", "claves": ["no puedo respirar", "no puedo tragar", "dificultad para respirar", "sangrado que no para", "no para de sangrar", "cara hinchada", "se me hincho la cara", "hinchazon en la cara", "ojo hinchado", "fiebre", "golpe fuerte", "accidente", "me cai y"], "respuesta": "Eso puede ser grave y no debe esperar. Ve ya a urgencias de un hospital o llama al {emergencias}. Cuando estés atendido, escríbenos por Mensajes y te damos una cita prioritaria.", "gesto": "aclara", "tarjeta": "urgencia" },
+    { "id": "identidad", "claves": ["eres humana", "eres una persona", "eres real", "eres un robot", "eres ia", "eres doctora", "eres odontologa", "eres la doctora", "eres la dra"], "respuesta": "Soy {asistente}, la asistente virtual de {clinica}. No soy la Dra. Alejandra Mendoza ni una persona, y no puedo diagnosticar, pero te oriento con servicios, precios y citas, y te paso con la clínica cuando lo necesites.", "gesto": "hablando" },
+    { "id": "persona", "claves": ["humano", "persona", "hablar con alguien", "recepcion", "secretaria", "asesor", "queja", "reclamo", "reembolso", "mensaje a la clinica", "escribirle a la clinica", "escribir a la clinica", "enviar una foto", "enviar un archivo", "mandar una foto"], "excepto": ["personas mayores"], "respuesta": "Te paso con una persona de la clínica. Abre Mensajes: allí te responden por escrito y puedes enviar fotos, videos o archivos, como una radiografía.", "gesto": "aclara", "tarjeta": "mensajes" },
+    { "id": "urgencia", "claves": ["urgencia", "emergencia", "me duele", "dolor de muela", "dolor de diente", "dolor fuerte", "mucho dolor", "se me partio", "se me rompio", "se me quebro", "se me cayo", "se me despego", "inflamad", "hinchad", "absceso", "flemon", "me sangra"], "respuesta": "Siento que estés así. Atendemos urgencias el mismo día, {horario}; la consulta de urgencia cuesta {precio_urgencia}.\nSi tienes hinchazón que dificulta respirar o tragar, fiebre o un sangrado que no para, ve a urgencias de un hospital o llama al {emergencias}.\nNo tomes medicamentos sin indicación. ¿Le aviso a la clínica por Mensajes?", "gesto": "aclara", "tarjeta": "urgencia" },
+    { "id": "servicio", "tipo": "servicio", "respuesta": "{nombre}: {descripcion}\nPrecio de referencia: {precio}. Duración: {duracion}.\nEl valor exacto te lo da el odontólogo en la valoración. ¿Quieres pedir tu cita?", "respuesta_varios": "Tenemos varias opciones:\n{lista}\n¿Cuál te interesa?", "gesto": "servicio" },
+    { "id": "financiacion", "claves": ["financ", "cuotas", "a plazos", "credito", "tarjeta", "pse", "eps", "prepagada", "convenio", "seguro", "formas de pago", "medios de pago", "descuento"], "respuesta": "{financiacion}\nSi tienes EPS o prepagada, cuéntale a la clínica cuál es para revisar qué cubre. ¿Te preparo un presupuesto?", "gesto": "hablando" },
+    { "id": "precio", "claves": ["precio", "cuesta", "costo", "valor", "cuanto", "tarifa", "pagar"], "respuesta": "Los precios dependen del tratamiento. Por ejemplo, la valoración con radiografía es desde $50.000 y la limpieza desde $120.000. Dime qué tratamiento te interesa y te digo su precio de referencia. Nunca te pediré datos de tarjeta en este chat.", "gesto": "aclara" },
+    { "id": "requisitos", "claves": ["requisit", "documento", "papeles", "que debo llevar", "que llevo", "que necesito llevar", "que necesito para"], "respuesta": "Para tu cita trae:\n· Documento de identidad\n· Carné de EPS, prepagada o seguro, si aplica\n· Radiografías o exámenes recientes, si los tienes\n· La lista de medicamentos que tomas y tus alergias\nLos menores vienen con un adulto responsable.", "gesto": "hablando", "tarjeta": "requisitos" },
+    { "id": "cita", "claves": ["cita", "agendar", "agenda", "reservar", "turno", "primera vez", "admision", "proceso", "pasos", "empezar", "como funciona"], "respuesta": "Son cuatro pasos:\n{pasos}\n¿Empezamos? Cuéntame qué tratamiento te interesa o pide tu presupuesto.", "gesto": "hablando", "tarjeta": "pasos" },
+    { "id": "categoria", "tipo": "categoria", "respuesta": "En {area} tenemos:\n{lista}\n¿Cuál te interesa?", "gesto": "servicio" },
+    { "id": "servicios", "claves": ["servicio", "tratamiento", "que hacen", "que ofrecen", "especialidad", "que tienen"], "respuesta": "Tenemos {n_servicios} servicios en estas áreas: {categorias}. ¿Cuál te interesa? También puedes verlos todos en Servicios.", "gesto": "servicio" },
+    { "id": "horario", "claves": ["horario", "a que hora", "abren", "atienden", "sabado", "domingo", "festivo", "donde quedan", "direccion", "ubicacion", "telefono"], "respuesta": "Atendemos {horario}. Domingos y festivos está cerrado; si es grave, llama al {emergencias}. La dirección y el teléfono te los confirma la clínica por Mensajes.", "gesto": "hablando" },
+    { "id": "miedo", "claves": ["miedo", "nervios", "nerviosa", "nervioso", "ansiedad", "panico", "es doloroso", "va a doler", "duele el", "duele la"], "respuesta": "Es muy común sentir eso. Cuéntaselo al odontólogo al llegar: te explica cada paso antes de hacerlo, usa anestesia local y puedes pedir una pausa cuando quieras.", "gesto": "gracias" },
+    { "id": "equipo", "claves": ["doctora", "doctoras", "odontologa", "odontologo", "quien atiende", "quien me atiende", "quienes atienden", "alejandra mendoza", "carolina", "mendoza", "rojas", "especialista"], "respuesta": "En {clinica} te atienden {equipo}. Cuando pidas tu cita, cuéntale a la clínica si prefieres a alguna de ellas.", "gesto": "hablando" },
+    { "id": "cuidados", "claves": ["cepill", "seda dental", "hilo dental", "cuidar mis dientes", "cada cuanto", "enjuague", "higiene"], "respuesta": "Lo básico: cepíllate tres veces al día con crema con flúor, usa seda dental todos los días y ven a limpieza cada 6 meses. Si algo te duele o te sangra, no esperes al control.", "gesto": "hablando" },
+    { "id": "saludo", "claves": ["hola", "buenas", "buenos dias", "buenas tardes", "saludo"], "respuesta": "¡Hola! Soy {asistente}, la asistente virtual de {clinica}. ¿En qué te ayudo?", "gesto": "saludo" },
+    { "id": "despedida", "claves": ["adios", "chao", "hasta luego", "nos vemos"], "respuesta": "Fue un gusto ayudarte. Cuida esa sonrisa; aquí estaré cuando quieras volver.", "gesto": "despedida" },
+    { "id": "gracias", "claves": ["gracias"], "respuesta": "Con gusto. Aquí sigo si necesitas algo más.", "gesto": "gracias" }
+  ],
+  "por_defecto": { "id": "sin_dato", "respuesta": "No tengo ese dato confirmado y prefiero no inventarlo. Puedo contarte de servicios, precios, citas o urgencias, o pasarte con la clínica por Mensajes. ¿Por dónde empezamos?", "gesto": "aclara" }
+}});
+})();
+/* ASISTENTE:fin */
+</script>
+<script>
+{
+ const A = ODI;
+ const { C, S, CATS, STEPS, norm, precio } = A;
+ const NOM = C.asistente;
+
+ const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const $ = id => document.getElementById(id);
+ const arch = $('arch'), say = $('say'), you = $('you'), hint = $('hint'), toastEl = $('toast');
+ const ALT = { saludo: 'saludando', hablando: 'explicando', escucha: 'escuchando', pensando: 'pensando', gracias: 'agradecida', aclara: 'aclarando una duda', despedida: 'despidiéndose', reposo: 'sonriendo' };
+ let front = $('imgA'), back = $('imgB'), cur = 'saludo', idleT;
+ let lastSwap = 0;
+ const setState = st => {
+  if (st === 'servicio') st = 'hablando';
+  if (!ALT[st]) st = 'hablando';
+  if (st === cur) return; cur = st; lastSwap = Date.now();
+  back.onload = () => { back.style.opacity = 1; front.style.opacity = 0; back.alt = NOM + ', asistente virtual, ' + ALT[st]; back.removeAttribute('aria-hidden'); front.alt = ''; front.setAttribute('aria-hidden', 'true'); [front, back] = [back, front]; };
+  back.src = 'avatar/' + st + '.webp';
+ };
+ const toIdle = () => { clearTimeout(idleT); idleT = setTimeout(() => { if (!arch.classList.contains('talk') && cur !== 'despedida') setState('reposo'); }, 20000); };
+ addEventListener('load', () => setTimeout(() => Object.keys(ALT).forEach(k => { const i = new Image(); i.src = 'avatar/' + k + '.webp'; }), 800));
+
+ let toastT;
+ const toast = t => { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 6000); };
+
+ /* Preferencias (solo en este navegador) */
+ let prefs = { rate: 1, trato: 'tu', letra: 'normal', avisos: true, sonido: true };
+ try { Object.assign(prefs, JSON.parse(localStorage.getItem('odiPrefs') || '{}')); } catch (e) {}
+ const savePrefs = () => { try { localStorage.setItem('odiPrefs', JSON.stringify(prefs)); } catch (e) {} };
+ const applyLetra = () => document.documentElement.classList.toggle('big', prefs.letra === 'grande');
+ applyLetra();
+ const USTED = [
+  [/\bte la\b/g,'se la'],[/\bte lo\b/g,'se lo'],[/\bTe\b/g,'Le'],[/\bte\b/g,'le'],[/\bTu\b/g,'Su'],[/\btu\b/g,'su'],[/\btus\b/g,'sus'],
+  [/\b(dar|contar|ayudar|explicar|orientar|conectar|enviar|escuchar|preparar|pasar)te\b/g,'$1le'],[/\bNecesitas\b/g,'Necesita'],[/\bEstás\b/g,'Está'],[/\bestás\b/g,'está'],[/\bestés\b/g,'esté'],[/\bCompletaste\b/g,'Completó'],[/\bcompletaste\b/g,'completó'],[/\bLlena\b/g,'Llene'],[/\bElige\b/g,'Elija'],[/\belige\b/g,'elija'],[/\bEscoge\b/g,'Escoja'],[/\bpides\b/g,'pide'],[/\bsigues\b/g,'sigue'],[/\bcontigo\b/g,'con usted'],[/\bQuieres\b/g,'Quiere'],[/\bquieres\b/g,'quiere'],[/\bquieras\b/g,'quiera'],[/\bpuedes\b/g,'puede'],[/\bpuedas\b/g,'pueda'],
+  [/\bnecesitas\b/g,'necesita'],[/\bnecesites\b/g,'necesite'],[/\btienes\b/g,'tiene'],[/\btengas\b/g,'tenga'],[/\btomas\b/g,'toma'],[/\bVas\b/g,'Va'],[/\bvas\b/g,'va'],[/\bVe ya\b/g,'Vaya ya'],[/\bve a\b/g,'vaya a'],[/\bllama al\b/g,'llame al'],[/\bNo tomes\b/g,'No tome'],[/\btrae\b/g,'traiga'],[/\bven a\b/g,'venga a'],[/\busa\b/g,'use'],
+  [/\bCuéntame\b/g,'Cuénteme'],[/\bcuéntame\b/g,'cuénteme'],[/\bCuéntaselo\b/g,'Cuénteselo'],[/\bEscríbeme\b/g,'Escríbame'],[/\bescríbeme\b/g,'escríbame'],[/\bescríbenos\b/g,'escríbanos'],[/\bEscríbele\b/g,'Escríbale'],[/\bToca\b/g,'Toque'],[/\btoca\b/g,'toque'],[/\bAbre\b/g,'Abra'],[/\babre\b/g,'abra'],[/\bcepíllate\b/g,'cepíllese'],[/\bDime\b/g,'Dígame'],
+  [/\bPrueba con\b/g,'Pruebe con'],[/\bhablas\b/g,'habla'],[/\bpagas\b/g,'paga'],[/\bfirmas\b/g,'firma'],[/\bempiezas\b/g,'empieza'],[/\brecibes\b/g,'recibe'],[/\bEscribe\b/g,'Escriba'],[/\bpreguntas\b/g,'pregunta'],[/\bdeseas\b/g,'desea'],[/\bescúchame\b/g,'escúcheme']
+ ];
+ const T = t => prefs.trato === 'usted' ? USTED.reduce((a, [re, to]) => a.replace(re, to), t) : t;
+ const YO = () => prefs.trato === 'usted' ? 'Usted' : 'Tú';
+
+ /* Voz de salida */
+ const soundBtn = $('sound');
+ let voiceOn = true;
+ try { voiceOn = localStorage.getItem('odiVoz') !== '0'; } catch (e) {}
+ soundBtn.setAttribute('aria-pressed', String(voiceOn));
+ soundBtn.addEventListener('click', () => {
+  voiceOn = !voiceOn; soundBtn.setAttribute('aria-pressed', String(voiceOn));
+  try { localStorage.setItem('odiVoz', voiceOn ? '1' : '0'); } catch (e) {}
+  if (!voiceOn) try { speechSynthesis.cancel(); } catch (e) {}
+  toast(voiceOn ? 'Voz de ' + NOM + ' activada.' : 'Voz de ' + NOM + ' apagada. Verás sus respuestas en los subtítulos.');
+ });
+ let esVoice = null;
+ const pickVoice = () => { try { esVoice = A.elegirVoz(speechSynthesis.getVoices()); } catch (e) {} };
+ if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+ const endTalk = () => { arch.classList.remove('talk'); setTimeout(() => { if (cur !== 'despedida' && !listening) setState('escucha'); }, 900); toIdle(); };
+ const speak = t => {
+  arch.classList.add('talk');
+  const plain = t.replace(/·/g, '').replace(/\n/g, '. ').replace(/\$(\d)/g, '$1').replace(/(\d)\.(?=\d{3}\b)/g, '$1');
+  if (!voiceOn || !('speechSynthesis' in window)) { setTimeout(endTalk, Math.min(6000, 900 + plain.length * 28)); return; }
+  try {
+   speechSynthesis.cancel();
+   const u = new SpeechSynthesisUtterance(plain);
+   u.lang = esVoice ? esVoice.lang : 'es-CO'; if (esVoice) u.voice = esVoice; u.rate = prefs.rate;
+   u.onend = endTalk; u.onerror = endTalk;
+   speechSynthesis.speak(u);
+  } catch (e) { endTalk(); }
+ };
+
+ /* Conversación con Alejandra */
+ const SALUDO = A.SALUDO;
+ say.textContent = T(SALUDO);
+ let busy = false, last = say.textContent;
+ const show = (el, t) => { el.classList.remove('fade'); void el.offsetWidth; el.textContent = t; if (!reduce) el.classList.add('fade'); if (el === say) { el.scrollTop = 0; requestAnimationFrame(() => el.classList.toggle('more', el.scrollHeight > el.clientHeight + 4)); } };
+ const H = [{ who: 'l', text: say.textContent }];
+ const ask = text => {
+  text = text.trim(); if (!text || busy) return;
+  busy = true; clearTimeout(idleT); document.documentElement.classList.remove('noscroll');
+  you.innerHTML = '<b>' + esc(YO()) + '</b>' + esc(text);
+  H.push({ who: 'u', text }); if (mode === 'chat') renderChat();
+  if (/\busted\b/i.test(text) && prefs.trato !== 'usted') { prefs.trato = 'usted'; savePrefs(); toast(NOM + ' le tratará de usted. Puede cambiarlo en Ajustes.'); }
+  setState('pensando'); show(say, NOM + ' está pensando…');
+  setTimeout(() => {
+   const r = A.responder(text), t = T(r.texto); last = t;
+   H.push({ who: 'l', text: t, card: cardsFor(r) }); if (mode === 'chat') renderChat();
+   setState(r.gesto); show(say, t); speak(t); busy = false;
+  }, 900);
+ };
+
+ /* Fichas y tarjetas */
+ const ficha = (s, inChat) => `<article class="ficha"><div class="ref"><span>${esc(s.categoria)}</span><span>${esc(s.ref)}</span></div><h3>${esc(s.nombre)}</h3><p class="desc">${esc(s.descripcion)}</p><dl><dt>Precio</dt><dd>${esc(cap(precio(s)))}</dd><dt>Duración</dt><dd>${esc(s.duracion)}</dd><dt>Sesiones</dt><dd>${esc(s.sesiones)}</dd></dl><div class="rowB">${inChat ? '' : `<button type="button" class="btnL" data-ask="${esc('Quiero información de ' + s.nombre)}">Preguntar a ${esc(NOM)}</button>`}<button type="button" class="${inChat ? 'btnL' : 'btnG'}" data-go="cotizacion" data-serv="${esc(s.ref)}">Pedir presupuesto</button></div></article>`;
+ const ROM = ['I','II','III','IV','V','VI'];
+ const STEPCARD = () => `<div class="steps"><ol>${STEPS.map((x, i) => { const [t, ...r] = x.split(': '); return `<li><b>${ROM[i]}</b><span><strong>${esc(t)}</strong>${esc(T(cap(r.join(': '))))}</span></li>`; }).join('')}</ol></div>`;
+ const REQCARD = () => `<ul class="req">${A.admision.requisitos.lista.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+ const URGCARD = () => `<div class="urg"><strong>Señales de alarma</strong><p>${esc(T(`Hinchazón que dificulta respirar o tragar, fiebre o sangrado que no para: ve a urgencias de un hospital o llama al ${C.emergencias}.`))}</p><div class="rowB" style="margin:0"><button type="button" class="btnL" data-go="mensajes">Avisar a la clínica</button></div></div>`;
+ const cardsFor = r => {
+  if (r.tarjeta === 'pasos') return STEPCARD() + `<div class="rowB"><button type="button" class="btnL" data-go="cotizacion">Pedir presupuesto</button><button type="button" class="btnG" data-go="mensajes">Escribir a la clínica</button></div>`;
+  if (r.tarjeta === 'requisitos') return REQCARD();
+  if (r.tarjeta === 'mensajes') return `<div class="rowB"><button type="button" class="btnL" data-go="mensajes">Abrir Mensajes</button></div>`;
+  if (r.tarjeta === 'urgencia') return URGCARD();
+  if (r.servicios && r.servicios.length) return r.servicios.slice(0, 6).map(s => ficha(s, true)).join('');
+  return '';
+ };
+ const msgHTML = m => `<div class="msg ${m.who}"><span class="who">${m.who === 'l' ? esc(NOM) : esc(YO())}</span>${esc(m.text)}</div>` + (m.card ? `<div class="cards">${m.card}</div>` : '');
+
+ /* Hoja */
+ const sheet = $('sheet'), scrim = $('scrim'), shBody = $('shBody'), shTitle = $('shTitle'), shForm = $('shForm'), shQ = $('shQ');
+ const msgForm = $('msgForm'), msgQ = $('msgQ'), msgBtn = $('msgBtn'), msgFile = $('msgFile'), msgAtt = $('msgAtt');
+ let mode = null, lastFocus = null;
+ const tabBtns = [...document.querySelectorAll('.tabs button')];
+ const markTab = t => tabBtns.forEach(b => b.setAttribute('aria-current', String(b.dataset.tab === t)));
+ const renderChat = () => { shBody.innerHTML = H.map(msgHTML).join(''); shBody.scrollTop = shBody.scrollHeight; };
+
+ let pf = 'all';
+ const renderProgs = () => {
+  const F = [['all', 'Todos'], ...CATS.map(a => ['c:' + a, a])];
+  const list = S.filter(s => pf === 'all' || s.categoria === pf.slice(2));
+  shBody.innerHTML = `<div class="chips" role="group" aria-label="Filtrar servicios">${F.map(f => `<button class="chip" type="button" data-f="${esc(f[0])}" aria-pressed="${f[0] === pf}">${esc(f[1])}</button>`).join('')}</div><p class="count">${list.length === 1 ? '1 servicio' : list.length + ' servicios'}</p><div class="cards" style="max-width:none">${list.map(s => ficha(s)).join('')}</div><p class="count">Precios de referencia de ejemplo, en pesos colombianos. El valor final lo da el odontólogo en la valoración.</p>`;
+ };
+
+ /* Avisos: sonido, vibración y notificación del navegador */
+ let actx = null;
+ addEventListener('pointerdown', () => { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} }, { passive: true });
+ const ding = () => { try { if (!actx) return; const t0 = actx.currentTime; [880, 1320].forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(), s = t0 + i * .16; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.25, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + .3); o.connect(g); g.connect(actx.destination); o.start(s); o.stop(s + .32); }); } catch (e) {} };
+ const permiso = () => { try { return 'Notification' in window ? Notification.permission : 'no'; } catch (e) { return 'no'; } };
+ const estadoPermiso = () => ({ granted: 'Activadas en este dispositivo.', denied: 'Bloqueadas por el navegador. Actívalas en los ajustes del navegador para este sitio.', default: 'Sin activar.', no: 'Este navegador no permite notificaciones aquí: te avisamos con sonido, vibración y el número rojo mientras la app esté abierta.' })[permiso()] || '';
+ const pedirPermiso = async () => {
+  if (permiso() === 'no') { toast(T(estadoPermiso())); return; }
+  try { const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Listo: verás los avisos de mensajes en este dispositivo.' : 'El navegador no dio permiso. Igual te avisamos con sonido y vibración mientras la app esté abierta.'); }
+  catch (e) { toast('El navegador no permitió activar las notificaciones aquí. Te avisamos con sonido y vibración mientras la app esté abierta.'); }
+  if (mode === 'ajustes') renderSettings(); else if (mode === 'mensajes') renderMensajes();
+ };
+ const avisoPermiso = () => prefs.avisos && permiso() === 'default' ? `<div class="trial">${esc(T('Activa los avisos para enterarte de cada mensaje de la clínica.'))}<div class="rowB" style="margin:8px 0 0"><button type="button" class="btnG" data-permiso>Activar avisos</button></div></div>` : '';
+
+ const renderSettings = () => {
+  const seg = (k, opts) => `<div class="seg" role="group" aria-label="${k}">${opts.map(([v, l]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(prefs[k]) === String(v)}">${l}</button>`).join('')}</div>`;
+  shBody.innerHTML = `<label class="set"><span>Avisos de mensajes<small>Sonido, vibración y notificación cuando la clínica te escribe</small></span><input type="checkbox" id="setAvisos" ${prefs.avisos ? 'checked' : ''}></label>
+   <label class="set"><span>Sonido del aviso</span><input type="checkbox" id="setSonido" ${prefs.sonido ? 'checked' : ''}></label>
+   <div class="blk">Notificaciones del celular<small>${esc(T(estadoPermiso()))}</small><div class="rowB">${permiso() === 'default' ? '<button type="button" class="btnL" data-permiso>Activar notificaciones</button>' : ''}<button type="button" class="btnG" id="tryAviso">Probar aviso</button></div><small>${esc(T('Los avisos llegan mientras la app está abierta, aunque esté en segundo plano. Con la app cerrada no llegan en esta versión.'))}</small></div>
+   <label class="set"><span>Voz de ${esc(NOM)}<small>Lee en voz alta sus respuestas</small></span><input type="checkbox" id="setVoz" ${voiceOn ? 'checked' : ''}></label>
+   <div class="blk">Velocidad de la voz${seg('rate', [[0.85, 'Lenta'], [1, 'Normal'], [1.15, 'Rápida']])}<button type="button" class="btnG" id="tryVoz" style="margin-top:8px">Probar voz</button></div>
+   <div class="blk">Trato<small>${esc(NOM)} cambia a usted sola si usted lo usa al escribir.</small>${seg('trato', [['tu', 'Tú'], ['usted', 'Usted']])}</div>
+   <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
+   <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
+   <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
+  $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
+  $('setSonido').addEventListener('change', e => { prefs.sonido = e.target.checked; savePrefs(); });
+  $('tryAviso').addEventListener('click', () => { if (prefs.sonido) ding(); try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {} try { if (permiso() === 'granted') new Notification('Casa Dental', { body: 'Así te llegará un mensaje de la clínica.', icon: 'icon.png' }); } catch (e) {} toast('Así te llegará un mensaje de la clínica.'); });
+  $('setVoz').addEventListener('change', () => soundBtn.click());
+  $('tryVoz').addEventListener('click', () => { if (!voiceOn) soundBtn.click(); speak(T('Así sueno a esta velocidad. ¿Te parece bien?')); });
+  $('clearChat').addEventListener('click', () => { H.length = 0; H.push({ who: 'l', text: T('Empezamos de nuevo. ¿En qué te ayudo?') }); you.textContent = ''; show(say, H[0].text); setState('saludo'); toast('Conversación borrada.'); });
+  shBody.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+   const k = b.dataset.k, v = k === 'rate' ? Number(b.dataset.v) : b.dataset.v; prefs[k] = v; savePrefs();
+   b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+   if (k === 'letra') applyLetra();
+   if (k === 'trato') { if (H.length === 1) { H[0].text = T(SALUDO); show(say, H[0].text); } toast(v === 'usted' ? NOM + ' le tratará de usted.' : NOM + ' te tratará de tú.'); }
+  }));
+ };
+
+ /* Datos de esta visita */
+ const perfil = { nombre: '', servicio: '', paso: 0 };
+ const FRANJAS = A.admision.presupuesto.franjas;
+ const TRIAL = 'Versión de prueba: aquí no hay conexión con la clínica, así que estos datos no se envían ni se guardan.';
+ const servNom = s => s.nombre + ' (' + precio(s) + ')';
+ const renderCotiz = () => {
+  const real = CH.listo;
+  shBody.innerHTML = `<p class="trial">${esc(T(real ? 'Tu solicitud llega a la clínica por Mensajes y te responden allí mismo, por escrito.' : TRIAL))}</p>
+  <form id="cot" novalidate>
+   <label class="fld"><span>Nombre</span><input id="cNombre" autocomplete="name" value="${esc(perfil.nombre)}"><em class="err" id="eNombre"></em></label>
+   <label class="fld"><span>Servicio</span><select id="cServ"><option value="">${esc(T('Elige un servicio'))}</option>${S.map(s => `<option ${perfil.servicio === s.nombre ? 'selected' : ''} value="${esc(s.nombre)}">${esc(servNom(s))}</option>`).join('')}</select><em class="err" id="eServ"></em></label>
+   <label class="fld"><span>Horario preferido para la cita</span><select id="cFranja">${FRANJAS.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>
+   <label class="fld"><span>Correo o celular (opcional)</span><input id="cCont" inputmode="email" autocomplete="off" placeholder="Correo o número de celular"></label>
+   <label class="consent"><input type="checkbox" id="cOk"><span>${esc(A.admision.presupuesto.autorizacion)}</span></label><em class="err" id="eOk"></em>
+   <div class="rowB"><button class="btnL" type="submit">${real ? 'Enviar a la clínica' : 'Pedir presupuesto de prueba'}</button></div>
+  </form>`;
+  const f = $('cot');
+  f.addEventListener('input', e => { const id = { cNombre: 'eNombre', cServ: 'eServ', cOk: 'eOk' }[e.target.id]; if (id) { $(id).textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+  f.addEventListener('submit', async e => {
+   e.preventDefault();
+   const v = { nombre: $('cNombre').value.trim(), serv: $('cServ').value, franja: $('cFranja').value, cont: $('cCont').value.trim(), ok: $('cOk').checked };
+   const bad = [];
+   if (!v.nombre) bad.push(['cNombre', 'eNombre', 'Escribe tu nombre.']);
+   if (!v.serv) bad.push(['cServ', 'eServ', 'Elige el servicio.']);
+   if (!v.ok) bad.push(['cOk', 'eOk', 'Para pedir el presupuesto necesitamos tu autorización.']);
+   bad.forEach(([i, er, m]) => { $(er).textContent = T(m); $(i).setAttribute('aria-invalid', 'true'); });
+   if (bad.length) { $(bad[0][0]).focus(); return; }
+   perfil.nombre = v.nombre; perfil.servicio = v.serv; perfil.paso = Math.max(perfil.paso, 1);
+   let enviado = false;
+   if (CH.listo) enviado = await enviar(`Solicitud de presupuesto\nNombre: ${v.nombre}\nServicio: ${v.serv}\nHorario preferido: ${v.franja}\nContacto: ${v.cont || 'No indicado'}\nAutorización de datos (Ley 1581): sí`, null, CH.uid);
+   shBody.innerHTML = `<p class="trial">${esc(T(enviado ? 'Enviada a la clínica. Te responden en Mensajes; te avisaremos cuando llegue la respuesta.' : TRIAL))}</p><div class="summary"><strong style="font:600 19px var(--fell)">Solicitud de presupuesto</strong><dl><dt>Nombre</dt><dd>${esc(v.nombre)}</dd><dt>Servicio</dt><dd>${esc(v.serv)}</dd><dt>Horario</dt><dd>${esc(v.franja)}</dd><dt>Contacto</dt><dd>${esc(v.cont || 'No indicado')}</dd><dt>Ley 1581</dt><dd>Autorizado</dd></dl></div>
+    <div class="rowB">${enviado ? '<button type="button" class="btnL" data-go="mensajes">Ver Mensajes</button>' : ''}<button type="button" class="${enviado ? 'btnG' : 'btnL'}" data-go="proceso">Ver mi tratamiento</button><button type="button" class="btnG" data-go="chat">Seguir con ${esc(NOM)}</button></div>`;
+   habla(enviado ? `Listo, ${v.nombre}. Envié tu solicitud de presupuesto para ${v.serv} a la clínica. Te responden por Mensajes y te aviso cuando llegue.` : `Listo, ${v.nombre}. Recibí tu solicitud de prueba para ${v.serv}. En esta vista no hay conexión con la clínica, así que no se envió ni se guardó nada.`, 'gracias');
+  });
+ };
+ const PASOS = STEPS.map(x => x.split(': '));
+ const renderProceso = () => {
+  const st = i => i < perfil.paso ? 'done' : i === perfil.paso ? 'now' : '';
+  const lab = i => i < perfil.paso ? 'Hecho' : i === perfil.paso ? 'Estás aquí' : 'Pendiente';
+  shBody.innerHTML = `<p class="trial">${esc(T('Versión de prueba: tu avance no se guarda. En la versión real, aquí verás tus citas y tu plan de tratamiento.'))}</p>
+   ${perfil.servicio ? `<p style="margin:0 0 12px;font-size:16px">${esc(T('Tu tratamiento: '))}<strong>${esc(perfil.servicio)}</strong></p>` : ''}
+   <ol class="tl2">${PASOS.map(([t, d], i) => `<li class="${st(i)}"><em>${esc(T(lab(i)))}</em><strong>${ROM[i]} · ${esc(t)}</strong><p>${esc(cap(T(d)))}</p>${i === perfil.paso ? `<div class="rowB">${i === 0 ? `<button type="button" class="btnL" data-go="cotizacion">Pedir presupuesto</button>` : ''}<button type="button" class="btnG" data-step="${i}">Marcar como hecho (prueba)</button></div>` : ''}</li>`).join('')}</ol>
+   ${perfil.paso >= 4 ? `<p class="summary">${esc(T('¡Completaste los cuatro pasos de prueba! En la versión real, aquí verías tus próximos controles.'))}</p>` : ''}
+   <div class="rowB"><button type="button" class="btnG" data-go="mensajes">Escribir a la clínica</button></div>`;
+ };
+
+ /* ===== Mensajes entre personas, dentro de la app (sin WhatsApp) =====
+    Base de datos de la plataforma: chats/<idPaciente> (resumen) y chats/<idPaciente>/m/<id> (mensajes).
+    Cada paciente ve solo su chat; el equipo de la clínica (Editores) ve la bandeja completa. */
+ const CH = { listo: false, fallo: false, lento: false, db: null, user: null, assets: null, uid: null, staff: false, viendo: null, hilos: [], msgs: {}, leido: {}, subs: {}, nombres: {}, avisados: new Set(), enviando: false };
+ const getClaude = () => { try { if (window.claude && window.claude.use) return window.claude; } catch (e) {} try { if (parent !== window && parent.claude && parent.claude.use) return parent.claude; } catch (e) {} return null; };
+ const hora = t => { if (!t) return ''; const d = new Date(t), n = new Date(); const hm = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); return d.toDateString() === n.toDateString() ? hm : d.getDate() + '/' + (d.getMonth() + 1) + ' ' + hm; };
+ const dia = t => { const d = new Date(t), n = new Date(), y = new Date(n); y.setDate(n.getDate() - 1); if (d.toDateString() === n.toDateString()) return 'Hoy'; if (d.toDateString() === y.toDateString()) return 'Ayer'; return d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }); };
+ const tam = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+
+ const cargarNombres = async ids => {
+  const faltan = [...new Set(ids)].filter(i => i && !(i in CH.nombres));
+  if (!faltan.length || !CH.user || !CH.user.profiles) return;
+  try { const ps = await CH.user.profiles(faltan); faltan.forEach(i => { CH.nombres[i] = (ps && ps[i] && ps[i].name) || ''; }); }
+  catch (e) { faltan.forEach(i => { CH.nombres[i] = ''; }); }
+ };
+ const sinLeer = () => {
+  if (!CH.listo) return 0;
+  let n = (CH.msgs[CH.uid] || []).filter(m => m.de !== CH.uid && (m.t || 0) > (CH.leido[CH.uid] || 0)).length;
+  if (CH.staff) n += CH.hilos.filter(x => x.id !== CH.uid && x.ultimoRol === 'paciente' && x.ultimoDe !== CH.uid && (x.t || 0) > (CH.leido[x.id] || 0)).length;
+  return n;
+ };
+ const refrescarBadge = () => {
+  const n = sinLeer();
+  document.querySelectorAll('[data-bdg]').forEach(b => { b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n); });
+  try { if (navigator.setAppBadge) n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } catch (e) {}
+ };
+ let guardando = false, otraVez = false;
+ const guardarLeido = async () => {
+  if (!CH.listo) return;
+  if (guardando) { otraVez = true; return; }
+  guardando = true;
+  try { await CH.db.doc('data/users/' + CH.uid + '/estado').set({ leido: { ...CH.leido } }); } catch (e) {}
+  guardando = false;
+  if (otraVez) { otraVez = false; guardarLeido(); }
+ };
+ const marcarLeido = h => {
+  const tmax = Math.max(0, ...(CH.msgs[h] || []).map(m => m.t || 0));
+  if (tmax > (CH.leido[h] || 0)) { CH.leido[h] = tmax; guardarLeido(); }
+  refrescarBadge();
+ };
+ const mirando = h => mode === 'mensajes' && CH.viendo === h && !document.hidden;
+ const avisar = (m, h, n) => {
+  if (!prefs.avisos) return;
+  const quien = m.rol === 'clinica' ? 'la clínica' : (CH.nombres[m.de] || 'un paciente');
+  const cuerpo = m.texto ? String(m.texto).slice(0, 140) : (m.archivo ? 'Archivo: ' + m.archivo.nombre : 'Mensaje nuevo');
+  const titulo = n > 1 ? n + ' mensajes nuevos' : 'Mensaje de ' + quien;
+  toast(titulo + ': ' + cuerpo);
+  if (prefs.sonido) ding();
+  try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {}
+  try { if (permiso() === 'granted') { const no = new Notification(titulo, { body: cuerpo, icon: 'icon.png', tag: 'odonto-' + h }); no.onclick = () => { try { window.focus(); } catch (e) {} abrirHilo(h); }; } } catch (e) {}
+ };
+
+ const escucharHilo = h => {
+  if (CH.subs[h]) return;
+  const timer = setTimeout(() => { if (!CH.msgs[h]) { CH.lento = true; if (mirando(h)) pintarHilo(h); } }, 10000);
+  CH.subs[h] = CH.db.collection('chats/' + h + '/m').orderBy('t', 'desc').limit(200).onSnapshot(snap => {
+   clearTimeout(timer); CH.lento = false;
+   const lista = snap.docs.map(d => ({ id: d.id, ...d.data() })).reverse();
+   CH.msgs[h] = lista;
+   const nuevos = lista.filter(m => m.de !== CH.uid && (m.t || 0) > (CH.leido[h] || 0) && !CH.avisados.has(h + '/' + m.id));
+   nuevos.forEach(m => CH.avisados.add(h + '/' + m.id));
+   if (nuevos.length && !mirando(h) && !(CH.staff && h !== CH.uid)) avisar(nuevos[nuevos.length - 1], h, nuevos.length);
+   if (mode === 'mensajes' && CH.viendo === h) { pintarHilo(h); if (!document.hidden) marcarLeido(h); }
+   refrescarBadge();
+  }, err => { clearTimeout(timer); delete CH.subs[h]; CH.lento = true; if (mirando(h)) pintarHilo(h); });
+ };
+ const soltarHilo = h => { if (h && h !== CH.uid && CH.subs[h]) { try { CH.subs[h](); } catch (e) {} delete CH.subs[h]; } };
+ const escucharBandeja = () => {
+  CH.subs._b = CH.db.collection('chats').orderBy('t', 'desc').limit(200).onSnapshot(snap => {
+   CH.hilos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+   const nuevos = CH.hilos.filter(x => x.id !== CH.uid && x.ultimoRol === 'paciente' && x.ultimoDe !== CH.uid && (x.t || 0) > (CH.leido[x.id] || 0) && !CH.avisados.has(x.id + '@' + x.t) && !mirando(x.id));
+   nuevos.forEach(x => CH.avisados.add(x.id + '@' + x.t));
+   if (nuevos.length) cargarNombres(nuevos.map(x => x.ultimoDe)).then(() => avisar({ texto: nuevos[0].ultimo, de: nuevos[0].ultimoDe, rol: 'paciente' }, nuevos[0].id, nuevos.length));
+   if (mode === 'mensajes' && !CH.viendo) pintarBandeja();
+   refrescarBadge();
+  }, () => {});
+ };
+ document.addEventListener('visibilitychange', () => { if (!document.hidden && mode === 'mensajes' && CH.viendo) marcarLeido(CH.viendo); });
+
+ (async () => {
+  try {
+   let cl = null;
+   for (let i = 0; i < 60 && !(cl = getClaude()); i++) await new Promise(r => setTimeout(r, 100));
+   if (!cl) throw new Error('sin plataforma');
+   const [db, user] = await Promise.all([cl.use('db'), cl.use('user')]);
+   if (!db || !user) throw new Error('sin db');
+   const uid = await user.id();
+   if (!uid) throw new Error('sin id');
+   Object.assign(CH, { db, user, uid });
+   try { CH.staff = !!(await user.canEdit()); } catch (e) {}
+   try { CH.assets = await cl.use('assets'); } catch (e) {}
+   try { const s = await db.doc('data/users/' + uid + '/estado').get(); if (s.exists) Object.assign(CH.leido, (s.data() || {}).leido || {}); } catch (e) {}
+   CH.listo = true;
+   escucharHilo(uid);
+   if (CH.staff) escucharBandeja();
+  } catch (e) { CH.fallo = true; }
+  if (mode === 'mensajes') renderMensajes();
+  if (mode === 'cotizacion') renderCotiz();
+  refrescarBadge();
+ })();
+
+ const ICOF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>';
+ const adjunto = a => {
+  if (!a || !a.id) return '';
+  const url = typeof a.url === 'string' && /^(https:\/\/|\/_blob\/)/.test(a.url) ? a.url : '/_blob/' + encodeURIComponent(a.id);
+  const tipo = String(a.tipo || '');
+  if (tipo.startsWith('image/')) return `<a href="${esc(url)}" target="_blank" rel="noopener"><img class="adjI" src="${esc(url)}" alt="${esc('Imagen: ' + (a.nombre || ''))}" loading="lazy"></a>`;
+  if (tipo.startsWith('video/')) return `<video class="adjI" src="${esc(url)}" controls preload="metadata"></video>`;
+  return `<a class="adjF" href="${esc(url)}" target="_blank" rel="noopener">${ICOF}<span>${esc(a.nombre || 'Archivo')} · ${esc(tam(a.tam || 0))}</span></a>`;
+ };
+ const burbuja = m => {
+  const mio = m.de === CH.uid;
+  const quien = mio ? YO() : m.rol === 'clinica' ? 'Clínica' + (CH.nombres[m.de] ? ' · ' + CH.nombres[m.de] : '') : (CH.nombres[m.de] || 'Paciente');
+  return `<div class="msg ${mio ? 'u' : 'l'}"><span class="who">${esc(quien)}</span>${m.texto ? esc(m.texto) : ''}${adjunto(m.archivo)}<time class="mt">${esc(hora(m.t))}</time></div>`;
+ };
+ const pintarHilo = async h => {
+  const lista = CH.msgs[h];
+  await cargarNombres([h, ...(lista || []).map(m => m.de)]);
+  if (mode !== 'mensajes' || CH.viendo !== h) return;
+  const otro = CH.staff && h !== CH.uid;
+  const cab = CH.staff ? `<div class="hcab"><button type="button" class="btnG" data-bandeja>← Bandeja</button><b>${esc(h === CH.uid ? 'Mi chat con la clínica' : (CH.nombres[h] || 'Paciente'))}</b></div>` : '';
+  const intro = otro ? `<p class="count">Le escribes como clínica. Le llega con aviso en su app.</p>` : `<p class="count">${esc(T(`Aquí te responde una persona de la clínica, no ${NOM}. Puedes enviar fotos, videos o PDF de hasta 20 MB.`))}</p>`;
+  let cuerpo, prevDia = '';
+  if (!lista) cuerpo = `<p class="empty">${CH.lento ? 'Los mensajes no cargan todavía. Revisa tu conexión: seguimos intentando.' : 'Cargando mensajes…'}</p>`;
+  else if (!lista.length) cuerpo = `<p class="empty">${esc(T(otro ? 'Escribe el primer mensaje a esta persona.' : 'Aún no hay mensajes. Escribe el primero: la clínica te contesta aquí mismo.'))}</p>`;
+  else cuerpo = lista.map(m => { const d = m.t ? dia(m.t) : ''; const sep = d && d !== prevDia ? `<p class="dia">${esc(d)}</p>` : ''; prevDia = d || prevDia; return sep + burbuja(m); }).join('');
+  shBody.innerHTML = avisoPermiso() + cab + intro + cuerpo;
+  msgForm.hidden = false;
+  shBody.scrollTop = shBody.scrollHeight;
+ };
+ const pintarBandeja = async () => {
+  msgForm.hidden = true;
+  const hs = CH.hilos.filter(x => x.id !== CH.uid);
+  await cargarNombres(hs.map(x => x.id));
+  if (mode !== 'mensajes' || CH.viendo) return;
+  const mios = (CH.msgs[CH.uid] || []).filter(m => m.de !== CH.uid && (m.t || 0) > (CH.leido[CH.uid] || 0)).length;
+  shBody.innerHTML = `${avisoPermiso()}<div class="seg" role="group" aria-label="Vista"><button type="button" aria-pressed="true">Bandeja de la clínica</button><button type="button" data-hilo="${esc(CH.uid)}" aria-pressed="false">Mi chat${mios ? `<span class="n">${mios}</span>` : ''}</button></div>
+   <p class="count">Ves la bandeja porque eres del equipo de la clínica. Cada paciente ve solo su propio chat.</p>
+   <div class="rowB"><button type="button" class="btnL" data-nuevo>Escribir a una persona</button></div>
+   <div id="buscar" hidden></div>
+   ${hs.length ? `<ul class="hilos">${hs.map(x => { const nu = x.ultimoRol === 'paciente' && x.ultimoDe !== CH.uid && (x.t || 0) > (CH.leido[x.id] || 0); const nom = CH.nombres[x.id] || 'Paciente'; return `<li><button type="button" class="hilo${nu ? ' nuevo' : ''}" data-hilo="${esc(x.id)}"><span class="av" aria-hidden="true">${esc(nom.charAt(0).toUpperCase())}</span><span class="hx"><b>${esc(nom)}</b><small>${esc((x.ultimoRol === 'clinica' ? 'Clínica: ' : '') + (x.ultimo || ''))}</small></span><time>${esc(hora(x.t))}</time></button></li>`; }).join('')}</ul>` : `<p class="empty">Todavía no hay conversaciones. Cuando un paciente escriba, aparece aquí con aviso.</p>`}`;
+ };
+ const mostrarBuscar = () => {
+  const b = $('buscar'); if (!b) return;
+  b.hidden = false;
+  b.innerHTML = `<label class="fld"><span>Buscar persona por nombre</span><input id="bq" autocomplete="off" placeholder="Nombre de la persona"></label><ul class="hilos" id="bres"></ul>`;
+  const bq = $('bq'); let tt;
+  const go = async () => {
+   let hits = [];
+   try { const r = await CH.user.search(bq.value.trim()); hits = Array.isArray(r) ? r : (r && (r.results || r.hits || r.users || r.profiles)) || []; } catch (e) {}
+   const res = $('bres'); if (!res) return;
+   hits = hits.filter(x => x && x.id && x.id !== CH.uid).slice(0, 12);
+   hits.forEach(x => { if (x.name) CH.nombres[x.id] = x.name; });
+   res.innerHTML = hits.map(x => `<li><button type="button" class="hilo" data-hilo="${esc(x.id)}"><span class="av" aria-hidden="true">${esc((x.name || '?').charAt(0).toUpperCase())}</span><span class="hx"><b>${esc(x.name || 'Persona')}</b><small>Escribirle</small></span></button></li>`).join('') || '<li class="count">Sin resultados. Solo aparecen personas con acceso a esta app.</li>';
+  };
+  bq.addEventListener('input', () => { clearTimeout(tt); tt = setTimeout(go, 250); });
+  go(); bq.focus();
+ };
+ const renderMensajes = () => {
+  msgForm.hidden = true;
+  if (!CH.listo) {
+   shBody.innerHTML = CH.fallo
+    ? `<p class="trial">${esc(T('El chat con la clínica funciona en la app publicada, entrando con tu cuenta. Abierta como archivo en este equipo no hay conexión, así que aquí no se envía nada.'))}</p><div class="blk">${esc(T(`Mientras tanto, ${NOM} te orienta con servicios, precios y citas.`))}<div class="rowB"><button type="button" class="btnL" data-go="chat">Hablar con ${esc(NOM)}</button></div></div>`
+    : `<p class="empty">Conectando con la clínica…</p>`;
+   return;
+  }
+  if (CH.staff && !CH.viendo) { pintarBandeja(); return; }
+  if (!CH.viendo) CH.viendo = CH.uid;
+  escucharHilo(CH.viendo);
+  pintarHilo(CH.viendo);
+  if (!document.hidden) marcarLeido(CH.viendo);
+ };
+ const abrirHilo = h => {
+  if (CH.viendo && CH.viendo !== h) soltarHilo(CH.viendo);
+  CH.viendo = h;
+  if (mode !== 'mensajes') openSheet('mensajes'); else renderMensajes();
+ };
+ const enviar = async (texto, archivo, h) => {
+  texto = (texto || '').trim(); h = h || CH.viendo;
+  if ((!texto && !archivo) || !CH.listo || !h) return false;
+  if (CH.enviando) return false;
+  CH.enviando = true; msgBtn.disabled = true; msgAtt.disabled = true;
+  const rol = CH.staff && h !== CH.uid ? 'clinica' : 'paciente';
+  const m = { de: CH.uid, rol, texto: texto.slice(0, 4000), t: Date.now() };
+  if (archivo) m.archivo = archivo;
+  let ok = false;
+  try {
+   await CH.db.collection('chats/' + h + '/m').add(m);
+   await CH.db.doc('chats/' + h).set({ paciente: h, t: m.t, ultimo: (texto || 'Archivo: ' + archivo.nombre).slice(0, 140), ultimoRol: rol, ultimoDe: CH.uid });
+   CH.leido[h] = Math.max(CH.leido[h] || 0, m.t); guardarLeido();
+   ok = true;
+  } catch (err) {
+   toast(err && err.code === 'quota_exceeded' ? 'La base de mensajes está llena. Avisa a la clínica para liberar espacio.' : 'No se pudo enviar el mensaje. Revisa tu conexión e inténtalo otra vez.');
+  }
+  CH.enviando = false; msgBtn.disabled = false; msgAtt.disabled = false;
+  return ok;
+ };
+ msgForm.addEventListener('submit', async e => { e.preventDefault(); if (await enviar(msgQ.value, null)) { msgQ.value = ''; msgQ.focus(); } });
+ msgAtt.addEventListener('click', () => {
+  if (!CH.assets) { toast('En esta vista no se pueden adjuntar archivos. Pide a la clínica acceso como Colaborador.'); return; }
+  msgFile.click();
+ });
+ msgFile.addEventListener('change', async () => {
+  const f = msgFile.files && msgFile.files[0]; msgFile.value = '';
+  if (!f) return;
+  if (f.size > 20 * 1024 * 1024) { toast('El archivo pesa más de 20 MB. Envía uno más liviano.'); return; }
+  if (!/^(image|video)\//.test(f.type) && f.type !== 'application/pdf') { toast('Puedes enviar fotos, videos o PDF.'); return; }
+  toast('Subiendo ' + f.name + '…'); msgAtt.disabled = true;
+  try {
+   const r = await CH.assets.upload(f);
+   if (await enviar(msgQ.value, { id: r.id, url: r.url, nombre: f.name.slice(0, 120), tipo: r.contentType || f.type, tam: r.sizeBytes || f.size })) { msgQ.value = ''; toast('Archivo enviado.'); }
+  } catch (e) { toast('No se pudo subir el archivo. Inténtalo otra vez.'); }
+  msgAtt.disabled = false;
+ });
+
+ /* Abrir y cerrar la hoja */
+ const TITULOS = { chat: 'Conversación con ' + NOM, programas: 'Servicios', ajustes: 'Ajustes', cotizacion: 'Pedir presupuesto', proceso: 'Mi tratamiento', mensajes: 'Mensajes con la clínica' };
+ const RENDER = { chat: renderChat, programas: renderProgs, ajustes: renderSettings, cotizacion: renderCotiz, proceso: renderProceso, mensajes: renderMensajes };
+ const TAB = { chat: 'odi', programas: 'programas', ajustes: 'ajustes', cotizacion: 'inicio', proceso: 'inicio', mensajes: 'mensajes' };
+ const openSheet = m => {
+  if (mode === 'mensajes' && m !== 'mensajes') { soltarHilo(CH.viendo); CH.viendo = null; }
+  const wasOpen = !!mode;
+  mode = m; if (!wasOpen) lastFocus = document.activeElement;
+  shTitle.textContent = TITULOS[m];
+  shForm.hidden = m !== 'chat'; msgForm.hidden = true;
+  RENDER[m](); if (m !== 'chat' && m !== 'mensajes') shBody.scrollTop = 0;
+  scrim.hidden = false; sheet.hidden = false; document.body.style.overflow = 'hidden'; $('app').inert = true; document.querySelector('.tabs').inert = true;
+  requestAnimationFrame(() => { scrim.classList.add('on'); sheet.classList.add('on'); });
+  markTab(TAB[m]);
+  if (!wasOpen) setTimeout(() => (m === 'chat' ? shQ : $('shClose')).focus({ preventScroll: true }), 360);
+ };
+ const closeSheet = () => {
+  if (!mode) return;
+  if (mode === 'mensajes') { soltarHilo(CH.viendo); CH.viendo = null; }
+  mode = null; msgForm.hidden = true;
+  sheet.classList.remove('on'); scrim.classList.remove('on'); document.body.style.overflow = ''; $('app').inert = false; document.querySelector('.tabs').inert = false; sheet.style.maxHeight = ''; sheet.style.bottom = '';
+  setTimeout(() => { if (mode) return; sheet.hidden = true; scrim.hidden = true; sheet.style.transform = ''; }, 360);
+  markTab('inicio'); if (lastFocus) lastFocus.focus({ preventScroll: true });
+ };
+ $('shClose').addEventListener('click', closeSheet);
+ scrim.addEventListener('click', closeSheet);
+ addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheet();
+  if (e.key === 'Tab' && mode) {
+   const f = [...sheet.querySelectorAll('button,a[href],input,select,textarea,video')].filter(x => !x.disabled && x.offsetParent !== null);
+   if (!f.length) return;
+   const first = f[0], lastF = f[f.length - 1];
+   if (!sheet.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+   else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastF.focus(); }
+   else if (!e.shiftKey && document.activeElement === lastF) { e.preventDefault(); first.focus(); }
+  }
+ });
+ if (window.visualViewport) {
+  const fit = () => { if (!mode) { sheet.style.maxHeight = ''; return; } sheet.style.maxHeight = Math.round(visualViewport.height - 8) + 'px'; sheet.style.bottom = Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)) + 'px'; };
+  visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit);
+ }
+ shForm.addEventListener('submit', e => { e.preventDefault(); ask(shQ.value); shQ.value = ''; });
+ const toPortada = () => { try { speechSynthesis.cancel(); } catch (x) {} location.reload(); };
+ shBody.addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (c) { pf = c.dataset.f; renderProgs(); return; }
+  if (e.target.closest('[data-permiso]')) { pedirPermiso(); return; }
+  if (e.target.closest('[data-portada]')) { toPortada(); return; }
+  if (e.target.closest('[data-bandeja]')) { soltarHilo(CH.viendo); CH.viendo = null; renderMensajes(); return; }
+  if (e.target.closest('[data-nuevo]')) { mostrarBuscar(); return; }
+  const hb = e.target.closest('[data-hilo]'); if (hb) { abrirHilo(hb.dataset.hilo); return; }
+  const g = e.target.closest('[data-go]');
+  if (g) {
+   const to = g.dataset.go;
+   if (g.dataset.serv) { const s = S.find(x => x.ref === g.dataset.serv); if (s) perfil.servicio = s.nombre; }
+   openSheet(to);
+   if (to === 'mensajes' && !CH.listo && !CH.fallo) toast('Conectando con la clínica…');
+   return;
+  }
+  const k = e.target.closest('[data-step]'); if (k) { perfil.paso = Number(k.dataset.step) + 1; renderProceso(); habla(perfil.paso >= 4 ? '¡Listo! Completaste los cuatro pasos de prueba.' : `Bien. Ahora sigue: ${PASOS[perfil.paso][0]}.`, perfil.paso >= 4 ? 'gracias' : 'hablando'); return; }
+  const a = e.target.closest('[data-ask]'); if (a) { const t = a.dataset.ask; if (mode !== 'chat') openSheet('chat'); ask(t); }
+ });
+ const grab = $('grab'); let y0 = null;
+ grab.addEventListener('pointerdown', e => { y0 = e.clientY; grab.setPointerCapture(e.pointerId); sheet.style.transition = 'none'; });
+ grab.addEventListener('pointermove', e => { if (y0 === null) return; const dy = Math.max(0, e.clientY - y0); sheet.style.transform = `translateY(${dy}px)`; });
+ grab.addEventListener('pointerup', e => { if (y0 === null) return; const dy = e.clientY - y0; y0 = null; sheet.style.transition = ''; sheet.style.transform = ''; if (dy > 90) closeSheet(); });
+
+ /* Accesos rápidos y barra inferior */
+ const QA = { cita: '¿Cómo pido una cita?', urgencias: 'Tengo una urgencia' };
+ document.querySelector('.qgrid').addEventListener('click', e => {
+  const b = e.target.closest('.qc'); if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'servicios') { openSheet('programas'); return; }
+  if (act === 'cotizacion') { openSheet('cotizacion'); habla(CH.listo ? 'Con gusto. Llena estos datos y tu solicitud le llega a la clínica por Mensajes.' : 'Con gusto te preparo un presupuesto de prueba. Llena estos datos; en esta vista no se guarda nada.', 'hablando'); return; }
+  if (act === 'proceso') { openSheet('proceso'); return; }
+  if (act === 'mensajes') { openSheet('mensajes'); return; }
+  if (act === 'ajustes') { openSheet('ajustes'); return; }
+  ask(QA[act]); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+ });
+ document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const t = b.dataset.tab;
+  if (t === 'inicio') { closeSheet(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); markTab('inicio'); }
+  else if (t === 'programas') openSheet('programas');
+  else if (t === 'odi') openSheet('chat');
+  else if (t === 'mensajes') openSheet('mensajes');
+  else if (t === 'ajustes') openSheet('ajustes');
+ });
+ $('ajBtn').addEventListener('click', () => openSheet('ajustes'));
+
+ const habla = (t, st = 'hablando') => { t = T(t); last = t; H.push({ who: 'l', text: t }); if (mode === 'chat') renderChat(); setState(st); show(say, t); speak(t); };
+ /* Teclado */
+ const kb = $('kb'), kbBtn = $('kbBtn'), q = $('q');
+ const HINT = () => T('Toca el botón y háblale a ' + NOM);
+ const openKb = (open = true) => { kb.hidden = !open; $('app').classList.toggle('typing', open); kbBtn.setAttribute('aria-pressed', String(open)); if (open) q.focus(); hint.textContent = open ? T('Escribe y ' + NOM + ' te responde') : HINT(); };
+ kbBtn.addEventListener('click', () => openKb(kb.hidden));
+ kb.addEventListener('submit', e => { e.preventDefault(); ask(q.value); q.value = ''; });
+ $('again').addEventListener('click', () => { setState('hablando'); show(say, last); speak(last); });
+
+ /* Micrófono: voz a voz donde el navegador lo permite */
+ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+ const mic = $('mic');
+ let rec = null, listening = false, heard = '', abriendo = false;
+ const noMic = why => {
+  listening = false; abriendo = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen');
+  toast(T(why)); openKb(true); setState('aclara');
+  show(say, T(why) + ' ' + T('Mientras tanto, escríbeme y te respondo con mi voz.'));
+ };
+ const stopListen = () => { if (rec) try { rec.stop(); } catch (e) {} };
+ const ESCUCHO = () => T('Te escucho… toca el botón para terminar');
+ /* Dictado de Claude: funciona dentro de la vista de Claude */
+ let dict = null, dictNo = false, dictOn = false, dictFinal = '';
+ const escuchando = () => { listening = true; mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); setState('escucha'); hint.textContent = ESCUCHO(); you.innerHTML = '<b>' + esc(YO()) + '</b>…'; };
+ const terminar = () => { const was = listening; listening = false; dictOn = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen'); hint.textContent = HINT(); if (was && heard.trim()) ask(heard); else if (was) setState('reposo'); };
+ const usarDictado = d => {
+  dict = d;
+  d.onPartial(({ text }) => { heard = (dictFinal + ' ' + (text || '')).trim(); you.innerHTML = '<b>' + esc(YO()) + '</b>' + esc(heard); });
+  d.onFinal(({ text }) => { dictFinal = (dictFinal + ' ' + (text || '')).trim(); heard = dictFinal; you.innerHTML = '<b>' + esc(YO()) + '</b>' + esc(heard); });
+  d.onState(({ state }) => { if (!dictOn) return; if (state === 'listening') escuchando(); else if (state === 'idle') terminar(); });
+ };
+ if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('dictation').then(d => { if (d) usarDictado(d); }).catch(() => {});
+ } else if (parent !== window) {
+  /* app.html va dentro del marco del celular: la página de afuera escucha y nos pasa las palabras */
+  const fx = {}; let espera = null;
+  const pedir = t => { try { parent.postMessage({ lina: 'dict', t }, '*'); } catch (e) {} };
+  const puente = {
+   onPartial(f) { fx.partial = f; }, onFinal(f) { fx.final = f; }, onState(f) { fx.state = f; },
+   start() { return new Promise((ok, no) => { espera = { ok, no }; pedir('start'); }); },
+   stop() { pedir('stop'); return Promise.resolve(); }
+  };
+  addEventListener('message', e => {
+   const m = e.data;
+   if (e.source !== parent || !m || m.lina !== 'dict') return;
+   if (m.t === 'ready') { if (!dict) usarDictado(puente); }
+   else if (m.t === 'partial' && fx.partial) fx.partial({ text: m.text });
+   else if (m.t === 'final' && fx.final) fx.final({ text: m.text });
+   else if (m.t === 'state' && fx.state) fx.state({ state: m.state, reason: m.reason });
+   else if (m.t === 'started' && espera) { espera.ok(); espera = null; }
+   else if (m.t === 'error' && espera) { espera.no(new Error(m.why)); espera = null; }
+  });
+  pedir('hola');
+ }
+ const porDictado = () => {
+  dictOn = true; dictFinal = ''; heard = '';
+  let p;
+  try { p = dict.start(); } catch (e) { p = Promise.reject(e); }
+  Promise.resolve(p).catch(e => {
+   dictOn = false; listening = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen');
+   const why = String((e && (e.code || e.reason || e.message)) || e);
+   if (/not_granted/.test(why)) { dictNo = true; noMic('No me diste permiso para escucharte.'); }
+   else if (/dismissed/.test(why)) toast(T('Toca el botón otra vez y dale «Permitir» para hablarme.'));
+   else { dictNo = true; noMic('No pude abrir el micrófono.'); }
+  });
+ };
+ mic.addEventListener('click', () => {
+  try { speechSynthesis.cancel(); } catch (e) {}
+  arch.classList.remove('talk');
+  if (dictOn) { if (listening) { try { Promise.resolve(dict.stop()).catch(() => {}); } catch (e) {} } return; }
+  if (listening) { stopListen(); return; }
+  if (dict && !dictNo) { porDictado(); return; }
+  if (!SR) { noMic('Este navegador no tiene reconocimiento de voz. Ábreme en Google Chrome.'); return; }
+  if (abriendo) return; /* ya se está abriendo: un segundo toque no lo corta */
+  let hablaba = false; try { hablaba = speechSynthesis.speaking; } catch (e) {}
+  abriendo = true; heard = ''; let intentos = 0;
+  mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); hint.textContent = T('Abriendo el micrófono…');
+  const FATAL = { 'not-allowed': 'no tengo permiso para usar el micrófono. Toca el candadito junto a la dirección, pon Micrófono en «Permitir» y recarga', 'service-not-allowed': 'este navegador no deja usar el reconocimiento de voz. Ábreme en Chrome', 'language-not-supported': 'el celular no tiene el reconocimiento de voz en español. Instala o actualiza la app «Google»' };
+  const OTRO = { 'audio-capture': 'no encuentro el micrófono del aparato', 'network': 'el reconocimiento de voz necesita internet y no hay conexión' };
+  const quieto = () => { listening = false; abriendo = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen'); hint.textContent = HINT(); };
+  /* En Android el reconocimiento a veces se cierra solo al primer intento: se reintenta sin volver a tocar */
+  const arrancar = () => {
+   if (!abriendo) return;
+   intentos++;
+   const r = rec = new SR();
+   r.lang = 'es-CO';
+   r.interimResults = !/Android/i.test(navigator.userAgent); r.maxAlternatives = 1;
+   r.onstart = () => { abriendo = false; listening = true; mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); setState('escucha'); hint.textContent = ESCUCHO(); you.innerHTML = '<b>' + esc(YO()) + '</b>…'; };
+   r.onresult = e => { heard = [...e.results].map(x => x[0].transcript).join(' '); you.innerHTML = '<b>' + esc(YO()) + '</b>' + esc(heard); };
+   r.onerror = e => { r._err = e.error; if (FATAL[e.error]) { quieto(); noMic('No puedo escucharte: ' + FATAL[e.error] + '. (Código: ' + e.error + ')'); } };
+   r.onend = () => {
+    if (rec !== r || FATAL[r._err]) return;
+    const was = listening;
+    if (!was && abriendo) {
+     if (intentos < 4) { setTimeout(arrancar, 350); return; }
+     quieto(); noMic('No pude abrir el micrófono' + (OTRO[r._err] ? ': ' + OTRO[r._err] : '') + '. (Código: ' + (r._err || 'sin-inicio') + ')');
+     return;
+    }
+    quieto();
+    if (was && heard.trim()) ask(heard);
+    else if (was) toast(T('No te escuché. Toca el botón y vuelve a intentarlo.'));
+   };
+   try { r.start(); } catch (e) { r._err = e && e.name; if (intentos < 4) setTimeout(arrancar, 350); else { quieto(); noMic('No pude abrir el micrófono. (Código: ' + (e && e.name || 'error') + ')'); } }
+  };
+  if (hablaba) setTimeout(arrancar, 300); else arrancar();
+  /* Si Chrome está pidiendo permiso, se espera a que la persona conteste */
+  const vigia = () => setTimeout(() => { if (abriendo) { abriendo = false; try { rec.abort(); } catch (e) {} quieto(); if (kb.hidden) noMic('El micrófono no respondió. Revisa que Chrome tenga permiso de micrófono y vuelve a tocar el botón.'); } }, 15000);
+  try { navigator.permissions.query({ name: 'microphone' }).then(r => { if (r.state !== 'prompt') vigia(); }, vigia); } catch (e) { vigia(); }
+ });
+ window.odiHello = () => { setState('saludo'); show(say, H[0].text); speak(H[0].text); };
+ window.odiPortada = toPortada;
+ /* Parpadeo de Alejandra: párpados sobre la foto de cada gesto */
+ {
+  const L = $('imgL');
+  Object.keys(ALT).forEach(k => { const i = new Image(); i.src = 'avatar/lids-' + k + '.png'; });
+  const cerrar = ms => { L.src = 'avatar/lids-' + cur + '.png'; L.style.opacity = 1; setTimeout(() => { L.style.opacity = 0; }, ms); };
+  const parpadeo = () => {
+   if (!document.hidden && !reduce && Date.now() - lastSwap > 800 && !document.getElementById('boot')) {
+    cerrar(130);
+    if (Math.random() < 0.18) setTimeout(() => cerrar(110), 260);
+   }
+   setTimeout(parpadeo, 2600 + Math.random() * 3400);
+  };
+  setTimeout(parpadeo, 2000);
+ }
+ /* Sin movimiento: Alejandra muestra sus gestos una vez y la app vuelve a la portada (logo dinámico) */
+ {
+  const ESPERA = 15000, PASO = 1800; /* mismo tiempo en las tres apps: 15 s quieta + 8 gestos x 1,8 s = unos 30 s hasta volver al logo */
+  const GESTOS = ['saludo', 'hablando', 'escucha', 'pensando', 'aclara', 'gracias', 'reposo', 'despedida'];
+  let tIdle = null, tRot = null, rotando = false;
+  const ocupado = () => !!document.getElementById('boot') || !!mode || arch.classList.contains('talk') || arch.classList.contains('listen') || document.hidden || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.value);
+  const parar = () => { clearTimeout(tRot); if (rotando) { rotando = false; setState('reposo'); } };
+  const rotar = (i = 0) => {
+   if (ocupado()) { parar(); armar(); return; }
+   if (i === 0) rotando = true;
+   if (i < GESTOS.length) { setState(GESTOS[i]); tRot = setTimeout(() => rotar(i + 1), PASO); return; }
+   rotando = false; toPortada();
+  };
+  const armar = () => { clearTimeout(tIdle); tIdle = setTimeout(() => { if (ocupado()) armar(); else rotar(0); }, ESPERA); };
+  const actividad = () => { parar(); armar(); };
+  ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll', 'input'].forEach(ev => addEventListener(ev, actividad, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', actividad);
+  armar();
+ }
+ hint.textContent = HINT();
+ requestAnimationFrame(() => say.classList.toggle('more', say.scrollHeight > say.clientHeight + 4));
+ toIdle();
+}
+</script>
+<style>
+#boot{position:fixed;inset:0;z-index:100;background:#000;color:var(--bone);transition:opacity .7s ease}
+#boot.out{opacity:0;pointer-events:none}
+#boot .st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#boot .st[hidden]{display:none}
+#bLogo{background:radial-gradient(110% 70% at 50% 38%,#173F57 0%,#0F2A3D 62%,#000 100%);justify-content:flex-start;padding:0 22px}
+.logoBtn{margin-top:20%;background:none;border:2px solid var(--gold2);border-radius:26px;padding:18px 24px 14px;outline-offset:5px;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.logoBtn img{width:min(56vw,230px);height:auto;filter:drop-shadow(0 0 22px rgba(212,182,122,.3));animation:breathe 3.2s ease-in-out infinite}
+.logoBtn .el{margin-top:8px;font:italic 500 21px/1.2 var(--corm);color:#E9F0F4;letter-spacing:.02em}
+.logoBtn .nm{margin-top:14px;font:400 54px/1 var(--sc);letter-spacing:.1em;color:var(--goldL)}
+#bLogo .tap{margin:14px 0 0;font:600 16px var(--body);color:var(--bone);animation:blink 2.2s ease-in-out infinite}
+.login{margin-top:auto;width:100%;max-width:420px;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.login .or{margin:0 0 10px;font:600 14px var(--body);color:#D5E0E7}
+.lrow{display:flex;gap:10px}
+.lrow input{flex:1;min-height:52px;border-radius:26px;background:rgba(239,231,214,.1);border:1.5px solid rgba(239,231,214,.35);color:var(--bone);font:16px var(--body);padding:0 16px;text-align:center}
+.lrow input::placeholder{color:#9FB2BE}
+.lrow input[aria-invalid=true]{border-color:#e0806f}
+.lrow button{min-height:52px;min-width:96px;border-radius:26px;background:var(--gold2);border:0;color:#0A1F2D;font:700 16px var(--body);cursor:pointer}
+.lerr{min-height:20px;margin:6px 0 0;font-size:14px;color:#f0a090}
+.login .tag{margin:4px 0 0;font:italic 13px var(--body);color:var(--sepia)}
+@keyframes breathe{50%{transform:scale(1.03)}}
+@keyframes blink{50%{opacity:.35}}
+#boot .bCorner{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));left:14px;width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(212,182,122,.7)}
+#bVid video{width:100%;max-width:520px;aspect-ratio:1;object-fit:contain;background:#000}
+#bSkip{border-radius:22px;position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;min-height:44px;padding:0 16px;background:none;border:1px solid #4F6575;color:var(--bone);font:14px var(--sc);letter-spacing:.08em}
+#boot #bDoor{background:#0A1F2D;justify-content:flex-end;padding:0;opacity:0;transition:opacity .6s;overflow:hidden}
+#bDoor .dPhoto{position:absolute;top:0;left:0;right:0;margin:0 auto;width:100%;height:76%;object-fit:contain;object-position:50% 0;transform:scale(1.04);transform-origin:50% 30%;transition:transform 4s ease-out;-webkit-mask-image:linear-gradient(#000 70%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 70%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+#bDoor.on .dPhoto{transform:none}
+#bDoor .dBack{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(16px) brightness(.5) saturate(.9);transform:scale(1.05)}
+#bDoor .dShade{position:absolute;inset:0;background:linear-gradient(rgba(10,30,44,0) 55%,rgba(15,42,61,.7) 72%,rgba(10,30,44,.95) 90%)}
+#bDoor .dBottom{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;padding:0 22px calc(30px + env(safe-area-inset-bottom))}
+#bDoor .dn{margin:0 0 6px;font:14px var(--sc);letter-spacing:.14em;color:#FFFFFF}
+#boot #bDoor.on{opacity:1}
+#bDust{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+#bDoor .dseal{position:relative;width:min(38vw,150px);filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));transform:scale(1.25);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+#bDoor.on .dseal{transform:none;opacity:1}
+#bDoor .dk{position:relative;color:var(--goldL);font:16px var(--sc);letter-spacing:.14em;margin:0 0 4px}
+#bDoor .de{position:relative;margin:0 0 20px;font:13px var(--sc);letter-spacing:.1em;color:#E2D2A8}
+#bDoor .dl{position:relative;color:#E9F0F4;font:italic 500 19px/1.4 var(--corm);max-width:28ch;margin:0 0 28px}
+#bEnter{position:relative;overflow:hidden;border-radius:27px;min-height:54px;min-width:min(78vw,300px);padding:0 26px;background:#D4B67A;color:#0A1F2D;border:0;font:17px var(--sc);letter-spacing:.1em}
+#bEnter .bar{position:absolute;left:18px;right:18px;width:auto;bottom:6px;border-radius:2px;height:3px;width:100%;background:#0A1F2D;opacity:.55;transform-origin:left;transform:scaleX(0)}
+#bDoor.on #bEnter .bar{animation:door 3s linear forwards}
+@keyframes door{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.logoBtn img,#bLogo .tap{animation:none}}
+#boot #bDoor:not([hidden]){display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;padding:0!important;text-align:left;background:radial-gradient(90% 55% at 50% 32%,rgba(30,90,122,.35),transparent 70%),#0F2A3D!important}
+#boot #bDoor .wTop{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;min-height:calc(85px + env(safe-area-inset-top));box-sizing:border-box;border-bottom:1px solid #22465C}
+#boot #bDoor .wTop img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(212,182,122,.7)}
+#boot #bDoor .wTop b{display:block;font:400 17px 'Cinzel',Georgia,serif;letter-spacing:.12em;color:#F8FAFB}
+#boot #bDoor .wTop span{font:clamp(15px,4.4vw,17px) 'Lora',Georgia,serif;color:#fff;white-space:nowrap}
+#boot #bDoor .wTop i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fae6b;margin-right:6px;vertical-align:1px}
+#boot #bDoor .wStage{position:relative;z-index:2;flex:1;display:flex;justify-content:center;padding:10px 12px 0}
+#boot #bDoor .wArch{margin:0;position:relative;width:min(calc(100vw - 24px),calc((100svh - 288px) * .72),460px);aspect-ratio:4/5.3;border:1px solid #D4B67A;padding:6px;border-radius:999px 999px 24px 24px;background:#17384F;align-self:flex-start}
+#boot #bDoor .wArch img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;object-position:50% 18%;border-radius:999px 999px 18px 18px;transform:scale(1.04);transition:transform 4s ease-out}
+#boot #bDoor.on .wArch img{transform:none}
+#boot #bDoor .wBot{position:relative;z-index:2;display:flex;justify-content:center;padding:16px 18px calc(28px + env(safe-area-inset-bottom))}
+#boot #bDoor #bEnter{display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-decoration:none;width:min(86vw,340px);min-height:64px;padding:0 24px;border-radius:18px;background:radial-gradient(120% 140% at 50% 30%,#2B6F93,#164A66);border:2px solid #D4B67A;box-shadow:inset 0 0 0 4px #164A66,inset 0 0 0 5px rgba(234,220,184,.55),0 8px 16px rgba(0,0,0,.5);color:#EADCB8;font:18px 'Cinzel',Georgia,serif;letter-spacing:.12em}
+#boot #bDoor #bEnter .bar{position:absolute;left:22px;right:22px;width:auto;bottom:9px;height:3px;border-radius:2px;background:#EADCB8;opacity:.7;transform-origin:left;transform:scaleX(0)}
+#boot #bDoor .wStage{padding:6px 0 0!important;align-items:stretch}
+#boot #bDoor .wArch{width:100%!important;aspect-ratio:auto!important;border:0!important;padding:0!important;border-radius:0!important;background:none!important;align-self:stretch!important}
+#boot #bDoor .wArch img{inset:0 0 0 4%!important;width:92%!important;height:100%!important;object-fit:cover!important;object-position:50% 4%!important;border-radius:18px!important;border-radius:0!important;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+#boot #bDoor canvas{z-index:3!important}
+
+/* Logo animado transparente sobre el azul: entra por partes y se arma */
+#boot .logoBtn{border:0!important;background:none!important;padding:6px!important;margin-top:auto!important;outline:none!important;box-shadow:none!important}
+#boot .logoBtn:focus-visible .alogo{filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(240,205,130,.85))}
+#bLogo .login{margin-top:auto}#bLogo .tap{margin-bottom:4vh!important}#boot #bLogo{padding-top:clamp(0px,24vh,230px)!important}
+.alogo{position:relative;display:block;width:min(90vw,370px);aspect-ratio:1080/720;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(240,205,130,.45))}
+.alogo::before{content:"";position:absolute;inset:-28% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(56,130,170,.55),rgba(30,90,122,.25) 55%,transparent);pointer-events:none}
+#bLogo{background:radial-gradient(120% 60% at 50% 43%,#1F5878 0%,#0F2A3D 58%,#050E15 100%)!important}
+#bLogo .tap{color:#FFF1C9!important;font-weight:700}
+#boot .logoBtn .el{color:#FFF1C9!important;text-shadow:0 0 12px rgba(240,205,130,.5)}
+#boot .logoBtn .alogo img.ap{width:var(--w)!important;background:none!important;border-radius:0!important;filter:none!important;animation:none;position:absolute;display:block;height:auto;max-width:none;user-select:none;-webkit-user-drag:none;will-change:transform,opacity}
+.alogo .ashine{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url(marca/casa-dental-azul.png) center/100% 100% no-repeat;mask:url(marca/casa-dental-azul.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,246,220,.95) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0}
+.alogo.done{animation:breathe 3.2s ease-in-out infinite}
+#bLogo .tap{opacity:0;transition:opacity .6s}#bLogo .tap.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.alogo.done{animation:none}#bLogo .tap{opacity:1}}
+
+/* Foto de bienvenida a pantalla completa, después del logo animado */
+#boot #bVid{padding:0;justify-content:flex-end;overflow:hidden;background:#0F2A3D}
+#bVid .iFoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 18%;animation:fotoIn 4.6s cubic-bezier(.2,.7,.2,1) both}
+#bVid .iVela{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,61,.35) 0%,rgba(15,42,61,0) 22%,rgba(15,42,61,0) 48%,rgba(10,30,44,.82) 72%,#0A1E2C 100%)}
+#bVid .intro{position:relative;z-index:2;gap:6px!important;padding:0 18px calc(34px + env(safe-area-inset-bottom))}
+#bVid .intro .iLogo{width:min(62vw,240px)!important;margin-bottom:6px;animation:up .9s .5s ease both}
+#bVid .iT{animation-delay:1s!important}#bVid .iS{animation-delay:1.4s!important;color:#FFF1C9!important}
+#bVid .iT,#bVid .iS{text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#bVid .bCorner,#bSkip{z-index:3}
+#bSkip{background:rgba(10,30,44,.55)!important;border-color:rgba(234,220,184,.6)!important}
+@keyframes fotoIn{from{transform:scale(1.14);opacity:0;filter:blur(6px)}25%{opacity:1;filter:blur(0)}to{transform:scale(1);opacity:1;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){#bVid .iFoto,#bVid .intro .iLogo{animation:none}}
+
+/* Bienvenida: solo el logo, más abajo y más brillante */
+#bVid .intro{padding:0 14px calc(22px + env(safe-area-inset-bottom))!important}
+#bVid .iLogoW{position:relative;display:block;width:min(84vw,330px);animation:up .9s .5s ease both}
+#bVid .intro .iLogoW .iLogo{display:block;width:100%!important;margin:0!important;animation:none!important;filter:brightness(1.18) saturate(1.1) drop-shadow(0 2px 2px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(255,226,150,.75)) drop-shadow(0 0 34px rgba(240,205,130,.5))!important}
+#bVid .iBrillo{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(marca/casa-dental-azul.png) center/100% 100% no-repeat;mask:url(marca/casa-dental-azul.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,250,232,1) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:brillo 1.6s 1.5s ease-in-out both}
+@keyframes brillo{from{background-position:150% 0}to{background-position:-50% 0}}
+#bVid .iVela{background:linear-gradient(180deg,rgba(15,42,61,.35) 0%,rgba(15,42,61,0) 22%,rgba(15,42,61,0) 55%,rgba(8,24,36,.85) 78%,#06141E 100%)!important}
+@media(prefers-reduced-motion:reduce){#bVid .iLogoW,#bVid .iBrillo{animation:none}}
+
+/* Doctora más atrás: foto completa sobre un fondo difuminado de la misma foto; logo más pequeño */
+#bVid .iFondo{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(22px) brightness(.55) saturate(1.1)}
+#bVid .iFoto{top:7%!important;bottom:auto!important;height:auto!important;aspect-ratio:1122/1402;object-fit:cover!important;object-position:50% 50%!important;max-height:72%;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+#bVid .iVela{background:linear-gradient(180deg,rgba(6,20,30,.25) 0%,rgba(6,20,30,0) 20%,rgba(6,20,30,0) 62%,rgba(6,20,30,.7) 82%,#06141E 100%)!important}
+#bVid .iLogoW{width:min(62vw,240px)!important}
+#bVid .intro{padding-bottom:calc(30px + env(safe-area-inset-bottom))!important}
+
+/* Entrar con Alejandra sin recuadro */
+#boot #bDoor #bEnter{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#FFF1C9!important;font-size:20px!important;text-shadow:0 2px 8px rgba(0,0,0,.6),0 0 14px rgba(240,205,130,.45)}
+#boot #bDoor #bEnter .bar{left:30%!important;right:30%!important;bottom:10px!important;background:#F0CD82!important}
+
+/* Emblema: casita dorada con muela blanca, sin círculo blanco */
+.seal img{width:52px!important;height:52px!important;border-radius:0!important;box-shadow:none!important;background:none!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(240,205,130,.45))}
+#boot .bCorner{border-radius:0!important;box-shadow:none!important;background:none!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(240,205,130,.45))}
+
+.qc .qEmb{width:34px;height:34px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5)) drop-shadow(0 0 5px rgba(240,205,130,.4))}
+.shLogo{background:#0F2A3D!important;padding:6px;box-sizing:border-box;box-shadow:0 0 0 1.5px #D4B67A!important}
+
+/* Menús (hojas) en azul */
+#sheet{color-scheme:dark!important;background:linear-gradient(180deg,#143650,#0F2A3D 40%)!important;color:#EEF4F7!important}
+#sheet .grab i{background:#4F6F84}
+#sheet .shHead{border-bottom-color:#2B4D63}
+#sheet .shHead h2{color:#FFF1C9}
+#sheet .shHead button{border-color:#4F6F84;color:#EADCB8;background:none}
+#sheet .shLogo{box-shadow:0 0 0 1.5px #D4B67A!important}
+#sheet .msg.l{background:#17384F;color:#EEF4F7}
+#sheet .msg.u{background:#2B6F93;color:#fff}
+#sheet .msg .who{color:#D4B67A}#sheet .msg.u .who{color:#FFF1C9}
+#sheet .ficha,#sheet .steps,#sheet .req,#sheet .summary,#sheet .consent{background:#17384F!important;border-color:#2E5570!important;background-image:none!important;color:#EEF4F7}
+#sheet .ficha .ref{color:#9FB6C5;border-bottom-color:#D4B67A}
+#sheet .ficha h3,#sheet .steps strong,#sheet .tl2 strong{color:#FFF1C9}
+#sheet .ficha dt,#sheet .summary dt,#sheet .fld span,#sheet .count,#sheet .empty,#sheet .set small,#sheet .blk small{color:#9FB6C5}
+#sheet .ficha button,#sheet .pill,#sheet .btnL{background:#D4B67A;color:#0A1F2D}
+#sheet .btnG,#sheet .chip{border-color:#4F6F84;color:#EADCB8;background:none}
+#sheet .chip[aria-pressed=true],#sheet .seg button[aria-pressed=true]{background:#D4B67A;color:#0A1F2D;border-color:#D4B67A}
+#sheet .seg{border-color:#4F6F84}#sheet .seg button{color:#EEF4F7;border-left-color:#4F6F84}
+#sheet .steps li{border-bottom-color:#2E5570}#sheet .steps b{color:#D4B67A}
+#sheet .set,#sheet .blk{border-bottom-color:#2B4D63}
+#sheet .set input,#sheet .consent input{accent-color:#D4B67A}
+#sheet .set a{color:#EADCB8}
+#sheet .fld input,#sheet .fld select,#sheet .shForm input,#sheet #msgForm input,#sheet textarea{background:#0B2233;color:#EEF4F7;border-color:#4F6F84}
+#sheet input::placeholder,#sheet textarea::placeholder{color:#7F97A7}
+#sheet .shForm{border-top-color:#2B4D63;background:none}
+#sheet .trial{background:#17384F;border-left-color:#D4B67A;color:#EEF4F7}
+#sheet .err{color:#F0A090}
+#sheet .tl2::before{border-left-color:#4F6F84}
+#sheet .tl2 li::before{background:#0F2A3D;border-color:#D4B67A}#sheet .tl2 li.done::before,#sheet .tl2 li.now::before{background:#D4B67A;border-color:#D4B67A}
+#sheet .tl2 em{color:#D4B67A}#sheet .tl2 li.now em{color:#F0A090}
+#sheet .hilo{background:#17384F;border-color:#2E5570;color:#EEF4F7}
+#sheet .hilo .av{background:#0B2233;color:#D4B67A;box-shadow:0 0 0 1px #D4B67A}
+#sheet .att{border-color:#4F6F84;color:#EADCB8}
+#sheet .dia{color:#9FB6C5}
+#sheet a{color:#EADCB8}
+
+/* Bienvenida: encabezado de Alejandra igual al de la conversación y foto a la misma altura */
+#bVid .vTop{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 96px 8px 14px;min-height:calc(78px + env(safe-area-inset-top));background:rgba(15,42,61,.92);border-bottom:1px solid #22465C;text-align:left}
+#bVid .vTop img{width:52px;height:52px;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(240,205,130,.45))}
+#bVid .vTop b{display:block;font:600 17px var(--sc);letter-spacing:.12em;color:#F8FAFB}
+#bVid .vTop span{display:block;font:14px 'Lora',Georgia,serif;color:#fff;white-space:nowrap}
+#bVid .vTop i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fae6b;margin-right:6px;vertical-align:1px}
+#bVid #bSkip{top:calc(17px + env(safe-area-inset-top))!important}
+#bVid .iFoto{top:calc(92px + env(safe-area-inset-top))!important;max-height:calc(100% - 92px - 150px)!important}
+
+#bLogo .appP{margin:auto 0 18px;font:600 14px var(--sc);letter-spacing:.2em;color:#FFF1C9;text-shadow:0 0 12px rgba(240,205,130,.5)}
+#bLogo .appP + .login{margin-top:auto}
+
+#bLogo .tap{display:none!important}
+
+/* Diálogo sin barra de desplazamiento y más alto hacia abajo */
+.say{max-height:11em!important;scrollbar-width:none;-ms-overflow-style:none;-webkit-mask-image:linear-gradient(#000 90%,transparent)!important;mask-image:linear-gradient(#000 90%,transparent)!important}
+.say::-webkit-scrollbar{display:none;width:0;height:0}
+.caps{transform:translateY(96px)!important}
+.app.typing .caps{transform:translateY(20px)!important}
+
+#vDust{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+</style>
+<div id="boot" role="dialog" aria-modal="true" aria-label="Inicio de la app">
+ <div class="st" id="bLogo">
+  <button type="button" class="logoBtn" id="logoBtn" aria-label="Tocar el logo de Casa Dental para entrar">
+   <span class="alogo" id="aLogo"><img class="ap" data-p="casa" src="marca/anim/casa.png" alt="" style="left:7.778%;top:0.625%;--w:84.306%"><img class="ap" data-p="ventana0" src="marca/anim/ventana0.png" alt="" style="left:47.130%;top:8.889%;--w:2.778%"><img class="ap" data-p="ventana1" src="marca/anim/ventana1.png" alt="" style="left:49.861%;top:8.750%;--w:2.870%"><img class="ap" data-p="ventana2" src="marca/anim/ventana2.png" alt="" style="left:47.037%;top:12.986%;--w:3.009%"><img class="ap" data-p="ventana3" src="marca/anim/ventana3.png" alt="" style="left:49.907%;top:12.778%;--w:2.824%"><img class="ap" data-p="diente" src="marca/anim/diente.png" alt="" style="left:41.759%;top:17.639%;--w:16.528%"><img class="ap" data-p="letra0" src="marca/anim/letra0.png" alt="" style="left:3.704%;top:37.500%;--w:11.157%"><img class="ap" data-p="letra1" src="marca/anim/letra1.png" alt="" style="left:13.981%;top:39.028%;--w:10.370%"><img class="ap" data-p="letra2" src="marca/anim/letra2.png" alt="" style="left:24.028%;top:38.889%;--w:7.454%"><img class="ap" data-p="letra3" src="marca/anim/letra3.png" alt="" style="left:30.509%;top:39.097%;--w:10.370%"><img class="ap" data-p="letra4" src="marca/anim/letra4.png" alt="" style="left:44.352%;top:38.403%;--w:10.741%"><img class="ap" data-p="letra5" src="marca/anim/letra5.png" alt="" style="left:54.861%;top:39.236%;--w:8.611%"><img class="ap" data-p="letra6" src="marca/anim/letra6.png" alt="" style="left:63.148%;top:39.028%;--w:10.000%"><img class="ap" data-p="letra7" src="marca/anim/letra7.png" alt="" style="left:72.824%;top:39.028%;--w:8.796%"><img class="ap" data-p="letra8" src="marca/anim/letra8.png" alt="" style="left:79.815%;top:39.028%;--w:9.537%"><img class="ap" data-p="letra9" src="marca/anim/letra9.png" alt="" style="left:89.167%;top:39.236%;--w:8.611%"><img class="ap" data-p="linea_t_izq" src="marca/anim/linea_t_izq.png" alt="" style="left:2.176%;top:60.139%;--w:11.204%"><img class="ap" data-p="linea_t_der" src="marca/anim/linea_t_der.png" alt="" style="left:86.574%;top:60.139%;--w:11.250%"><img class="ap" data-p="odontologia" src="marca/anim/odontologia.png" alt="" style="left:14.676%;top:57.153%;--w:40.000%"><img class="ap" data-p="integral" src="marca/anim/integral.png" alt="" style="left:58.843%;top:58.194%;--w:26.713%"><img class="ap" data-p="linea_izq" src="marca/anim/linea_izq.png" alt="" style="left:8.102%;top:70.486%;--w:32.037%"><img class="ap" data-p="linea_der" src="marca/anim/linea_der.png" alt="" style="left:56.898%;top:70.486%;--w:35.046%"><img class="ap" data-p="rama" src="marca/anim/rama.png" alt="" style="left:40.185%;top:65.625%;--w:16.806%"><img class="ap" data-p="dra_alejandra" src="marca/anim/dra_alejandra.png" alt="" style="left:15.741%;top:77.639%;--w:29.954%"><img class="ap" data-p="punto" src="marca/anim/punto.png" alt="" style="left:50.833%;top:83.403%;--w:1.667%"><img class="ap" data-p="dra_carolina" src="marca/anim/dra_carolina.png" alt="" style="left:57.870%;top:77.569%;--w:26.852%"><span class="ashine" id="aShine"></span></span>
+  </button>
+  <p class="tap">Toque el logo para entrar</p>
+  <p class="appP">APP DE PACIENTES</p>
+  <form class="login" id="login" novalidate>
+   <p class="or">Entre con su número de celular o su clave</p>
+   <div class="lrow"><label class="sr" for="lUser">Celular o clave</label><input id="lUser" type="text" autocomplete="off" placeholder="Celular o clave"><button type="submit">Entrar</button></div>
+   <p class="lerr" id="lErr" role="alert"></p>
+   <p class="tag">Prototipo de prueba: este dato no se envía ni se guarda.</p>
+  </form>
+ </div>
+ <div class="st" id="bVid" hidden>
+  <div class="vTop"><img src="marca/emblema.svg" width="52" height="52" alt="Emblema de Casa Dental"><div><b>Alejandra</b><span><i></i>Asistente virtual · en línea</span></div></div>
+  <img class="iFondo" src="marca/bienvenida.jpg" width="1122" height="1402" alt="" aria-hidden="true">
+  <img class="iFoto" src="marca/bienvenida.jpg" width="1122" height="1402" alt="Odontóloga de Casa Dental dando la bienvenida en el consultorio">
+  <div class="iVela" aria-hidden="true"></div>
+  <canvas id="vDust" aria-hidden="true"></canvas>
+  <div class="intro" aria-hidden="true">
+   <span class="iLogoW"><img class="iLogo" src="marca/casa-dental-azul.png" width="1080" height="720" alt=""><span class="iBrillo"></span></span>
+  </div>
+  <button id="bSkip" type="button">Saltar</button>
+ </div>
+ <div class="st" id="bDoor" hidden>
+  <canvas id="bDust" aria-hidden="true"></canvas>
+  <div class="wTop"><img src="logo.svg" width="56" height="56" alt="Emblema de Casa Dental"><div><b>Alejandra</b><span><i></i>Asistente virtual · en línea</span></div></div>
+  <div class="wStage"><figure class="wArch"><img src="marca/entrada.jpg" loading="lazy" width="1086" height="1448" alt="Odontóloga de Casa Dental saludando en el consultorio" decoding="async"></figure></div>
+  <div class="wBot"><button id="bEnter" type="button">Entrar con Alejandra<span class="bar" aria-hidden="true"></span></button></div>
+ </div>
+</div>
+<script>
+{
+ const $ = id => document.getElementById(id);
+ const boot = $('boot'), app = $('app'), tabs = document.querySelector('.tabs');
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ app.inert = true; tabs.inert = true;
+ let stage = 'logo', finished = false, doorT, introT;
+ const finish = () => {
+  if (finished) return; finished = true; clearTimeout(doorT); clearTimeout(introT);
+  boot.classList.add('out'); app.inert = false; tabs.inert = false;
+  setTimeout(() => boot.remove(), 750);
+  if (window.odiHello) setTimeout(window.odiHello, reduce ? 0 : 450);
+ };
+ const door = () => {
+  /* Sin pantalla intermedia: entra directo a Alejandra */
+  finish(); return;
+  if (stage === 'door' || finished) return; stage = 'door'; clearTimeout(introT);
+  $('bVid').hidden = true; const d = $('bDoor'); d.hidden = false;
+  requestAnimationFrame(() => d.classList.add('on'));
+  $('bEnter').focus({ preventScroll: true });
+  doorT = setTimeout(finish, 3600);
+  const cv = $('bDust'), cx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
+  const P = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 2, v: .0006 + Math.random() * .0016, d: (Math.random() - .5) * .0006, t: Math.random() * 6.28 }));
+  const tick = () => {
+   if (finished || reduce) return;
+   cx.clearRect(0, 0, cv.width, cv.height);
+   for (const q of P) { q.y -= q.v; q.x += q.d; q.t += .05; if (q.y < -.02) { q.y = 1.02; q.x = Math.random(); }
+    cx.beginPath(); cx.arc(q.x * cv.width, q.y * cv.height, q.r * dpr, 0, 6.283); cx.fillStyle = `rgba(234,220,184,${(.3 + .45 * Math.abs(Math.sin(q.t))).toFixed(2)})`; cx.fill(); }
+   requestAnimationFrame(tick);
+  };
+  tick();
+ };
+ const play = () => {
+  if (stage !== 'logo') return; stage = 'intro';
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+  if (reduce) { door(); return; }
+  $('bLogo').hidden = true; $('bVid').hidden = false; $('bSkip').focus({ preventScroll: true });
+  introT = setTimeout(door, 4800);
+  /* Sonido de entrada, como en LINA: soplo + campanitas cuando sube el logo */
+  try { const S = window.cdSonido; if (S && S.get()) { S.whoosh(.05, 1.2, .2, 220, 3000); S.chime(.75, .22); S.tone(.75, 523.25, 2.4, .12); S.tone(.75, 784, 2.4, .08); } } catch (e) {}
+  /* Destellos dorados que suben sobre la foto de bienvenida, como en LINA */
+  { const vb = $('bVid'), cv = $('vDust'), cx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+   cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
+   const P = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random(), r: .7 + Math.random() * 2.1, v: .0006 + Math.random() * .0016, d: (Math.random() - .5) * .0006, t: Math.random() * 6.28 }));
+   cx.shadowColor = 'rgba(255,226,150,.9)'; cx.shadowBlur = 6 * dpr;
+   const tick = () => {
+    if (vb.hidden) return;
+    cx.clearRect(0, 0, cv.width, cv.height);
+    for (const q of P) { q.y -= q.v; q.x += q.d; q.t += .05; if (q.y < -.02) { q.y = 1.02; q.x = Math.random(); }
+     cx.beginPath(); cx.arc(q.x * cv.width, q.y * cv.height, q.r * dpr, 0, 6.283); cx.fillStyle = `rgba(240,214,150,${(.35 + .5 * Math.abs(Math.sin(q.t))).toFixed(2)})`; cx.fill(); }
+    requestAnimationFrame(tick);
+   };
+   tick(); }
+ };
+ $('logoBtn').addEventListener('click', play);
+ const lu = $('lUser');
+ lu.addEventListener('input', () => { $('lErr').textContent = ''; lu.removeAttribute('aria-invalid'); });
+ $('login').addEventListener('submit', e => { e.preventDefault(); if (!lu.value.trim()) { $('lErr').textContent = 'Escriba su número de celular o su clave.'; lu.setAttribute('aria-invalid', 'true'); lu.focus(); return; } lu.value = ''; lu.blur(); play(); });
+ $('bSkip').addEventListener('click', door);
+ $('bEnter').addEventListener('click', finish);
+ /* Volver a la portada desde el logo de la cabecera */
+ const site = $('siteLink');
+ const go = e => { e.preventDefault(); if (window.odiPortada) window.odiPortada(); else location.reload(); };
+ site.setAttribute('role', 'button'); site.tabIndex = 0; site.style.cursor = 'pointer';
+ site.addEventListener('click', go); site.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+}
+</script>
+<script>/* Sonido del logo dinamico (sintetizado, sin archivos). Volumen general: VOL (0 = silencio, 1 = maximo) */
+window.cdSonido = (() => {
+ const VOL = 0.35;
+ let ctx = null, out = null;
+ const get = () => {
+  try {
+   if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); out = ctx.createGain(); out.gain.value = VOL; out.connect(ctx.destination); }
+   if (ctx.state === 'suspended') ctx.resume();
+   return ctx;
+  } catch (e) { return null; }
+ };
+ const tone = (at, f, dur, g = .25, type = 'sine', f2) => {
+  const c = get(); if (!c) return; const t = c.currentTime + at;
+  const o = c.createOscillator(), v = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .012); v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(v); v.connect(out); o.start(t); o.stop(t + dur + .05);
+ };
+ const whoosh = (at, dur = .7, g = .22, f1 = 300, f2 = 3200) => {
+  const c = get(); if (!c) return; const t = c.currentTime + at;
+  const n = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = c.createBufferSource(), bp = c.createBiquadFilter(), v = c.createGain(); s.buffer = n; bp.type = 'bandpass'; bp.Q.value = 1.4;
+  bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + dur * .8);
+  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + dur * .45); v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(bp); bp.connect(v); v.connect(out); s.start(t); s.stop(t + dur);
+ };
+ const bell = (at, f, g = .2, dur = 2.2) => { tone(at, f, dur, g, 'sine'); tone(at, f * 2.01, dur * .6, g * .35, 'sine'); tone(at, f * 3.02, dur * .35, g * .15, 'triangle'); };
+ const chime = (at, g = .2) => { [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(at + i * .11, f, g * (1 - i * .12))); for (let i = 0; i < 8; i++) tone(at + .35 + i * .07, 2600 + Math.random() * 1800, .25, .05, 'sine'); };
+ const running = () => !!(get() && ctx.state === 'running');
+ return { get, tone, whoosh, bell, chime, running };
+})();
+</script>
+<script>/* Arma el logo pieza por pieza al abrir la app */
+{
+ const L = document.getElementById('aLogo'), tap = document.querySelector('#bLogo .tap');
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const q = n => L.querySelector('[data-p="' + n + '"]');
+ const E = 'cubic-bezier(.22,1,.36,1)', BK = 'cubic-bezier(.34,1.56,.64,1)', k = .85;
+ const A = (n, f, d, t, e = E) => { const el = n === 'shine' ? document.getElementById('aShine') : q(n); if (el) el.animate(f, { delay: d * k, duration: t * k, easing: e, fill: 'both' }); };
+ const fin = () => { L.classList.add('done'); tap.classList.add('on'); };
+ if (reduce) fin(); else {
+  const t0 = 350;
+  A('casa', [{ clipPath: 'inset(0 50% 100% 50%)', opacity: 0 }, { clipPath: 'inset(0 50% 60% 50%)', opacity: 1, offset: .15 }, { clipPath: 'inset(0 0% 0% 0%)', opacity: 1 }], t0, 1300);
+  [0, 1, 2, 3].forEach(i => A('ventana' + i, [{ transform: 'scale(0) rotate(-45deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], t0 + 1000 + i * 110, 520, BK));
+  A('diente', [{ transform: 'translateY(-140%) rotate(-14deg)', opacity: 0 }, { transform: 'translateY(6%) rotate(3deg)', opacity: 1, offset: .62 }, { transform: 'translateY(-3%) rotate(-1deg)', offset: .82 }, { transform: 'none', opacity: 1 }], t0 + 1450, 1000, 'cubic-bezier(.45,0,.3,1)');
+  for (let i = 0; i < 10; i++) A('letra' + i, [{ transform: 'translateY(45%) scale(.85)', opacity: 0, filter: 'blur(6px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], t0 + 2150 + i * 75 + (i > 3 ? 120 : 0), 650, BK);
+  const t5 = t0 + 3150, sx = (o) => [{ transform: 'scaleX(0)', transformOrigin: o }, { transform: 'scaleX(1)', transformOrigin: o }];
+  A('linea_t_izq', sx('100% 50%'), t5 + 250, 700); A('linea_t_der', sx('0 50%'), t5 + 250, 700);
+  const wipe = [{ clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-3%)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', transform: 'none', opacity: 1 }];
+  A('odontologia', wipe, t5, 800); A('integral', wipe, t5 + 350, 700);
+  const t6 = t0 + 3850;
+  A('linea_izq', sx('100% 50%'), t6, 800); A('linea_der', sx('0 50%'), t6, 800);
+  A('rama', [{ clipPath: 'inset(0 0 0 100%)', transform: 'rotate(10deg)', transformOrigin: '90% 75%' }, { clipPath: 'inset(0 0 0 0)', transform: 'none', transformOrigin: '90% 75%' }], t6 + 100, 900);
+  const t7 = t0 + 4500;
+  A('dra_alejandra', [{ transform: 'translateX(-8%)', opacity: 0, filter: 'blur(5px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], t7, 750);
+  A('dra_carolina', [{ transform: 'translateX(8%)', opacity: 0, filter: 'blur(5px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], t7 + 120, 750);
+  A('punto', [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], t7 + 450, 500, BK);
+  A('shine', [{ backgroundPosition: '150% 0', opacity: 1 }, { backgroundPosition: '-50% 0', opacity: 1 }], t0 + 5500, 1300, 'ease-in-out');
+  /* Sonido sincronizado con el armado (el navegador solo lo deja sonar si ya hubo un toque) */
+  { const S = window.cdSonido, s = x => x * k / 1000;
+   if (S && S.running()) {
+    S.whoosh(s(t0), 1.1, .2, 200, 2400);
+    [0, 1, 2, 3].forEach(i => S.tone(s(t0 + 1000 + i * 110) + .2, 1400 + i * 180, .18, .14));
+    S.whoosh(s(t0 + 1500), .5, .16, 2400, 400); S.tone(s(t0 + 1500) + .45, 180, .25, .25, 'sine', 70);
+    for (let i = 0; i < 10; i++) S.tone(s(t0 + 2150 + i * 75 + (i > 3 ? 120 : 0)) + .1, 900 + i * 60, .09, .06, 'triangle');
+    S.whoosh(s(t5), .9, .12, 600, 4000);
+    S.tone(s(t7 + 450) + .15, 1760, .3, .12);
+    S.chime(s(t0 + 5500));
+   } }
+  setTimeout(fin, (t0 + 6800) * k);
+ }
+}
+</script>
+
+</body>
+</html>

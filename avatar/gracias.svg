@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 740" width="560" height="740">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbfd"/><stop offset=".55" stop-color="#e3eef4"/><stop offset="1" stop-color="#9fbccb"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f1f5"/></linearGradient>
+</defs>
+<rect width="560" height="740" fill="url(#bg)"/>
+<g opacity=".9"><rect x="44" y="70" width="150" height="190" rx="18" fill="#ffffff" stroke="#c6d6df" stroke-width="5"/><path d="M119 70v190M44 165h150" stroke="#c6d6df" stroke-width="5"/></g>
+<circle cx="452" cy="96" r="120" fill="url(#lamp)"/>
+<path d="M452 -10V50" stroke="#9fb5c2" stroke-width="8"/><ellipse cx="452" cy="70" rx="54" ry="24" fill="#ffffff" stroke="#9fb5c2" stroke-width="6"/>
+<rect x="0" y="600" width="560" height="140" fill="#7f9fb1" opacity=".55"/>
+<ellipse cx="280" cy="586" rx="130" ry="18" fill="#183447" opacity=".18"/>
+<g transform="translate(0 -62) rotate(0 280 400)">
+<path d="M170 205C170 140 232 118 280 152C328 118 390 140 390 205C392 285 380 345 372 405C364 472 352 560 322 560C298 560 296 474 280 452C264 474 262 560 238 560C208 560 196 472 188 405C180 345 168 285 170 205Z" fill="url(#body)" stroke="#183447" stroke-width="7" stroke-linejoin="round"/>
+<path d="M205 210c4-30 26-48 54-44" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+<path d="M350 182l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#D4B67A"/>
+
+<g fill='none' stroke='#183447' stroke-width='7' stroke-linecap='round'><path d='M232 272Q246 254 260 272'/><path d='M300 272Q314 254 328 272'/></g>
+<g fill='#ff9db0' opacity='.55'><ellipse cx='222' cy='306' rx='16' ry='9'/><ellipse cx='338' cy='306' rx='16' ry='9'/></g>
+<path d='M260 322Q280 342 300 322' fill='none' stroke='#183447' stroke-width='6' stroke-linecap='round'/>
+<rect x="222" y="440" width="116" height="30" rx="15" fill="#B8955A" stroke="#183447" stroke-width="3"/>
+<text x="280" y="461" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="16" fill="#fff">Alejandra</text>
+<path d='M190 376Q232 426 262 408' fill='none' stroke='#183447' stroke-width='22' stroke-linecap='round'/><path d='M190 376Q232 426 262 408' fill='none' stroke='#ffffff' stroke-width='13' stroke-linecap='round'/><path d='M370 376Q328 426 298 408' fill='none' stroke='#183447' stroke-width='22' stroke-linecap='round'/><path d='M370 376Q328 426 298 408' fill='none' stroke='#ffffff' stroke-width='13' stroke-linecap='round'/><circle cx='264' cy='406' r='17' fill='#fff' stroke='#183447' stroke-width='4.5'/><circle cx='296' cy='406' r='17' fill='#fff' stroke='#183447' stroke-width='4.5'/><path d='M280 432c-14-12-26-20-18-32 6-8 14-6 18 2 4-8 12-10 18-2 8 12-4 20-18 32z' fill='#ff6f8e' stroke='#183447' stroke-width='3'/>
+</g>
+</svg>

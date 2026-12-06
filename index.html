@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CasaDental</title>
+<meta name="theme-color" content="#0F2A3D">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>/* En un celular de verdad la app abre sola, sin el dibujo del teléfono (así sirve el micrófono). */
+if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) location.replace('app.html');</script>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobria; la app es la protagonista.
+   IDEA: un celular sobre el mostrador de la clínica, con la app de Casa Dental abierta como una app de banca.
+   PICTURE: el celular con la app viva dentro.
+   COLOUR and TYPE: azul marino, blanco clínico y dorado champán; Cinzel + Lora.
+   LAYOUT: logo arriba a la izquierda, celular al centro; en el celular real, la app a pantalla completa. */
+:root{color-scheme:light;--ink:#0F2A3D;--gold:#B8955A;--gold2:#D4B67A;--goldL:#EADCB8;--bone:#F8FAFB;--sepia:#8FA3B1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(160deg,#f7fafc,#dfe9ef);color:var(--ink);font:16px/1.5 'Lora',Georgia,serif;overflow:hidden}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.brand{position:fixed;top:18px;left:22px;display:flex;align-items:center;gap:12px;z-index:2}
+.brand img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 1px rgba(184,149,90,.7)}
+.brand b{display:block;font:600 17px 'Cinzel',Georgia,serif;letter-spacing:.08em}
+.brand span{font:italic 600 14px 'Lora',Georgia,serif;color:#4F6575}
+.side{position:fixed;left:22px;bottom:22px;max-width:300px;z-index:2;background:rgba(248,250,251,.95);padding:16px;box-shadow:0 0 0 1px #d3dfe6;border-radius:18px}
+.side p{margin:0 0 12px;font-size:15px;color:#1b3446}
+.side button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);border:0;color:var(--goldL);font:600 15px 'Cinzel',Georgia,serif;letter-spacing:.04em;cursor:pointer}
+.stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.stripes{position:fixed;inset:0;pointer-events:none}
+.stripes i{position:absolute;left:-10%;width:120%;height:46px;transform:rotate(-16deg)}
+.stripes i:nth-child(1){top:58%;background:#B8955A}
+.stripes i:nth-child(2){top:70%;background:#1E5A7A}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:2px;background:#22313a}
+.phone::before{left:-4px;top:150px;height:64px;box-shadow:0 84px 0 #22313a,0 160px 0 #22313a}
+.phone::after{right:-4px;top:230px;height:100px}
+.phone{position:relative;width:414px;height:868px;border-radius:58px;background:#151d22;padding:12px;box-shadow:0 0 0 2px #22313a,0 40px 80px rgba(0,0,0,.45),inset 0 0 0 1px #33444e;transform:scale(var(--s,1));transform-origin:center}
+.screen{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:#0F2A3D}
+.bar{position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font:600 15px -apple-system,system-ui,sans-serif;color:#fff;z-index:2;background:#0F2A3D}
+.island{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#000;z-index:3}
+.icons{display:flex;gap:6px;align-items:center}
+.icons svg{height:12px;width:auto}
+iframe{position:absolute;top:47px;left:0;width:390px;height:775px;border:0;background:#0F2A3D}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(255,255,255,.75);z-index:3;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px),(max-height:520px) and (pointer:coarse){
+ .brand,.side,.bar,.island,.home,.stripes,.phone::before,.phone::after{display:none}
+ .phone{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none;transform:none;background:#000}
+ .screen{width:100%;height:100%;border-radius:0}
+ iframe{top:0;width:100%;height:100%}
+}
+@media(max-width:1000px) and (min-width:601px){.side{display:none}}
+</style>
+</head>
+<body>
+<h1 class="sr">Simulación de la app de Casa Dental en un celular</h1>
+<header class="brand"><img src="logo.svg" width="52" height="52" alt="Emblema de Casa Dental"><div><b>Casa Dental</b><span>Odontología integral · app de pacientes</span></div></header>
+<div class="stripes" aria-hidden="true"><i></i><i></i></div>
+<main class="stage">
+ <div class="phone" id="phone">
+  <div class="screen">
+   <div class="bar" aria-hidden="true"><span id="clock">9:41</span><span class="icons">
+    <svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.6"><path d="M1 4.2a10 10 0 0 1 14 0M3.5 6.8a6.4 6.4 0 0 1 9 0M6 9.4a2.8 2.8 0 0 1 4 0"/></svg>
+    <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><rect x="24.5" y="4" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg>
+   </span></div>
+   <div class="island" aria-hidden="true"></div>
+   <iframe id="app" src="app.html" title="App de Casa Dental" allow="autoplay; microphone"></iframe>
+   <div class="home" aria-hidden="true"></div>
+  </div>
+ </div>
+</main>
+<aside class="side">
+ <p>Toque el logo en el celular para entrar: arranca la bienvenida y Alejandra le saluda. En Mensajes, la clínica le escribe y le envía archivos, con aviso.</p>
+ <button type="button" id="restart">Reiniciar simulación</button>
+</aside>
+<script>
+{
+ const phone = document.getElementById('phone');
+ const fit = () => { const s = Math.min(1, (innerHeight - 32) / 868, (innerWidth - 32) / 414); phone.style.setProperty('--s', s.toFixed(3)); };
+ addEventListener('resize', fit); fit();
+ const clock = document.getElementById('clock');
+ const tick = () => { const d = new Date(); clock.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+ tick(); setInterval(tick, 15000);
+ document.getElementById('restart').addEventListener('click', () => { const f = document.getElementById('app'); f.src = 'about:blank'; setTimeout(() => { f.src = 'app.html'; f.focus(); }, 60); });
+ /* Puente de dictado: el permiso del micrófono vive en esta página; app.html va en el marco y le pide escuchar */
+ const fr = document.getElementById('app');
+ let D = null;
+ const send = (t, x) => { try { fr.contentWindow.postMessage(Object.assign({ lina: 'dict', t }, x || {}), '*'); } catch (e) {} };
+ if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('dictation').then(d => {
+   if (!d) return;
+   D = d;
+   d.onPartial(({ text }) => send('partial', { text }));
+   d.onFinal(({ text }) => send('final', { text }));
+   d.onState(({ state, reason }) => send('state', { state, reason }));
+   send('ready');
+  }).catch(() => {});
+ }
+ addEventListener('message', e => {
+  const m = e.data;
+  if (e.source !== fr.contentWindow || !m || m.lina !== 'dict') return;
+  if (m.t === 'hola') { if (D) send('ready'); return; }
+  if (!D) return;
+  if (m.t === 'start') {
+   let p; try { p = D.start(); } catch (err) { p = Promise.reject(err); }
+   Promise.resolve(p).then(() => send('started'), err => send('error', { why: String((err && (err.code || err.reason || err.message)) || err) }));
+  } else if (m.t === 'stop') { try { Promise.resolve(D.stop()).catch(() => {}); } catch (err) {} }
+ });
+}
+</script>
+<script src="buzon.js" data-app="Casa Dental" data-host=".screen" data-wait="#boot" data-wait-frame="#app" data-tab="[data-tab=mensajes]" data-bottom="104" data-right="12" defer></script>
+<script src="pagos.js" data-app="Casa Dental" data-host=".screen" data-wait="#boot" data-wait-frame="#app" data-tab="[data-tab=inicio]" data-bottom="166" data-right="12" data-bg="#0F2A3D" data-card="#17384F" data-accent="#D4B67A" data-ink="#EEF4F7" data-on-accent="#0A1F2D" defer></script>
+</body>
+</html>
