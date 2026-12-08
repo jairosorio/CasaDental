@@ -785,6 +785,8 @@ return crearAsistente({"clinica":{
    <div class="blk">Trato<small>${esc(NOM)} cambia a usted sola si usted lo usa al escribir.</small>${seg('trato', [['tu', 'Tú'], ['usted', 'Usted']])}</div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
+   <div class="blk">Versión de la app<small>8 de diciembre · 1:35 p. m. (con panel administrativo)</small></div>
+   <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
   $('setSonido').addEventListener('change', e => { prefs.sonido = e.target.checked; savePrefs(); });
@@ -1077,6 +1079,7 @@ return crearAsistente({"clinica":{
   markTab(TAB[m]);
   if (!wasOpen) setTimeout(() => (m === 'chat' ? shQ : $('shClose')).focus({ preventScroll: true }), 360);
  };
+ window.cdAbrir = openSheet; /* El panel administrativo vuelve a Ajustes con app.html#ajustes */
  const closeSheet = () => {
   if (!mode) return;
   if (mode === 'mensajes') { soltarHilo(CH.viendo); CH.viendo = null; }
@@ -1513,6 +1516,12 @@ return crearAsistente({"clinica":{
  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
  app.inert = true; tabs.inert = true;
  let stage = 'logo', finished = false, doorT, introT;
+ /* Al volver del panel administrativo (app.html#ajustes) no se repite la portada: se abre Ajustes */
+ if (location.hash === '#ajustes') {
+  finished = true; boot.style.display = 'none'; boot.setAttribute('aria-hidden', 'true'); app.inert = false; tabs.inert = false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  setTimeout(() => { if (window.cdAbrir) window.cdAbrir('ajustes'); }, 60);
+ }
  const finish = () => {
   if (finished) return; finished = true; clearTimeout(doorT); clearTimeout(introT);
   boot.classList.add('out'); app.inert = false; tabs.inert = false;
