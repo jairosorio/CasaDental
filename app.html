@@ -354,6 +354,9 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
 #imgL{opacity:0;transition:none!important;filter:none!important;pointer-events:none}
 .arch .boca{opacity:1!important;transition:none!important;filter:none!important;pointer-events:none}
 </style>
+<style id="aleFondoTam">/* Alejandra con fondo un poco más pequeña (12 dic) */
+#salFull .iFoto,#bVid .iFoto{left:9%!important;right:auto!important;width:82%!important;height:auto!important;aspect-ratio:720/1280!important;object-fit:cover!important;object-position:50% 0!important}
+</style>
 </head>
 <body>
 <div id="salFull" hidden>
@@ -822,7 +825,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>12 de diciembre (Alejandra igual al video, sin fondo al iniciar)</small></div>
+   <div class="blk">Versión de la app<small>12 de diciembre · 12:10 p. m. (Alejandra con fondo más pequeña)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
