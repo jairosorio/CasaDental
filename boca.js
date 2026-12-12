@@ -7,14 +7,14 @@
      aj medio ancho de la mandíbula, cuello zona bajo la barbilla que se estira, dientes si hay que
      dibujarlos (las fotos con la boca cerrada). */
   const POSES = {
-    saludo:    { x1: 285, y1: 275, x2: 370, y2: 263, yc: 287, yb: 342, aj: 50, cuello: 16, dientes: false, max: 10 },
-    hablando:  { x1: 295, y1: 278, x2: 372, y2: 263, yc: 283, yb: 342, aj: 48, cuello: 16, dientes: false, max: 10 },
-    escucha:   { x1: 290, y1: 277, x2: 370, y2: 255, yc: 272, yb: 316, aj: 46, cuello: 2, dientes: true },
-    pensando:  { x1: 293, y1: 280, x2: 373, y2: 258, yc: 275, yb: 318, aj: 44, cuello: 2, dientes: true },
-    gracias:   { x1: 292, y1: 277, x2: 378, y2: 255, yc: 286, yb: 337, aj: 50, cuello: 16, dientes: false, max: 10 },
-    aclara:    { x1: 281, y1: 289, x2: 355, y2: 280, yc: 294, yb: 350, aj: 46, cuello: 16, dientes: false, max: 10 },
-    despedida: { x1: 312, y1: 268, x2: 390, y2: 245, yc: 277, yb: 327, aj: 48, cuello: 16, dientes: false, max: 10 },
-    reposo:    { x1: 278, y1: 266, x2: 358, y2: 258, yc: 269, yb: 323, aj: 48, cuello: 16, dientes: true }
+    saludo:    { x1: 301, y1: 278, x2: 362, y2: 277, yc: 279, yb: 330, aj: 46, cuello: 8, dientes: true },
+    hablando:  { x1: 307, y1: 265, x2: 362, y2: 265, yc: 265, yb: 320, aj: 44, cuello: 8, dientes: true },
+    escucha:   { x1: 297, y1: 282, x2: 370, y2: 273, yc: 283, yb: 337, aj: 48, cuello: 8, dientes: true },
+    pensando:  { x1: 301, y1: 272, x2: 353, y2: 272, yc: 273, yb: 325, aj: 44, cuello: 8, dientes: true },
+    gracias:   { x1: 292, y1: 255, x2: 363, y2: 254, yc: 265, yb: 325, aj: 48, cuello: 8, dientes: false, max: 10 },
+    aclara:    { x1: 310, y1: 266, x2: 363, y2: 266, yc: 266, yb: 314, aj: 44, cuello: 8, dientes: true },
+    despedida: { x1: 293, y1: 273, x2: 367, y2: 272, yc: 274, yb: 333, aj: 48, cuello: 8, dientes: true },
+    reposo:    { x1: 297, y1: 280, x2: 370, y2: 273, yc: 282, yb: 337, aj: 48, cuello: 8, dientes: true }
   };
   const MAX = 13, BASE = 660;
   const VOCAL = { a: 1, 'á': 1, o: 0.85, 'ó': 0.85, e: 0.75, 'é': 0.75, i: 0.45, 'í': 0.45, u: 0.4, 'ú': 0.4, 'ü': 0.4, y: 0.4 };

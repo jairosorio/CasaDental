@@ -259,6 +259,30 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
 .arch.talk::before{background:radial-gradient(closest-side,rgba(212,182,122,.38),rgba(48,118,156,.25) 60%,transparent)}
 .arch.listen::before{background:radial-gradient(closest-side,rgba(127,174,107,.35),rgba(48,118,156,.25) 60%,transparent)}
 .caps{left:0!important;right:0!important;bottom:0!important;background:linear-gradient(rgba(15,42,61,0),rgba(15,42,61,.8) 38%,rgba(15,42,61,.95))!important;border-radius:0!important}
+/* Saludo en video: con fondo (consultorio igual a la portada con el logo) o sin fondo (recortada, como las fotos) */
+/* Con fondo: igual a la portada con el logo (barra arriba, fondo difuminado, foto con bordes suaves, logo abajo, destellos) */
+#salFull{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;background:#0F2A3D;text-align:center;color:var(--bone)}
+#salFull[hidden]{display:none}
+#salFull .vTop{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 96px 8px 14px;min-height:calc(78px + env(safe-area-inset-top));background:rgba(15,42,61,.92);border-bottom:1px solid #22465C;text-align:left}
+#salFull .vTop img{width:52px;height:52px;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(240,205,130,.45))}
+#salFull .vTop b{display:block;font:600 17px var(--sc);letter-spacing:.12em;color:#F8FAFB}
+#salFull .vTop span{display:block;font:14px 'Lora',Georgia,serif;color:#fff;white-space:nowrap}
+#salFull .vTop i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fae6b;margin-right:6px;vertical-align:1px}
+#salFull .iFondo{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(22px) brightness(.55) saturate(1.1)}
+#salFull .iFoto{position:absolute;left:0;right:0;top:calc(92px + env(safe-area-inset-top));width:100%;height:auto;aspect-ratio:1122/1402;max-height:calc(100% - 92px - 150px);object-fit:cover;object-position:50% 14%;animation:fotoIn 4.6s cubic-bezier(.2,.7,.2,1) both;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+#salFull .iVela{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,20,30,.25) 0%,rgba(6,20,30,0) 20%,rgba(6,20,30,0) 62%,rgba(6,20,30,.7) 82%,#06141E 100%)}
+#salFull canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+#salFull .intro{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:0 14px calc(30px + env(safe-area-inset-bottom))}
+#salFull .iLogoW{position:relative;display:block;width:min(62vw,240px);animation:up .9s .5s ease both}
+#salFull .iLogo{display:block;width:100%;height:auto;filter:brightness(1.18) saturate(1.1) drop-shadow(0 2px 2px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(255,226,150,.75)) drop-shadow(0 0 34px rgba(240,205,130,.5))}
+#salFull .iBrillo{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(marca/casa-dental-azul.png) center/100% 100% no-repeat;mask:url(marca/casa-dental-azul.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,250,232,1) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:brillo 1.6s 1.5s ease-in-out both}
+#salSkip{position:absolute;z-index:3;top:calc(17px + env(safe-area-inset-top));right:12px;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(10,30,44,.55);border:1px solid rgba(234,220,184,.6);color:var(--bone);font:14px var(--sc);letter-spacing:.08em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#salFull .iFoto,#salFull .iLogoW,#salFull .iBrillo{animation:none}}
+.arch .salC{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.arch .salA{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+.arch.vid>img,.arch.vid>.boca{visibility:hidden}
+.arch.vid.fondo::before{opacity:0}
 
 /* Barra inferior: Inicio · Teclado · Micrófono · Repetir · Mensajes */
 .tabs ul{overflow:visible}
@@ -332,6 +356,15 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
 </style>
 </head>
 <body>
+<div id="salFull" hidden>
+ <div class="vTop"><img src="marca/emblema.svg" width="52" height="52" alt="Emblema de Casa Dental"><div><b>Alejandra</b><span><i></i>Asistente virtual · en línea</span></div></div>
+ <img class="iFondo" src="video/ale-saludo-fondo.jpg" width="720" height="1280" alt="" aria-hidden="true">
+ <video id="salF" class="iFoto" src="video/ale-saludo-fondo.mp4" poster="video/ale-saludo-fondo.jpg" playsinline preload="auto" aria-label="Alejandra saludando en el consultorio"></video>
+ <div class="iVela" aria-hidden="true"></div>
+ <canvas id="salDust" aria-hidden="true"></canvas>
+ <div class="intro" aria-hidden="true"><span class="iLogoW"><img class="iLogo" src="marca/casa-dental-azul.png" width="1080" height="720" alt=""><span class="iBrillo"></span></span></div>
+ <button type="button" id="salSkip">Saltar</button>
+</div>
 <div class="app" id="app">
  <header class="top">
   <a class="seal" id="siteLink" aria-label="Volver a la portada"><img src="marca/emblema.svg" width="56" height="56" alt=""><span class="out">Salida</span></a>
@@ -351,6 +384,8 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
    <img id="imgB" src="" width="660" height="880" alt="" aria-hidden="true" decoding="async">
    <canvas class="boca" id="boca" width="660" height="880" aria-hidden="true"></canvas>
    <img id="imgL" src="avatar/lids-saludo.png" width="660" height="880" alt="" aria-hidden="true" decoding="async">
+   <canvas id="salC" class="salC" width="720" height="1280" hidden aria-hidden="true"></canvas>
+   <video id="salA" class="salA" src="video/ale-saludo-alpha.mp4" playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
    <div class="caps">
     <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="subs">
@@ -666,7 +701,7 @@ return crearAsistente({"clinica":{
  const toast = t => { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 6000); };
 
  /* Preferencias (solo en este navegador) */
- let prefs = { rate: 1, trato: 'tu', letra: 'normal', avisos: true, sonido: true };
+ let prefs = { rate: 1, trato: 'tu', letra: 'normal', avisos: true, sonido: true, saludoVideo: 'sin' };
  try { Object.assign(prefs, JSON.parse(localStorage.getItem('odiPrefs') || '{}')); } catch (e) {}
  const savePrefs = () => { try { localStorage.setItem('odiPrefs', JSON.stringify(prefs)); } catch (e) {} };
  const applyLetra = () => document.documentElement.classList.toggle('big', prefs.letra === 'grande');
@@ -689,7 +724,7 @@ return crearAsistente({"clinica":{
  soundBtn.addEventListener('click', () => {
   voiceOn = !voiceOn; soundBtn.setAttribute('aria-pressed', String(voiceOn));
   try { localStorage.setItem('odiVoz', voiceOn ? '1' : '0'); } catch (e) {}
-  if (!voiceOn) try { speechSynthesis.cancel(); } catch (e) {}
+  if (!voiceOn) { try { speechSynthesis.cancel(); } catch (e) {} if (window.cdSalStop) window.cdSalStop(true); }
   toast(voiceOn ? 'Voz de ' + NOM + ' activada.' : 'Voz de ' + NOM + ' apagada. Verás sus respuestas en los subtítulos.');
  });
  let esVoice = null;
@@ -697,6 +732,7 @@ return crearAsistente({"clinica":{
  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
  const endTalk = () => { arch.classList.remove('talk'); setTimeout(() => { if (cur !== 'despedida' && !listening) setState('escucha'); }, 900); toIdle(); };
  const speak = t => {
+  if (window.cdSalStop) window.cdSalStop();
   arch.classList.add('talk');
   const plain = t.replace(/·/g, '').replace(/\n/g, '. ').replace(/\$(\d)/g, '$1').replace(/(\d)\.(?=\d{3}\b)/g, '$1');
   if (!voiceOn || !('speechSynthesis' in window)) { const ms = Math.min(6000, 900 + plain.length * 28); boca.simular(plain, ms - 300); setTimeout(endTalk, ms); return; }
@@ -783,9 +819,10 @@ return crearAsistente({"clinica":{
    <label class="set"><span>Voz de ${esc(NOM)}<small>Lee en voz alta sus respuestas</small></span><input type="checkbox" id="setVoz" ${voiceOn ? 'checked' : ''}></label>
    <div class="blk">Velocidad de la voz${seg('rate', [[0.85, 'Lenta'], [1, 'Normal'], [1.15, 'Rápida']])}<button type="button" class="btnG" id="tryVoz" style="margin-top:8px">Probar voz</button></div>
    <div class="blk">Trato<small>${esc(NOM)} cambia a usted sola si usted lo usa al escribir.</small>${seg('trato', [['tu', 'Tú'], ['usted', 'Usted']])}</div>
+   <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>8 de diciembre · 1:35 p. m. (con panel administrativo)</small></div>
+   <div class="blk">Versión de la app<small>12 de diciembre (Alejandra igual al video, sin fondo al iniciar)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
@@ -793,11 +830,13 @@ return crearAsistente({"clinica":{
   $('tryAviso').addEventListener('click', () => { if (prefs.sonido) ding(); try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {} try { if (permiso() === 'granted') new Notification('Casa Dental', { body: 'Así te llegará un mensaje de la clínica.', icon: 'icon.png' }); } catch (e) {} toast('Así te llegará un mensaje de la clínica.'); });
   $('setVoz').addEventListener('change', () => soundBtn.click());
   $('tryVoz').addEventListener('click', () => { if (!voiceOn) soundBtn.click(); speak(T('Así sueno a esta velocidad. ¿Te parece bien?')); });
+  $('trySal').addEventListener('click', () => { if (prefs.saludoVideo === 'no') { toast('Elige "Con fondo" o "Sin fondo" para ver el saludo en video.'); return; } if (!voiceOn) soundBtn.click(); closeSheet(); setTimeout(() => window.odiHello && window.odiHello(true), 350); });
   $('clearChat').addEventListener('click', () => { H.length = 0; H.push({ who: 'l', text: T('Empezamos de nuevo. ¿En qué te ayudo?') }); you.textContent = ''; show(say, H[0].text); setState('saludo'); toast('Conversación borrada.'); });
   shBody.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
    const k = b.dataset.k, v = k === 'rate' ? Number(b.dataset.v) : b.dataset.v; prefs[k] = v; savePrefs();
    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
    if (k === 'letra') applyLetra();
+   if (k === 'saludoVideo') toast(v === 'fondo' ? 'Saludo con fondo: ' + NOM + ' en el consultorio.' : v === 'sin' ? 'Saludo sin fondo: ' + NOM + ' recortada sobre el azul.' : 'Saludo sin video: ' + NOM + ' saluda con su foto y la voz del celular.');
    if (k === 'trato') { if (H.length === 1) { H[0].text = T(SALUDO); show(say, H[0].text); } toast(v === 'usted' ? NOM + ' le tratará de usted.' : NOM + ' te tratará de tú.'); }
   }));
  };
@@ -1261,7 +1300,86 @@ return crearAsistente({"clinica":{
   const vigia = () => setTimeout(() => { if (abriendo) { abriendo = false; try { rec.abort(); } catch (e) {} quieto(); if (kb.hidden) noMic('El micrófono no respondió. Revisa que Chrome tenga permiso de micrófono y vuelve a tocar el botón.'); } }, 15000);
   try { navigator.permissions.query({ name: 'microphone' }).then(r => { if (r.state !== 'prompt') vigia(); }, vigia); } catch (e) { vigia(); }
  });
- window.odiHello = () => { setState('saludo'); show(say, H[0].text); speak(H[0].text); };
+ /* Saludo en video de Alejandra (HeyGen). Con fondo: igual a la portada con el logo, con el video en lugar de la foto (botón Saltar). Sin fondo: video con
+    transparencia (mitad de arriba color, mitad de abajo máscara) dibujado en un canvas con WebGL.
+    Si el video no puede sonar, saluda como antes: foto + voz del celular. */
+ const salF = $('salF'), salA = $('salA'), salC = $('salC'), salFull = $('salFull');
+ $('salSkip').addEventListener('click', () => salStop(true));
+ let salOn = false, salRaf = 0, salGl = null;
+ const salInitGL = () => {
+  if (salGl !== null) return salGl;
+  salGl = false;
+  try {
+   const g = salC.getContext('webgl', { premultipliedAlpha: true, alpha: true });
+   if (!g) return false;
+   const mk = (ty, src) => { const s = g.createShader(ty); g.shaderSource(s, src); g.compileShader(s); return s; };
+   const pr = g.createProgram();
+   g.attachShader(pr, mk(g.VERTEX_SHADER, 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2((p.x+1.)/2.,(1.-p.y)/2.);gl_Position=vec4(p,0.,1.);}'));
+   g.attachShader(pr, mk(g.FRAGMENT_SHADER, 'precision mediump float;varying vec2 uv;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(uv.x,uv.y*.5)).rgb;float a=texture2D(t,vec2(uv.x,.5+uv.y*.5)).r;gl_FragColor=vec4(c*a,a);}'));
+   g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) return false;
+   g.useProgram(pr);
+   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+   g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+   const loc = g.getAttribLocation(pr, 'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+   g.bindTexture(g.TEXTURE_2D, g.createTexture());
+   [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]].forEach(([k, v]) => g.texParameteri(g.TEXTURE_2D, k, v));
+   g.clearColor(0, 0, 0, 0);
+   salGl = g;
+  } catch (e) { salGl = false; }
+  return salGl;
+ };
+ const salDraw = () => {
+  if (!salOn) return;
+  if (salA.readyState >= 2) { const g = salGl; g.viewport(0, 0, salC.width, salC.height); g.clear(g.COLOR_BUFFER_BIT); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, salA); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); }
+  salRaf = requestAnimationFrame(salDraw);
+ };
+ /* Destellos dorados que suben, como en la portada */
+ const salDust = () => {
+  if (reduce) return;
+  const cv = $('salDust'), cx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
+  const P = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random(), r: .7 + Math.random() * 2.1, v: .0006 + Math.random() * .0016, d: (Math.random() - .5) * .0006, t: Math.random() * 6.28 }));
+  cx.shadowColor = 'rgba(255,226,150,.9)'; cx.shadowBlur = 6 * dpr;
+  const tick = () => {
+   if (salFull.hidden) { cx.clearRect(0, 0, cv.width, cv.height); return; }
+   cx.clearRect(0, 0, cv.width, cv.height);
+   for (const q of P) { q.y -= q.v; q.x += q.d; q.t += .05; if (q.y < -.02) { q.y = 1.02; q.x = Math.random(); }
+    cx.beginPath(); cx.arc(q.x * cv.width, q.y * cv.height, q.r * dpr, 0, 6.283); cx.fillStyle = `rgba(240,214,150,${(.35 + .5 * Math.abs(Math.sin(q.t))).toFixed(2)})`; cx.fill(); }
+   requestAnimationFrame(tick);
+  };
+  tick();
+ };
+ const salStop = fin => {
+  if (!salOn) return;
+  salOn = false; cancelAnimationFrame(salRaf);
+  [salF, salA].forEach(v => { v.onended = null; v.pause(); try { v.currentTime = 0; } catch (e) {} });
+  salFull.hidden = true; salC.hidden = true; arch.classList.remove('vid', 'fondo');
+  if (fin) endTalk(); else arch.classList.remove('talk');
+ };
+ window.cdSalStop = salStop;
+ /* iPhone: el primer toque deja listos los videos para que luego suenen solos */
+ const salUnlock = () => {
+  removeEventListener('pointerdown', salUnlock, true);
+  [salF, salA].forEach(v => { if (salOn) return; v.muted = true; const p = v.play(); if (p && p.then) p.then(() => { if (!salOn) { v.pause(); v.currentTime = 0; } v.muted = false; }, () => { v.muted = false; }); else v.muted = false; });
+ };
+ addEventListener('pointerdown', salUnlock, true);
+ const salPlay = async forzar => {
+  const m = prefs.saludoVideo;
+  if (m !== 'fondo' && m !== 'sin') return false;
+  if (!voiceOn || (prefs.trato === 'usted' && !forzar)) return false; /* el video dice "te": con trato de usted se usa la voz del celular */
+  if (m === 'sin' && !salInitGL()) return false;
+  salStop(false);
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const v = m === 'fondo' ? salF : salA;
+  v.muted = false; try { v.currentTime = 0; } catch (e) {}
+  try { await v.play(); } catch (e) { return false; }
+  salOn = true; clearTimeout(idleT);
+  arch.classList.add('vid', 'talk'); arch.classList.toggle('fondo', m === 'fondo');
+  if (m === 'fondo') { salFull.hidden = false; salDust(); } else { salC.hidden = false; salDraw(); }
+  v.onended = () => salStop(true);
+  return true;
+ };
+ window.odiHello = async forzar => { setState('saludo'); show(say, H[0].text); if (!(await salPlay(forzar))) speak(H[0].text); };
  window.odiPortada = toPortada;
  /* Parpadeo de Alejandra: párpados sobre la foto de cada gesto */
  {
@@ -1402,7 +1520,7 @@ return crearAsistente({"clinica":{
 
 /* Doctora más atrás: foto completa sobre un fondo difuminado de la misma foto; logo más pequeño */
 #bVid .iFondo{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(22px) brightness(.55) saturate(1.1)}
-#bVid .iFoto{top:7%!important;bottom:auto!important;height:auto!important;aspect-ratio:1122/1402;object-fit:cover!important;object-position:50% 50%!important;max-height:72%;
+#bVid .iFoto{top:7%!important;bottom:auto!important;height:auto!important;aspect-ratio:1122/1402;object-fit:cover!important;object-position:50% 14%!important;max-height:72%;
  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
 #bVid .iVela{background:linear-gradient(180deg,rgba(6,20,30,.25) 0%,rgba(6,20,30,0) 20%,rgba(6,20,30,0) 62%,rgba(6,20,30,.7) 82%,#06141E 100%)!important}
 #bVid .iLogoW{width:min(62vw,240px)!important}
@@ -1493,8 +1611,8 @@ return crearAsistente({"clinica":{
  </div>
  <div class="st" id="bVid" hidden>
   <div class="vTop"><img src="marca/emblema.svg" width="52" height="52" alt="Emblema de Casa Dental"><div><b>Alejandra</b><span><i></i>Asistente virtual · en línea</span></div></div>
-  <img class="iFondo" src="marca/bienvenida.jpg" width="1122" height="1402" alt="" aria-hidden="true">
-  <img class="iFoto" src="marca/bienvenida.jpg" width="1122" height="1402" alt="Odontóloga de Casa Dental dando la bienvenida en el consultorio">
+  <img class="iFondo" src="video/ale-saludo-fondo.jpg" width="720" height="1280" alt="" aria-hidden="true">
+  <img class="iFoto" src="video/ale-saludo-fondo.jpg" width="720" height="1280" alt="Alejandra, de Casa Dental, dando la bienvenida en el consultorio">
   <div class="iVela" aria-hidden="true"></div>
   <canvas id="vDust" aria-hidden="true"></canvas>
   <div class="intro" aria-hidden="true">
