@@ -355,7 +355,10 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
 .arch .boca{opacity:1!important;transition:none!important;filter:none!important;pointer-events:none}
 </style>
 <style id="aleFondoTam">/* Alejandra con fondo un poco más pequeña (12 dic) */
-#salFull .iFoto,#bVid .iFoto{left:9%!important;right:auto!important;width:82%!important;height:auto!important;aspect-ratio:720/1280!important;object-fit:cover!important;object-position:50% 0!important}
+html body #salFull .iFoto{left:9%!important;right:auto!important;width:82%!important;height:auto!important;aspect-ratio:720/1280!important;object-fit:cover!important;object-position:50% 0!important}
+html body #boot #bVid .iFondo{display:none!important}
+html body #boot #bVid .iFoto{top:calc(78px + env(safe-area-inset-top))!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;height:calc(100% - 78px - env(safe-area-inset-top))!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 0!important;transform-origin:50% 0;-webkit-mask-image:none!important;mask-image:none!important}
+html body #boot #bVid .iVela{background:linear-gradient(180deg,rgba(6,20,30,0) 0%,rgba(6,20,30,0) 60%,rgba(6,20,30,.55) 80%,rgba(6,20,30,.8) 100%)!important}
 </style>
 </head>
 <body>
@@ -825,7 +828,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>12 de diciembre · 12:10 p. m. (Alejandra con fondo más pequeña)</small></div>
+   <div class="blk">Versión de la app<small>12 de diciembre · 12:20 p. m. (entrada a pantalla completa)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
@@ -1615,7 +1618,7 @@ return crearAsistente({"clinica":{
  <div class="st" id="bVid" hidden>
   <div class="vTop"><img src="marca/emblema.svg" width="52" height="52" alt="Emblema de Casa Dental"><div><b>Alejandra</b><span><i></i>Asistente virtual · en línea</span></div></div>
   <img class="iFondo" src="video/ale-saludo-fondo.jpg" width="720" height="1280" alt="" aria-hidden="true">
-  <img class="iFoto" src="video/ale-saludo-fondo.jpg" width="720" height="1280" alt="Alejandra, de Casa Dental, dando la bienvenida en el consultorio">
+  <img class="iFoto" src="marca/bienvenida-ale.jpg" width="940" height="1850" alt="Alejandra, de Casa Dental, dando la bienvenida en el consultorio">
   <div class="iVela" aria-hidden="true"></div>
   <canvas id="vDust" aria-hidden="true"></canvas>
   <div class="intro" aria-hidden="true">
