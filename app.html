@@ -736,7 +736,7 @@ return crearAsistente({"clinica":{
  let esVoice = null;
  const pickVoice = () => { try { esVoice = A.elegirVoz(speechSynthesis.getVoices()); } catch (e) {} };
  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
- const endTalk = () => { arch.classList.remove('talk'); setTimeout(() => { if (cur !== 'despedida' && !listening) setState('escucha'); }, 900); toIdle(); };
+ const endTalk = () => { if (window.cdMudo) cdMudo(false); arch.classList.remove('talk'); setTimeout(() => { if (cur !== 'despedida' && !listening) setState('escucha'); }, 900); toIdle(); };
  const speak = t => {
   if (window.cdSalStop) window.cdSalStop();
   arch.classList.add('talk');
@@ -749,6 +749,7 @@ return crearAsistente({"clinica":{
    u.onend = endTalk; u.onerror = endTalk;
    boca.hablar(u);
    speechSynthesis.speak(u);
+   if (window.cdMudo) cdMudo(true);
   } catch (e) { endTalk(); }
  };
 
@@ -828,7 +829,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>12 de diciembre · 7:30 p. m. (Alejandra en video y WhatsApp de la clínica)</small></div>
+   <div class="blk">Versión de la app<small>12 de diciembre · 10:30 p. m. (Alejandra nueva: foto, clips y voz del celular con video)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
@@ -1414,11 +1415,23 @@ return crearAsistente({"clinica":{
   d.querySelector('a').href = waURL(t); document.body.appendChild(d); waT = setTimeout(waQuitar, 180000);
   (function pos() { if (!d.isConnected) return; const r = say.getBoundingClientRect(); if (r.height) d.style.top = Math.max(70, Math.round(r.top - 62)) + 'px'; requestAnimationFrame(pos); })();
  };
+ /* Mientras habla la voz del celular, Alejandra se mueve con un clip sin sonido (como Peter) */
+ let mudo = false;
+ window.cdMudo = on => {
+  if (!on) { if (!mudo) return; mudo = false; salA.loop = false; if (salOn) salStop(false); else salA.pause(); salA.muted = false; return; }
+  if (prefs.saludoVideo === 'no' || !salInitGL()) return;
+  if (salOn && !mudo) return;
+  mudo = true; const src = 'video/C1-1.mp4';
+  if (!salA.src.endsWith(src)) salA.src = src;
+  salA.muted = true; salA.loop = true; salA.onended = null;
+  try { salA.currentTime = 1; } catch (e) {}
+  salA.play().then(() => { if (!mudo) { salA.pause(); salA.muted = false; return; } salOn = true; arch.classList.add('vid'); arch.classList.remove('fondo'); salC.hidden = false; salDraw(); }).catch(() => { mudo = false; });
+ };
  window.cdClip = async code => {
   if (!ALE[code]) return false;
   const t = ALE[code]; last = t; H.push({ who: 'l', text: t }); if (mode === 'chat') renderChat(); setState('hablando'); show(say, t);
   if (!voiceOn || prefs.saludoVideo === 'no' || !salInitGL()) { speak(t); return false; }
-  salStop(false); try { speechSynthesis.cancel(); } catch (e) {}
+  mudo = false; salA.loop = false; salStop(false); try { speechSynthesis.cancel(); } catch (e) {}
   const src = 'video/' + code + '.mp4';
   if (!salA.src.endsWith(src)) salA.src = src;
   salA.muted = false; try { salA.currentTime = 0; } catch (e) {}
