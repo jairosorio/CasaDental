@@ -360,7 +360,7 @@ html body #boot #bVid .iFondo{display:none!important}
 html body #boot #bVid .iFoto{top:calc(78px + env(safe-area-inset-top))!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;height:calc(100% - 78px - env(safe-area-inset-top))!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 0!important;transform-origin:50% 0;-webkit-mask-image:none!important;mask-image:none!important}
 html body #boot #bVid .iVela{background:linear-gradient(180deg,rgba(6,20,30,0) 0%,rgba(6,20,30,0) 60%,rgba(6,20,30,.55) 80%,rgba(6,20,30,.8) 100%)!important}
 </style>
-<style id="wa-css">#wa-cd{position:fixed;right:14px;z-index:60;animation:waIn .35s ease-out}#wa-cd a,.waBtn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#25D366;box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 3px #fff}#wa-cd svg{width:30px;height:30px;fill:#fff}.waLink{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;font:700 17px system-ui,sans-serif;margin:6px 0 12px}.waLink svg{width:24px;height:24px;fill:#fff}@keyframes waIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}</style><style id="entrada-ancha">@media (min-aspect-ratio:3/4){html body #boot #bVid .iFoto{left:0!important;right:0!important;margin:0 auto!important;width:min(100%,calc((100vh - 78px) * 940 / 1850))!important;object-fit:contain!important;object-position:50% 0!important}html body #boot #bVid .iFondo{display:block!important}}</style></head>
+<style id="wa-css">#wa-cd{position:fixed;right:14px;z-index:60;animation:waIn .35s ease-out}#wa-cd a,.waBtn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#25D366;box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 3px #fff}#wa-cd svg{width:30px;height:30px;fill:#fff}.waLink{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;font:700 17px system-ui,sans-serif;margin:6px 0 12px}.waLink svg{width:24px;height:24px;fill:#fff}@keyframes waIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}</style><style id="entrada-ancha">@media (min-aspect-ratio:3/4){html body #boot #bVid .iFoto{left:0!important;right:0!important;margin:0 auto!important;width:min(100%,calc((100vh - 78px) * 940 / 1850))!important;object-fit:contain!important;object-position:50% 0!important}html body #boot #bVid .iFondo{display:block!important}}</style><style id="con-fondo">html.fondoC body #arch.arch{background:#0F2A3D url(marca/consultorio-fondo.jpg) center 20%/cover no-repeat!important;border-radius:999px 999px 18px 18px!important}</style></head>
 <body>
 <div id="salFull" hidden>
  <div class="vTop"><img src="marca/emblema.svg" width="52" height="52" alt="Emblema de Casa Dental"><div><b>Alejandra</b><span><i></i>Asistente virtual · en línea</span></div></div>
@@ -858,7 +858,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>12 de diciembre · 11:45 p. m. (Alejandra explica los servicios en video)</small></div>
+   <div class="blk">Versión de la app<small>13 de diciembre · 1:15 a. m. (Con fondo: Alejandra nueva en el consultorio)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
@@ -872,6 +872,7 @@ return crearAsistente({"clinica":{
    const k = b.dataset.k, v = k === 'rate' ? Number(b.dataset.v) : b.dataset.v; prefs[k] = v; savePrefs();
    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
    if (k === 'letra') applyLetra();
+   if (k === 'saludoVideo') document.documentElement.classList.toggle('fondoC', v === 'fondo');
    if (k === 'saludoVideo') toast(v === 'fondo' ? 'Saludo con fondo: ' + NOM + ' en el consultorio.' : v === 'sin' ? 'Saludo sin fondo: ' + NOM + ' recortada sobre el azul.' : 'Saludo sin video: ' + NOM + ' saluda con su foto y la voz del celular.');
    if (k === 'trato') { if (H.length === 1) { H[0].text = T(SALUDO); show(say, H[0].text); } toast(v === 'usted' ? NOM + ' le tratará de usted.' : NOM + ' te tratará de tú.'); }
   }));
@@ -1408,7 +1409,7 @@ return crearAsistente({"clinica":{
  };
  addEventListener('pointerdown', salUnlock, true);
  const salPlay = async forzar => {
-  const m = prefs.saludoVideo;
+  const m = prefs.saludoVideo === 'fondo' ? 'sin' : prefs.saludoVideo; /* con fondo: Alejandra nueva sobre el consultorio */
   if (m !== 'fondo' && m !== 'sin') return false;
   if (!voiceOn) return false;
   if (m === 'sin' && !salInitGL()) return false;
@@ -1468,6 +1469,7 @@ return crearAsistente({"clinica":{
   salA.play().then(() => { if (!mudo) { salA.pause(); salA.muted = false; return; } salOn = true; arch.classList.add('vid'); arch.classList.remove('fondo'); salC.hidden = false; salDraw(); }).catch(() => { mudo = false; });
  };
  window.cdTiene = c => !!ALE[c];
+ document.documentElement.classList.toggle('fondoC', prefs.saludoVideo === 'fondo');
  window.cdClip = async code => {
   if (!ALE[code]) return false;
   const t = ALE[code]; last = t; H.push({ who: 'l', text: t }); if (mode === 'chat') renderChat(); setState('hablando'); show(say, t);
@@ -1482,7 +1484,7 @@ return crearAsistente({"clinica":{
   salA.onended = () => salStop(true);
   return true;
  };
- window.odiHello = async forzar => { setState('saludo'); if (prefs.saludoVideo !== 'fondo') H[0].text = ALE['ALE-01']; show(say, H[0].text); if (!(await salPlay(forzar))) speak(H[0].text); };
+ window.odiHello = async forzar => { setState('saludo'); H[0].text = ALE['ALE-01']; show(say, H[0].text); if (!(await salPlay(forzar))) speak(H[0].text); };
  window.odiPortada = toPortada;
  /* Parpadeo de Alejandra: párpados sobre la foto de cada gesto */
  {
