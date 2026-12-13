@@ -767,15 +767,31 @@ return crearAsistente({"clinica":{
   if (/\busted\b/i.test(text) && prefs.trato !== 'usted') { prefs.trato = 'usted'; savePrefs(); toast(NOM + ' le tratará de usted. Puede cambiarlo en Ajustes.'); }
   /* Preguntas que ya tienen clip grabado: responde Alejandra con su propia voz */
   const nq = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const clip = !window.cdClip ? null
-   : /\b(urgencia|urgente|emergencia|whatsapp|whatsap|wasap)\b/.test(nq) ? 'Q1-4'
-   : /\b(presupuesto|cotizacion|cotizar)\b/.test(nq) ? 'Q1-1'
-   : /\b(citas?|agendar|agenda|horarios?|atienden|abren|atencion)\b/.test(nq) && !/\b(cuanto|precio|valor|cuesta)\b/.test(nq) ? 'C1-1'
-   : /^(los |sus |que )?(servicios?|tratamientos)( que (tienen|hacen|ofrecen))?\??$/.test(nq.trim()) || /\bque servicios\b/.test(nq) ? 'S1-1' : null;
+  const precioQ = /\b(cuanto|precio|precios|valor|cuesta|cuestan|vale|valen|tarifa)\b/.test(nq);
+  const SV = [
+   [/\b(urgencia|urgente|emergencia|hinchad|sangrado|me golpee|golpe)/, 'S1-12'],
+   [/\b(whatsapp|whatsap|wasap)\b/, 'Q1-4'],
+   [/\b(presupuesto|cotizacion|cotizar)\b/, 'Q1-1'],
+   [/\b(odontopediatr|ninos?|ninas?|hijos?|hijas?|sellantes?|bebes?)/, 'S1-11'],
+   [/\b(endodoncia|conducto|nervio)/, 'S1-9'],
+   [/\b(extraccion|extraer|sacar|cordal|cordales|muela del juicio|muelas del juicio)/, 'S1-10'],
+   [/\b(implantes?|protesis|all-on|me falta un diente|me faltan)/, 'S1-7'],
+   [/\b(ortodoncia|brackets?|alineadores?|enderezar|frenillos)/, 'S1-6'],
+   [/\b(carillas?|diseno de sonrisa)/, 'S1-5'],
+   [/\b(blanqueamiento|blanquear|blancos|manchas)/, 'S1-4'],
+   [/\b(limpieza|profilaxis|sarro|raspaje|encias?)/, 'S1-3'],
+   [/\b(resinas?|calzas?|caries|coronas?)\b/, 'S1-8'],
+   [/\b(valoracion|radiografia|diagnostico)/, 'S1-2'],
+   [/\b(citas?|agendar|agenda|horarios?|atienden|abren|atencion)\b/, 'C1-1'],
+   [/\bque servicios\b|^(los |sus )?(servicios?|tratamientos)\??$/, 'S1-1']
+  ];
+  let clip = null;
+  if (window.cdClip && !(precioQ && !/\b(presupuesto|cotiza)/.test(nq))) for (const [re, c] of SV) if (re.test(nq.trim())) { clip = c; break; }
+  if (clip && !window.cdTiene(clip)) clip = null;
   if (clip) {
    H.pop(); busy = false;
    if (clip === 'C1-1') waCirc('Hola, Casa Dental. Quiero pedir una cita.');
-   if (clip === 'Q1-4') waCirc('Hola, Casa Dental. ' + text);
+   if (clip === 'Q1-4' || clip === 'S1-12') waCirc('Hola, Casa Dental. ' + text);
    cdClip(clip); return;
   }
   setState('pensando'); show(say, NOM + ' está pensando…');
@@ -842,7 +858,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>12 de diciembre · 10:30 p. m. (Alejandra nueva: foto, clips y voz del celular con video)</small></div>
+   <div class="blk">Versión de la app<small>12 de diciembre · 11:45 p. m. (Alejandra explica los servicios en video)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
@@ -1200,7 +1216,7 @@ return crearAsistente({"clinica":{
   const b = e.target.closest('.qc'); if (!b) return;
   const act = b.dataset.act;
   if (act === 'servicios') { openSheet('programas'); if (window.cdClip) cdClip('S1-1'); return; }
-  if (act === 'urgencias' && window.cdClip && !CH.listo) { cdClip('Q1-4'); waCirc('Hola, Casa Dental. Tengo una urgencia dental y necesito atención.'); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+  if (act === 'urgencias' && window.cdClip && !CH.listo) { cdClip(window.cdTiene('S1-12') ? 'S1-12' : 'Q1-4'); waCirc('Hola, Casa Dental. Tengo una urgencia dental y necesito atención.'); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
   if (act === 'cita' && window.cdClip) { cdClip('C1-1'); waCirc('Hola, Casa Dental. Quiero pedir una cita.'); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
   if (act === 'cotizacion' && window.cdClip) { openSheet('cotizacion'); cdClip('Q1-1'); return; }
   if (act === 'cotizacion') { openSheet('cotizacion'); habla(CH.listo ? 'Con gusto. Llena estos datos y tu solicitud le llega a la clínica por Mensajes.' : 'Con gusto te preparo un presupuesto de prueba. Llena estos datos; en esta vista no se guarda nada.', 'hablando'); return; }
@@ -1414,6 +1430,17 @@ return crearAsistente({"clinica":{
   'C1-1': 'Con gusto le ayudo a pedir su cita. Atendemos de lunes a viernes, de 8 de la mañana a 6 de la tarde, y los sábados de 8 de la mañana a 1 de la tarde. Dígame qué servicio necesita y qué día y hora le quedan mejor.',
   'Q1-1': 'Para armar su presupuesto, escoja los tratamientos que le interesan y yo se los envío a la clínica. Los valores que ve son de referencia: el precio final lo confirma la doctora después de la valoración, según lo que necesite su boca.',
   'S1-1': 'Estos son los servicios de Casa Dental: valoración, limpieza, blanqueamiento, diseño de sonrisa, ortodoncia, implantes, urgencias y odontología para niños. Toque el que le interese y le cuento más.',
+  'S1-2': 'Todo empieza con una valoración con radiografía. La doctora revisa su boca, le explica qué encontró y le dice qué tratamiento necesita, sin sorpresas.',
+  'S1-3': 'La limpieza dental retira la placa y el sarro, y se recomienda cada seis meses. Si sus encías sangran o están inflamadas, hacemos un raspaje más profundo para dejarlas sanas.',
+  'S1-4': 'Para una sonrisa más blanca tenemos dos opciones: blanqueamiento en el consultorio, en una sola cita, o en casa con férulas a su medida. En la valoración le decimos cuál le conviene.',
+  'S1-5': 'Con el diseño de sonrisa mejoramos la forma, el color y el tamaño de sus dientes, con carillas en resina o en porcelana. Primero hacemos su valoración y le mostramos cómo quedaría.',
+  'S1-6': 'Para enderezar los dientes manejamos brackets metálicos, brackets estéticos del color del diente y alineadores invisibles. La doctora le dice cuál es mejor para su caso.',
+  'S1-7': 'Si le falta un diente, el implante lo reemplaza de forma fija y natural. Y si le faltan varios, podemos fijar una prótesis completa sobre implantes. Antes revisamos que su hueso y sus encías estén listos.',
+  'S1-8': 'Si tiene una caries, la curamos con una resina del color de su diente. Y si el diente está muy dañado, lo protegemos con una corona en porcelana o zirconio.',
+  'S1-9': 'Cuando la caries llega al nervio y duele mucho, hacemos una endodoncia o tratamiento de conducto. Así salvamos su diente y se le quita el dolor.',
+  'S1-10': 'Cuando un diente ya no se puede salvar, hacemos la extracción con anestesia y con cuidado. También retiramos las cordales o muelas del juicio que molestan.',
+  'S1-11': 'Atendemos a los más pequeños con mucho cariño, con consulta de odontopediatría y sellantes que protegen sus muelitas de las caries.',
+  'S1-12': 'Si tiene un dolor fuerte, sangrado, hinchazón o se golpeó un diente, no espere. Escríbanos de inmediato por WhatsApp para atenderle lo más pronto posible.',
   'Q1-4': 'Para cualquier solicitud, inquietud o urgencia, toque el botón verde de WhatsApp. Su mensaje llega directo a la clínica y le damos pronta respuesta. Si es una urgencia, escríbanos de inmediato.'
  };
  /* WhatsApp de la clínica (versión GitHub, sin conexión con Claude) */
@@ -1440,12 +1467,13 @@ return crearAsistente({"clinica":{
   try { salA.currentTime = 1; } catch (e) {}
   salA.play().then(() => { if (!mudo) { salA.pause(); salA.muted = false; return; } salOn = true; arch.classList.add('vid'); arch.classList.remove('fondo'); salC.hidden = false; salDraw(); }).catch(() => { mudo = false; });
  };
+ window.cdTiene = c => !!ALE[c];
  window.cdClip = async code => {
   if (!ALE[code]) return false;
   const t = ALE[code]; last = t; H.push({ who: 'l', text: t }); if (mode === 'chat') renderChat(); setState('hablando'); show(say, t);
   if (!voiceOn || prefs.saludoVideo === 'no' || !salInitGL()) { speak(t); return false; }
   mudo = false; salA.loop = false; salStop(false); try { speechSynthesis.cancel(); } catch (e) {}
-  const src = 'video/' + code + '.mp4';
+  const src = 'video/' + code + '.mp4?v=2';
   if (!salA.src.endsWith(src)) salA.src = src;
   salA.muted = false; try { salA.currentTime = 0; } catch (e) {}
   try { await salA.play(); } catch (e) { speak(t); return false; }
