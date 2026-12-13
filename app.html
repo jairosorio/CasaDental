@@ -858,7 +858,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>13 de diciembre · 1:30 a. m. (Alejandra se mueve aunque el sonido esté apagado)</small></div>
+   <div class="blk">Versión de la app<small>13 de diciembre · 1:55 a. m. (entrada con teclado de números, como MARE)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
@@ -1709,7 +1709,7 @@ return crearAsistente({"clinica":{
   <p class="appP">APP DE PACIENTES</p>
   <form class="login" id="login" novalidate>
    <p class="or">Entre con su número de celular o su clave</p>
-   <div class="lrow"><label class="sr" for="lUser">Celular o clave</label><input id="lUser" type="text" autocomplete="off" placeholder="Celular o clave"><button type="submit">Entrar</button></div>
+   <div class="lrow"><label class="sr" for="lUser">Celular o clave</label><input id="lUser" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="10" placeholder="Celular o clave"><button type="submit">Entrar</button></div>
    <p class="lerr" id="lErr" role="alert"></p>
    <p class="tag">Prototipo de prueba: este dato no se envía ni se guarda.</p>
   </form>
@@ -1795,7 +1795,7 @@ return crearAsistente({"clinica":{
  };
  $('logoBtn').addEventListener('click', play);
  const lu = $('lUser');
- lu.addEventListener('input', () => { $('lErr').textContent = ''; lu.removeAttribute('aria-invalid'); });
+ lu.addEventListener('input', () => { const d = lu.value.replace(/\D/g, '').slice(0, 10); if (d !== lu.value) lu.value = d; $('lErr').textContent = ''; lu.removeAttribute('aria-invalid'); });
  $('login').addEventListener('submit', e => { e.preventDefault(); if (!lu.value.trim()) { $('lErr').textContent = 'Escriba su número de celular o su clave.'; lu.setAttribute('aria-invalid', 'true'); lu.focus(); return; } lu.value = ''; lu.blur(); play(); });
  $('bSkip').addEventListener('click', door);
  $('bEnter').addEventListener('click', finish);
