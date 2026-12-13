@@ -360,7 +360,7 @@ html body #boot #bVid .iFondo{display:none!important}
 html body #boot #bVid .iFoto{top:calc(78px + env(safe-area-inset-top))!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;height:calc(100% - 78px - env(safe-area-inset-top))!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 0!important;transform-origin:50% 0;-webkit-mask-image:none!important;mask-image:none!important}
 html body #boot #bVid .iVela{background:linear-gradient(180deg,rgba(6,20,30,0) 0%,rgba(6,20,30,0) 60%,rgba(6,20,30,.55) 80%,rgba(6,20,30,.8) 100%)!important}
 </style>
-</head>
+<style id="wa-css">#wa-cd{position:fixed;right:14px;z-index:60;animation:waIn .35s ease-out}#wa-cd a,.waBtn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#25D366;box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 3px #fff}#wa-cd svg{width:30px;height:30px;fill:#fff}.waLink{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;font:700 17px system-ui,sans-serif;margin:6px 0 12px}.waLink svg{width:24px;height:24px;fill:#fff}@keyframes waIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}</style></head>
 <body>
 <div id="salFull" hidden>
  <div class="vTop"><img src="marca/emblema.svg" width="52" height="52" alt="Emblema de Casa Dental"><div><b>Alejandra</b><span><i></i>Asistente virtual · en línea</span></div></div>
@@ -828,7 +828,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>12 de diciembre · 7:30 p. m. (Alejandra en video: saludo, cita, servicios y presupuesto)</small></div>
+   <div class="blk">Versión de la app<small>12 de diciembre · 7:30 p. m. (Alejandra en video y WhatsApp de la clínica)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
@@ -854,7 +854,7 @@ return crearAsistente({"clinica":{
  const servNom = s => s.nombre + ' (' + precio(s) + ')';
  const renderCotiz = () => {
   const real = CH.listo;
-  shBody.innerHTML = `<p class="trial">${esc(T(real ? 'Tu solicitud llega a la clínica por Mensajes y te responden allí mismo, por escrito.' : TRIAL))}</p>
+  shBody.innerHTML = `<p class="trial">${esc(T(real ? 'Tu solicitud llega a la clínica por Mensajes y te responden allí mismo, por escrito.' : 'Llene estos datos y al final envíe su solicitud a la clínica por WhatsApp.'))}</p>
   <form id="cot" novalidate>
    <label class="fld"><span>Nombre</span><input id="cNombre" autocomplete="name" value="${esc(perfil.nombre)}"><em class="err" id="eNombre"></em></label>
    <label class="fld"><span>Servicio</span><select id="cServ"><option value="">${esc(T('Elige un servicio'))}</option>${S.map(s => `<option ${perfil.servicio === s.nombre ? 'selected' : ''} value="${esc(s.nombre)}">${esc(servNom(s))}</option>`).join('')}</select><em class="err" id="eServ"></em></label>
@@ -879,6 +879,11 @@ return crearAsistente({"clinica":{
    if (CH.listo) enviado = await enviar(`Solicitud de presupuesto\nNombre: ${v.nombre}\nServicio: ${v.serv}\nHorario preferido: ${v.franja}\nContacto: ${v.cont || 'No indicado'}\nAutorización de datos (Ley 1581): sí`, null, CH.uid);
    shBody.innerHTML = `<p class="trial">${esc(T(enviado ? 'Enviada a la clínica. Te responden en Mensajes; te avisaremos cuando llegue la respuesta.' : TRIAL))}</p><div class="summary"><strong style="font:600 19px var(--fell)">Solicitud de presupuesto</strong><dl><dt>Nombre</dt><dd>${esc(v.nombre)}</dd><dt>Servicio</dt><dd>${esc(v.serv)}</dd><dt>Horario</dt><dd>${esc(v.franja)}</dd><dt>Contacto</dt><dd>${esc(v.cont || 'No indicado')}</dd><dt>Ley 1581</dt><dd>Autorizado</dd></dl></div>
     <div class="rowB">${enviado ? '<button type="button" class="btnL" data-go="mensajes">Ver Mensajes</button>' : ''}<button type="button" class="${enviado ? 'btnG' : 'btnL'}" data-go="proceso">Ver mi tratamiento</button><button type="button" class="btnG" data-go="chat">Seguir con ${esc(NOM)}</button></div>`;
+   if (!enviado) {
+    const wt = `Hola, Casa Dental. Quiero un presupuesto.\nNombre: ${v.nombre}\nServicio: ${v.serv}\nHorario preferido: ${v.franja}\nContacto: ${v.cont || 'este WhatsApp'}`;
+    const tr = shBody.querySelector('.trial'); if (tr) tr.innerHTML = 'Toque el botón verde para enviar su solicitud a la clínica por WhatsApp.<br><a class="waLink" target="_blank" rel="noopener" href="' + waURL(wt) + '">' + WA_SVG + 'Enviar por WhatsApp</a>';
+    if (window.cdClip) { cdClip('Q1-4'); return; }
+   }
    habla(enviado ? `Listo, ${v.nombre}. Envié tu solicitud de presupuesto para ${v.serv} a la clínica. Te responden por Mensajes y te aviso cuando llegue.` : `Listo, ${v.nombre}. Recibí tu solicitud de prueba para ${v.serv}. En esta vista no hay conexión con la clínica, así que no se envió ni se guardó nada.`, 'gracias');
   });
  };
@@ -1112,7 +1117,7 @@ return crearAsistente({"clinica":{
  const TITULOS = { chat: 'Conversación con ' + NOM, programas: 'Servicios', ajustes: 'Ajustes', cotizacion: 'Pedir presupuesto', proceso: 'Mi tratamiento', mensajes: 'Mensajes con la clínica' };
  const RENDER = { chat: renderChat, programas: renderProgs, ajustes: renderSettings, cotizacion: renderCotiz, proceso: renderProceso, mensajes: renderMensajes };
  const TAB = { chat: 'odi', programas: 'programas', ajustes: 'ajustes', cotizacion: 'inicio', proceso: 'inicio', mensajes: 'mensajes' };
- const openSheet = m => {
+ const openSheet = m => { if (window.waQuitar) waQuitar();
   if (mode === 'mensajes' && m !== 'mensajes') { soltarHilo(CH.viendo); CH.viendo = null; }
   const wasOpen = !!mode;
   mode = m; if (!wasOpen) lastFocus = document.activeElement;
@@ -1181,7 +1186,8 @@ return crearAsistente({"clinica":{
   const b = e.target.closest('.qc'); if (!b) return;
   const act = b.dataset.act;
   if (act === 'servicios') { openSheet('programas'); if (window.cdClip) cdClip('S1-1'); return; }
-  if (act === 'cita' && window.cdClip) { cdClip('C1-1'); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+  if (act === 'urgencias' && window.cdClip && !CH.listo) { cdClip('Q1-4'); waCirc('Hola, Casa Dental. Tengo una urgencia dental y necesito atención.'); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+  if (act === 'cita' && window.cdClip) { cdClip('C1-1'); waCirc('Hola, Casa Dental. Quiero pedir una cita.'); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
   if (act === 'cotizacion' && window.cdClip) { openSheet('cotizacion'); cdClip('Q1-1'); return; }
   if (act === 'cotizacion') { openSheet('cotizacion'); habla(CH.listo ? 'Con gusto. Llena estos datos y tu solicitud le llega a la clínica por Mensajes.' : 'Con gusto te preparo un presupuesto de prueba. Llena estos datos; en esta vista no se guarda nada.', 'hablando'); return; }
   if (act === 'proceso') { openSheet('proceso'); return; }
@@ -1395,6 +1401,18 @@ return crearAsistente({"clinica":{
   'Q1-1': 'Para armar su presupuesto, escoja los tratamientos que le interesan y yo se los envío a la clínica. Los valores que ve son de referencia: el precio final lo confirma la doctora después de la valoración, según lo que necesite su boca.',
   'S1-1': 'Estos son los servicios de Casa Dental: valoración, limpieza, blanqueamiento, diseño de sonrisa, ortodoncia, implantes, urgencias y odontología para niños. Toque el que le interese y le cuento más.',
   'Q1-4': 'Para cualquier solicitud, inquietud o urgencia, toque el botón verde de WhatsApp. Su mensaje llega directo a la clínica y le damos pronta respuesta. Si es una urgencia, escríbanos de inmediato.'
+ };
+ /* WhatsApp de la clínica (versión GitHub, sin conexión con Claude) */
+ const WA_NUM = '573166447302', WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>';
+ const waURL = t => 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(t);
+ let waT = 0;
+ window.waQuitar = () => { const d = $('wa-cd'); if (d) d.remove(); clearTimeout(waT); };
+ window.waCirc = t => {
+  if (CH.listo) return; waQuitar();
+  const d = document.createElement('div'); d.id = 'wa-cd';
+  d.innerHTML = '<a target="_blank" rel="noopener" aria-label="Escribir a Casa Dental por WhatsApp">' + WA_SVG + '</a>';
+  d.querySelector('a').href = waURL(t); document.body.appendChild(d); waT = setTimeout(waQuitar, 180000);
+  (function pos() { if (!d.isConnected) return; const r = say.getBoundingClientRect(); if (r.height) d.style.top = Math.max(70, Math.round(r.top - 62)) + 'px'; requestAnimationFrame(pos); })();
  };
  window.cdClip = async code => {
   if (!ALE[code]) return false;
@@ -1727,7 +1745,7 @@ return crearAsistente({"clinica":{
  $('bEnter').addEventListener('click', finish);
  /* Volver a la portada desde el logo de la cabecera */
  const site = $('siteLink');
- const go = e => { e.preventDefault(); if (window.odiPortada) window.odiPortada(); else location.reload(); };
+ const go = e => { e.preventDefault(); if (window.waQuitar) waQuitar(); if (window.odiPortada) window.odiPortada(); else location.reload(); };
  site.setAttribute('role', 'button'); site.tabIndex = 0; site.style.cursor = 'pointer';
  site.addEventListener('click', go); site.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
 }
