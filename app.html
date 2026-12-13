@@ -858,7 +858,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>13 de diciembre · 1:15 a. m. (Con fondo: Alejandra nueva en el consultorio)</small></div>
+   <div class="blk">Versión de la app<small>13 de diciembre · 1:20 a. m. (entrada del mismo tamaño que Alejandra en la app)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
@@ -1879,5 +1879,19 @@ window.cdSonido = (() => {
 }
 </script>
 
-</body>
+<script>/* Entrada: Alejandra del mismo tamaño y en el mismo sitio que cuando habla en la app */
+(function(){
+ function fit(){
+  var f=document.querySelector('#boot #bVid .iFoto'), a=document.getElementById('imgA');
+  if(!f||!a||!f.isConnected) return;
+  var r=a.getBoundingClientRect(); if(!r.width) return;
+  var pw=r.width*598/660, pl=r.left+r.width*33/660, pt=r.top+r.height*52/880;
+  var w=pw*940/924, h=w*1850/940, l=pl-w*16/940, t=pt-h*19/1850;
+  var st=f.style; st.setProperty('position','fixed','important'); st.setProperty('left',l+'px','important'); st.setProperty('right','auto','important');
+  st.setProperty('top',t+'px','important'); st.setProperty('width',w+'px','important'); st.setProperty('height',h+'px','important');
+  st.setProperty('max-height','none','important'); st.setProperty('margin','0','important'); st.setProperty('object-fit','fill','important'); st.setProperty('aspect-ratio','auto','important');
+ }
+ window.addEventListener('resize',fit); var n=0, iv=setInterval(function(){fit(); if(++n>40) clearInterval(iv);},250);
+ document.addEventListener('DOMContentLoaded',fit);
+})();</script></body>
 </html>
