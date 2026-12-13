@@ -765,6 +765,19 @@ return crearAsistente({"clinica":{
   you.innerHTML = '<b>' + esc(YO()) + '</b>' + esc(text);
   H.push({ who: 'u', text }); if (mode === 'chat') renderChat();
   if (/\busted\b/i.test(text) && prefs.trato !== 'usted') { prefs.trato = 'usted'; savePrefs(); toast(NOM + ' le tratará de usted. Puede cambiarlo en Ajustes.'); }
+  /* Preguntas que ya tienen clip grabado: responde Alejandra con su propia voz */
+  const nq = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const clip = !window.cdClip ? null
+   : /\b(urgencia|urgente|emergencia|whatsapp|whatsap|wasap)\b/.test(nq) ? 'Q1-4'
+   : /\b(presupuesto|cotizacion|cotizar)\b/.test(nq) ? 'Q1-1'
+   : /\b(citas?|agendar|agenda|horarios?|atienden|abren|atencion)\b/.test(nq) && !/\b(cuanto|precio|valor|cuesta)\b/.test(nq) ? 'C1-1'
+   : /^(los |sus |que )?(servicios?|tratamientos)( que (tienen|hacen|ofrecen))?\??$/.test(nq.trim()) || /\bque servicios\b/.test(nq) ? 'S1-1' : null;
+  if (clip) {
+   H.pop(); busy = false;
+   if (clip === 'C1-1') waCirc('Hola, Casa Dental. Quiero pedir una cita.');
+   if (clip === 'Q1-4') waCirc('Hola, Casa Dental. ' + text);
+   cdClip(clip); return;
+  }
   setState('pensando'); show(say, NOM + ' está pensando…');
   setTimeout(() => {
    const r = A.responder(text), t = T(r.texto); last = t;
@@ -829,7 +842,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>12 de diciembre · 10:30 p. m. (Alejandra nueva: foto, clips y voz del celular con video)</small></div>
+   <div class="blk">Versión de la app<small>12 de diciembre · 10:20 p. m. (Alejandra nueva: foto, clips y voz del celular con video)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
