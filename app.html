@@ -390,8 +390,8 @@ html body #boot #bVid .iVela{background:linear-gradient(180deg,rgba(6,20,30,0) 0
    <img id="imgB" src="" width="660" height="880" alt="" aria-hidden="true" decoding="async">
    <canvas class="boca" id="boca" width="660" height="880" aria-hidden="true"></canvas>
    <img id="imgL" src="avatar/lids-saludo.png" width="660" height="880" alt="" aria-hidden="true" decoding="async">
-   <canvas id="salC" class="salC" width="720" height="1280" hidden aria-hidden="true"></canvas>
-   <video id="salA" class="salA" src="video/ale-saludo-alpha.mp4" playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+   <canvas id="salC" class="salC" width="720" height="960" hidden aria-hidden="true"></canvas>
+   <video id="salA" class="salA" src="video/ALE-01.mp4" playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
    <div class="caps">
     <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="subs">
@@ -828,7 +828,7 @@ return crearAsistente({"clinica":{
    <div class="blk">Saludo en video<small>Cómo saluda ${esc(NOM)} al entrar a la app. Prueba las dos versiones y deja la que más te guste.</small>${seg('saludoVideo', [['fondo', 'Con fondo'], ['sin', 'Sin fondo'], ['no', 'Sin video']])}<button type="button" class="btnG" id="trySal" style="margin-top:8px">Ver saludo</button></div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
-   <div class="blk">Versión de la app<small>12 de diciembre · 12:20 p. m. (entrada a pantalla completa)</small></div>
+   <div class="blk">Versión de la app<small>12 de diciembre · 7:30 p. m. (Alejandra en video: saludo, cita, servicios y presupuesto)</small></div>
    <div class="blk">Equipo administrativo<small>Panel de la clínica: agenda, pacientes, cajas, recaudación, usuarios, reportes y CRM. Solo para el personal de Casa Dental.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación con ${esc(NOM)}</button><button type="button" class="btnL" data-portada>Salir a la portada</button></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación con ${esc(NOM)} no se guarda; los mensajes con la clínica sí.</small></div>`;
   $('setAvisos').addEventListener('change', e => { prefs.avisos = e.target.checked; savePrefs(); toast(prefs.avisos ? 'Avisos de mensajes activados.' : 'Avisos de mensajes apagados.'); });
@@ -1180,7 +1180,9 @@ return crearAsistente({"clinica":{
  document.querySelector('.qgrid').addEventListener('click', e => {
   const b = e.target.closest('.qc'); if (!b) return;
   const act = b.dataset.act;
-  if (act === 'servicios') { openSheet('programas'); return; }
+  if (act === 'servicios') { openSheet('programas'); if (window.cdClip) cdClip('S1-1'); return; }
+  if (act === 'cita' && window.cdClip) { cdClip('C1-1'); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+  if (act === 'cotizacion' && window.cdClip) { openSheet('cotizacion'); cdClip('Q1-1'); return; }
   if (act === 'cotizacion') { openSheet('cotizacion'); habla(CH.listo ? 'Con gusto. Llena estos datos y tu solicitud le llega a la clínica por Mensajes.' : 'Con gusto te preparo un presupuesto de prueba. Llena estos datos; en esta vista no se guarda nada.', 'hablando'); return; }
   if (act === 'proceso') { openSheet('proceso'); return; }
   if (act === 'mensajes') { openSheet('mensajes'); return; }
@@ -1372,11 +1374,12 @@ return crearAsistente({"clinica":{
  const salPlay = async forzar => {
   const m = prefs.saludoVideo;
   if (m !== 'fondo' && m !== 'sin') return false;
-  if (!voiceOn || (prefs.trato === 'usted' && !forzar)) return false; /* el video dice "te": con trato de usted se usa la voz del celular */
+  if (!voiceOn) return false;
   if (m === 'sin' && !salInitGL()) return false;
   salStop(false);
   try { speechSynthesis.cancel(); } catch (e) {}
   const v = m === 'fondo' ? salF : salA;
+  if (v === salA && !/ALE-01\.mp4/.test(salA.src)) salA.src = 'video/ALE-01.mp4';
   v.muted = false; try { v.currentTime = 0; } catch (e) {}
   try { await v.play(); } catch (e) { return false; }
   salOn = true; clearTimeout(idleT);
@@ -1385,7 +1388,29 @@ return crearAsistente({"clinica":{
   v.onended = () => salStop(true);
   return true;
  };
- window.odiHello = async forzar => { setState('saludo'); show(say, H[0].text); if (!(await salPlay(forzar))) speak(H[0].text); };
+ /* Clips de Alejandra grabados en HeyGen (sin fondo, 720×960 color + máscara). Si el video no carga, habla la voz del celular. */
+ const ALE = {
+  'ALE-01': '¡Hola! Bienvenido a Casa Dental. Soy Alejandra, la asistente virtual de la clínica. Estoy aquí para ayudarle con sus citas, sus pagos o sus dudas. Cuénteme, ¿en qué le puedo colaborar?',
+  'C1-1': 'Con gusto le ayudo a pedir su cita. Atendemos de lunes a viernes, de 8 de la mañana a 6 de la tarde, y los sábados de 8 de la mañana a 1 de la tarde. Dígame qué servicio necesita y qué día y hora le quedan mejor.',
+  'Q1-1': 'Para armar su presupuesto, escoja los tratamientos que le interesan y yo se los envío a la clínica. Los valores que ve son de referencia: el precio final lo confirma la doctora después de la valoración, según lo que necesite su boca.',
+  'S1-1': 'Estos son los servicios de Casa Dental: valoración, limpieza, blanqueamiento, diseño de sonrisa, ortodoncia, implantes, urgencias y odontología para niños. Toque el que le interese y le cuento más.',
+  'Q1-4': 'Para cualquier solicitud, inquietud o urgencia, toque el botón verde de WhatsApp. Su mensaje llega directo a la clínica y le damos pronta respuesta. Si es una urgencia, escríbanos de inmediato.'
+ };
+ window.cdClip = async code => {
+  if (!ALE[code]) return false;
+  const t = ALE[code]; last = t; H.push({ who: 'l', text: t }); if (mode === 'chat') renderChat(); setState('hablando'); show(say, t);
+  if (!voiceOn || prefs.saludoVideo === 'no' || !salInitGL()) { speak(t); return false; }
+  salStop(false); try { speechSynthesis.cancel(); } catch (e) {}
+  const src = 'video/' + code + '.mp4';
+  if (!salA.src.endsWith(src)) salA.src = src;
+  salA.muted = false; try { salA.currentTime = 0; } catch (e) {}
+  try { await salA.play(); } catch (e) { speak(t); return false; }
+  salOn = true; clearTimeout(idleT);
+  arch.classList.add('vid', 'talk'); arch.classList.remove('fondo'); salC.hidden = false; salDraw();
+  salA.onended = () => salStop(true);
+  return true;
+ };
+ window.odiHello = async forzar => { setState('saludo'); if (prefs.saludoVideo !== 'fondo') H[0].text = ALE['ALE-01']; show(say, H[0].text); if (!(await salPlay(forzar))) speak(H[0].text); };
  window.odiPortada = toPortada;
  /* Parpadeo de Alejandra: párpados sobre la foto de cada gesto */
  {
